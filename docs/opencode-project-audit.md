@@ -1,10 +1,13 @@
 # Full SEO project audit in opencode — step by step
 
-> Copy-pasteable setup for a **real project** (not the DoddleOS repo): install the SEO/GEO pack,
-> wire Search Console, run `dseo` against your site, and get one prioritised action list.
-> Verified November 2026 against opencode's MCP + commands docs.
+> Install the SEO/GEO pack into **your** project, wire Search Console, run the deterministic
+> crawl, and get one prioritised action list. Verified November 2026 against opencode's MCP and
+> commands docs.
+>
+> Every block below is **paste-ready** and runs from your project directory. No placeholder
+> paths — the only paths involved are your project and one clone you make once.
 
-The audit has two halves and **both must be there**:
+The audit has two halves, and only one of them needs credentials:
 
 | Half | Source | If it is missing |
 |------|--------|------------------|
@@ -13,51 +16,82 @@ The audit has two halves and **both must be there**:
 
 ---
 
-## Before you start
+## Step 0 — Open Terminal in your project
 
-- [ ] Python **3.9+** (`python3 --version`)
-- [ ] Node **18+** with `npx` (only for the Search Console MCP server)
-- [ ] Your site is publicly crawlable (staging? `dseo` has `--allow-private`)
-- [ ] A Google Search Console property for that site
-- [ ] Your opencode project directory
+Open Terminal, change into the project you want to audit, and confirm where you are:
+
+```bash
+pwd
+```
+
+`pwd` must print your project directory. Every command below is relative to that directory.
 
 ---
 
-## Step 1 — Install the pack into your project
-
-opencode reads `.claude/skills/` **directly**, so the skills land there with no conversion.
+## Step 1 — Fetch DoddleOS once
 
 ```bash
-cd /path/to/your-project
-
-# Point this at your DoddleOS checkout (or clone it once)
-DODDLE=/path/to/DoddleOS/Skills        # <- your path
-PACK="$DODDLE/doddle-seo-geo-skills"
-
-mkdir -p .claude/skills .claude/agents .opencode/commands
-
-# 32 skills + 5 agents (`.claude/skills/` ends up with 33 folders: the 32 skills plus the
-# shared `common/` reference folder)
-cp -r "$PACK"/.claude/skills/* .claude/skills/
-cp -r "$PACK"/.claude/agents/* .claude/agents/
-
-# The dseo toolkit at the project root — the skills call `python3 scripts/dseo …`
-cp -r "$PACK"/scripts ./scripts
-
-# The slash-command ports (generated upstream; /seo/project-audit lives here)
-cp -r "$DODDLE"/.opencode/commands/seo .opencode/commands/
+test -d "$HOME/.doddleos/.git" || git clone --depth 1 https://github.com/DoddleHQ/DoddleOS.git "$HOME/.doddleos"
 ```
 
-**Check it:**
+Re-running it is harmless — the clone is skipped when it already exists.
+
+The clone root **is** the pack layout: `doddle-seo-geo-skills/`, `.opencode/`, `docs/`, and so on
+sit directly inside it — there is no extra `Skills/` level.
+
+---
+
+## Step 2 — Merge the pack into your project
 
 ```bash
-ls .claude/skills | wc -l          # 33 → 32 skills + common/
-python3 scripts/dseo version       # toolkit / scoring / data versions + python
-python3 scripts/dseo doctor        # environment check → "ok": true
+mkdir -p .claude/skills .claude/agents .opencode/commands/seo scripts
+rsync -a --ignore-existing "$HOME/.doddleos/doddle-seo-geo-skills/.claude/skills/" .claude/skills/
+rsync -a --ignore-existing "$HOME/.doddleos/doddle-seo-geo-skills/.claude/agents/" .claude/agents/
+rsync -a --ignore-existing "$HOME/.doddleos/doddle-seo-geo-skills/scripts/" scripts/
+rsync -a --ignore-existing "$HOME/.doddleos/.opencode/commands/seo/" .opencode/commands/seo/
+```
+
+What each line does:
+
+| Line | Result |
+|------|--------|
+| `mkdir -p … scripts` | creates the four destinations **before** copying, so nothing nests into `scripts/scripts` |
+| `.claude/skills/` | 32 skills + the shared `common/` folder — opencode reads `.claude/skills/` directly, no conversion needed |
+| `.claude/agents/` | 5 agent definitions |
+| `scripts/` | the `dseo` toolkit, at the project root, because the skills call `python3 scripts/dseo …` |
+| `.opencode/commands/seo/` | the slash-command ports, including `project-audit.md` |
+
+**`--ignore-existing` means nothing you already have is overwritten.** Existing files stay as they
+are; to take a newer version of one, delete it and re-run the line.
+
+> No `rsync`? The equivalent is `cp -Rn <source>/. <destination>/`. macOS's `cp` exits 1 when it
+> skips an existing file — harmless, but noisy.
+
+---
+
+## Step 3 — Smoke test
+
+```bash
+test -f .opencode/commands/seo/project-audit.md && echo "command port: ok"
+python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok"
+```
+
+Two checks, and they are the only two that matter:
+
+- **the command port exists** — the `/seo/project-audit` workflow is in place;
+- **`dseo doctor` exits 0** — the toolkit imports, the interpreter is new enough, and the scripts
+  landed where the skills expect them. (It exits 1 if any check fails.)
+
+A skill *count* proves nothing here: a project that already has its own skills will have a
+different number every time, and the count says nothing about whether the audit can run.
+
+Full toolkit output:
+
+```bash
+python3 scripts/dseo doctor
 ```
 
 ```
-$ python3 scripts/dseo doctor
 {
   "ok": true,
   "command": "doctor",
@@ -67,68 +101,57 @@ $ python3 scripts/dseo doctor
 }
 ```
 
-> **Optional — put `dseo` on PATH** so the agent can call `dseo audit …` directly instead of
-> `python3 scripts/dseo …`:
->
-> ```bash
-> mkdir -p ~/.local/bin
-> ln -sf "$PWD/scripts/dseo" ~/.local/bin/dseo
-> echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc   # macOS; ~/.bashrc on Linux
-> ```
-
 ---
 
-## Step 2 — Search Console access (pick one)
+## Step 4 — Search Console access (pick one)
 
-### 2A · Live via MCP (recommended — gives you every check)
+### 4A · Live via MCP — gives you every check
 
-1. **[Google Cloud Console](https://console.cloud.google.com)** → create a project (or pick one).
+1. [Google Cloud Console](https://console.cloud.google.com) → create a project (or pick one).
 2. **APIs & Services → Library** → search **"Search Console API"** → **Enable**.
 3. **IAM & Admin → Service Accounts → Create service account** → name it e.g. `gsc-audit` →
    **Create and continue** → **Done**. Copy the service account email
    (`gsc-audit@YOUR-PROJECT.iam.gserviceaccount.com`).
 4. **Service account → Keys → Add key → Create new key → JSON** → save it as
    `~/gsc-service-account.json`.
-5. **[Search Console](https://search.google.com/search-console) → Settings → Users and
-   permissions → Add user** → add the service account email with **Full** permission.
-   *Without this step every call returns 403, even though the server connects.*
+5. [Search Console](https://search.google.com/search-console) → **Settings → Users and
+   permissions → Add user** → add that email with **Full** permission.
+   *Without this step every call returns 403 even though the server connects.*
 6. Point the environment at the key:
 
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS="$HOME/gsc-service-account.json"
 ```
 
-Keep that JSON out of git: `echo "$HOME/gsc-service-account.json" >> .gitignore`.
+Keep the key out of git: `printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore`.
 
-### 2B · No GSC access — export the data instead
+### 4B · No GSC access — export the data instead
 
 Search Console → **Performance → Export → CSV/XLSX** → save into the project as
-`gsc-export.csv` (and the previous period as `gsc-prev.csv`).
+`gsc-export.csv`, and the previous period as `gsc-prev.csv`.
 
-The audit then runs `dseo gsc-import gsc-export.csv --window "last 28 days" --compare gsc-prev.csv`,
+The audit then runs
+`python3 scripts/dseo gsc-import gsc-export.csv --window "last 28 days" --compare gsc-prev.csv`,
 which computes the same four checks deterministically.
 
 > **One dimension per export.** A *Queries* export has no page, so **cannibalisation is
 > `NOT AVAILABLE`** (`page_dimension` in `completeness.missing`). A *Pages* export has no query.
-> For the full picture export the **Bulk** data (`data.csv`, queries *and* pages) or use 2A.
+> For the full picture export the **Bulk** data (`data.csv` — queries *and* pages) or use 4A.
 
 ---
 
-## Step 3 — Tell opencode about the MCP server
+## Step 5 — Tell opencode about the MCP server
 
-### Option 1 — the CLI (writes `opencode.json` in the project)
+### The CLI (writes `opencode.json` in the project)
 
 ```bash
-opencode mcp add search-console \
-  --env GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_APPLICATION_CREDENTIALS" \
-  -- npx -y mcp-server-gsc
-
+opencode mcp add search-console --env GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_APPLICATION_CREDENTIALS" -- npx -y mcp-server-gsc
 opencode mcp list
 ```
 
 Add `--global` to make it available in every project.
 
-### Option 2 — hand-written `opencode.json`
+### Or hand-written `opencode.json`
 
 ```json
 {
@@ -155,28 +178,22 @@ Two rules that bite:
 - **The server name becomes the tool prefix.** `search-console` + `get_search_analytics` →
   `search-console_get_search_analytics` (opencode names MCP tools `<server>_<tool>`). Under the
   default Code Mode the agent sees them as `tools.search-console.get_search_analytics(...)`.
-  Keep the server name short — it is also the prefix on every tool name.
+  Keep the server name short — it prefixes every tool.
 
 ---
 
-## Step 4 — Verify before the audit (2 minutes)
+## Step 6 — Verify in opencode
 
-```bash
-python3 scripts/dseo doctor                 # toolkit ok
-opencode mcp list                            # search-console  connected
-python3 scripts/dseo score https://your-site.com --json | head -40
-```
-
-In the opencode TUI:
+Start opencode in the project, then:
 
 - `/mcps` → the server should be **connected**
-- type `/seo` → the command palette should list `/seo/project-audit`, `/seo/audit`, `/seo/reporting`
+- type `/seo` → the palette should list `/seo/project-audit`, `/seo/audit`, `/seo/reporting`
 - `/seo-audit` may also appear (opencode merges skills into the command registry); `@seo-audit`
   forces the skill
 
 ---
 
-## Step 5 — Run the audit
+## Step 7 — Run the audit
 
 ```text
 /seo/project-audit https://your-site.com sc-domain:https://your-site.com "last 28 days" "previous 28 days"
@@ -193,7 +210,7 @@ The command takes **url, property, window** (and a comparison basis):
 
 > **GSC lags 2–3 days.** End the current window at least three days ago, or the tail is empty.
 
-**Plain language works too** — ask for it and opencode activates the skill by description:
+**Plain language works too** — opencode activates the skill by its description:
 
 > "Run a full SEO project audit for https://your-site.com using my Search Console property
 > sc-domain:https://your-site.com over the last 28 days versus the previous 28 days."
@@ -202,14 +219,14 @@ The command takes **url, property, window** (and a comparison basis):
 
 ```bash
 python3 scripts/dseo audit https://your-site.com --json
-python3 scripts/dseo report https://your-site.com --out SEO-AUDIT.md   # markdown report
+python3 scripts/dseo report https://your-site.com --out SEO-AUDIT.md
 ```
 
 ---
 
-## Step 6 — What comes back
+## Step 8 — What comes back
 
-Per the response contract in the pack, in this order:
+Per the pack's response contract, in this order:
 
 1. **Headline** — audit score + the search-side verdict, each tagged with its evidence class
    (`deterministic` / `heuristic` / `live` / `advisory`). Never the number alone.
@@ -229,10 +246,11 @@ Anything unavailable is printed as `⚠️ NOT AVAILABLE — <reason>`. Nothing 
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink it (Step 1) |
+| `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into `~/.local/bin` |
+| `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the Step 2 rsync line |
 | Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | `opencode mcp list`; `/mcps` in the TUI; check `GOOGLE_APPLICATION_CREDENTIALS` is exported **in the shell that launched opencode** |
 | MCP connects, every call 403s | the service account email is not a user on the GSC property | Search Console → Settings → Users and permissions → add it |
-| `mcp-server-gsc` fails to start | `npx` cannot reach the registry | `npx -y mcp-server-gsc --help` in a terminal; check Node version |
+| `mcp-server-gsc` fails to start | `npx` cannot reach the registry | `npx -y mcp-server-gsc --help` in a terminal; check the Node version |
 | `cannibalisation NOT AVAILABLE` | the export carries queries but no pages | export the Bulk file (both dimensions) or use the live MCP path |
 | The crawl returns 0 pages | the site blocks the bot, or it is not public | check `robots.txt`; for staging add `--allow-private` |
 | The agent never calls the GSC tool | it cannot map the logical id | ask for `search-console_get_search_analytics` explicitly; confirm the server name in `opencode.json` |
