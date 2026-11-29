@@ -1,3 +1,10 @@
+## [1.20.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.20.0...v1.20.1) (2026-11-29)
+
+
+### 🐞 Bug Fixes
+
+* **core:** correct example MCP endpoints for GSC/Slack/Stripe/Ahrefs/Discord; add /seo:project-audit ([02d0908](https://github.com/DoddleHQ/DoddleOS/commit/02d09087c932b86fc110b8c9949659d48f5c88dd))
+
 ## [1.20.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.19.0...v1.20.0) (2026-11-29)
 
 
