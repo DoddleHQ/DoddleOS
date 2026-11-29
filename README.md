@@ -9,9 +9,9 @@
   <img src="https://img.shields.io/badge/license-MIT%20core%20%7C%20GPL%20WordPress-blue.svg" alt="License">
   <img src="https://img.shields.io/badge/Claude_Code%20|%20Cursor%20|%20Copilot-Compatible-blueviolet" alt="AI Assistants">
   <br>
-  <img src="https://img.shields.io/badge/Agents-122-green" alt="Agents">
+  <img src="https://img.shields.io/badge/Agents-127-green" alt="Agents">
   <img src="https://img.shields.io/badge/Commands-250-orange" alt="Commands">
-  <img src="https://img.shields.io/badge/Skills-245-blue" alt="Skills">
+  <img src="https://img.shields.io/badge/Skills-277-blue" alt="Skills">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Validated graph blueprints (SKILL.md + blueprint.yaml) executed as agent/tool DAGs: 245 skills across 21 independent peer packs — marketing, agency, GTM, travel, devops, WordPress, RevOps, affiliate, ecom, local, SaaS, health, legal, finance, and more. Each pack installs and runs standalone; cross-pack binding via blueprint call nodes. The harness spec in <code>doddle-core/spec/</code> is draft — no runner ships in this repo; execution lives in the host assistant or a future runtime.
+  Validated graph blueprints (SKILL.md + blueprint.yaml) executed as agent/tool DAGs: 277 skills across 22 independent peer packs — marketing, agency, GTM, travel, devops, WordPress, RevOps, SEO & GEO, affiliate, ecom, local, SaaS, health, legal, finance, and more. Each pack installs and runs standalone; cross-pack binding via blueprint call nodes. The harness spec in <code>doddle-core/spec/</code> is draft — no runner ships in this repo; execution lives in the host assistant or a future runtime.
 </p>
 
 <p align="center">
@@ -237,6 +237,7 @@ cp -r doddleOS-marketing/.claude/workflows/* ~/.claude/workflows/
 | Doddle Affiliate OS (`doddle-affiliate-skills/`) | niche, keywords, content, links, revenue (5) | `doddle.affiliate.*` v1.0.0 | `/affiliate:niche`, `/affiliate:keywords`, `/affiliate:content`, `/affiliate:links`, `/affiliate:revenue` |
 | Doddle DevOps OS (`doddle-devops-skills/`) | processes, storage, LVM/RAID, boot/systemd, cron/logging, monitoring, packages, networking/ssh, kernel, backup (10) | `doddle.devops.*` v1.0.0 | skills-first pack (derived from *Linux System Administration*, Paul Cobbaut, GFDL 1.3) |
 | WordPress Agent Skills (`wordpress-agent-skills/`) | router, triage, blocks, themes, patterns, plugins, REST, interactivity, abilities, WP-CLI, performance, PHPStan, env, Playground, Blueprint, WPDS (20) | `doddle.wordpress.*` v1.0.0 | skills-first pack (upstream WordPress/agent-skills, GPL-2.0-or-later) |
+| Doddle SEO & GEO OS (`doddle-seo-geo-skills/`) | technical/on-page/schema/internal-linking audits, keyword research, migration, backlinks, AI-search visibility, llms.txt, citability (32) | `doddle.seo.*` v0.3.0 | deterministic `dseo` toolkit; 21 SEO + 11 GEO skills |
 | Doddle RevOps OS (`doddle-revops-skills/`) | data infrastructure, PQL, attribution + cohorts, signal routing, AI-SDR evidence gate, usage metering, call intelligence, retention/NRR, integration readiness, QBR, community attribution, revenue portfolio (12) | `doddle.revops.*` v1.0.0 | read-only revenue data layer with the deterministic `drev` toolkit; `/revops:*` (12 commands) |
 | Doddle Ecommerce OS (`doddle-ecommerce-skills/`) | PLP, PDP, checkout, search, revenue | `doddle.ecommerce.*` v1.5.1 | `/ecom:plp`, `/ecom:pdp`, `/ecom:checkout`, `/ecom:search`, `/ecom:revenue` |
 | Doddle Local OS (`doddle-local-skills/`) | GBP, reviews, location pages, booking, local ads | `doddle.local.*` v1.0.0 | `/local:gbp`, `/local:reviews`, `/local:pages`, `/local:booking`, `/local:ads` |

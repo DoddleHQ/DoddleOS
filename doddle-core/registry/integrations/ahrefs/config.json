@@ -1,0 +1,37 @@
+{
+  "name": "ahrefs",
+  "description": "Ahrefs backlinks and site intelligence — official hosted MCP server plus the public API v3",
+  "type": "remote",
+  "transport": "http",
+  "url": "https://api.ahrefs.com/mcp/mcp",
+  "auth": "oauth",
+  "env": {
+    "AHREFS_API_KEY": "${AHREFS_API_KEY}"
+  },
+  "writes": false,
+  "writeTools": [],
+  "setup": {
+    "requirements": [
+      "Ahrefs account on a Lite plan or higher (paid plans start at Lite)",
+      "OAuth consent for the MCP connection, or a manually generated MCP-scoped API key"
+    ],
+    "notes": [
+      "Ahrefs MCP is a hosted server at https://api.ahrefs.com/mcp/mcp (Streamable HTTP).",
+      "Authorising creates a dedicated API key tagged with MCP scope; new OAuth keys default to 200,000 API units per month, and workspace admins can change that limit.",
+      "Ahrefs terms: the external MCP endpoint is for supported AI clients only — calling it from custom scripts, bridges, or standalone HTTP/JSON-RPC clients is unsupported.",
+      "For programmatic access use the public API v3 (base https://api.ahrefs.com/v3, Authorization: Bearer <key>). API v2 is fully deprecated.",
+      "Billing: most endpoints consume API units with a 50-unit minimum per billable request; Rank Tracker, Management and Public endpoints are free.",
+      "Backlinks report: GET /v3/site-explorer/all-backlinks (per-row pricing, select/where/order_by/limit parameters)."
+    ]
+  },
+  "capabilities": {
+    "tools": 3,
+    "categories": ["backlinks", "referring-domains", "anchors", "site-explorer"],
+    "upstreamTools": ["Site Explorer Backlinks", "Referring Domains", "Anchors"]
+  },
+  "source": {
+    "official": "https://docs.ahrefs.com/mcp/docs/introduction",
+    "api": "https://docs.ahrefs.com/api/",
+    "openapi": "https://docs.ahrefs.com/openapi.json"
+  }
+}

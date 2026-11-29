@@ -7,6 +7,7 @@
 | Service | Category | Type | Tools | Status |
 |---------|----------|------|-------|--------|
 | [6sense](./6sense/) | Intent & Signals | Remote | 7 | ✅ Active |
+| [ahrefs](./ahrefs/) | SEO & Backlinks | Remote | 3 | ✅ Active |
 | [apollo](./apollo/) | Enrichment & Outreach | Remote | 5 | ✅ Active (write-gated) |
 | [asana](./asana/) | Existing (see table) | npm | 12 | ✅ Active |
 | [bigquery](./bigquery/) | Warehouse | npm | 8 | ✅ Active |
@@ -101,6 +102,11 @@
 ### Community
 
 - **[discord](./discord/)** (write-gated) — 3 tools · npm · auth: bot/token
+
+
+### SEO & Backlinks
+
+- **[ahrefs](./ahrefs/)** — 3 tools · Remote · auth: oauth
 
 ---
 
@@ -203,10 +209,11 @@ Deterministic offline toolkits are registered separately, in `doddle-core/regist
 resolved through `doddle.tool.cli.<cli>` nodes (see
 `doddle-core/spec/harness-cli-resolver.md`).
 
-| CLI | Path | Runtime | Pack | Backs |
-|-----|------|---------|------|-------|
-| `drev` | `doddle-revops-skills/scripts/drev` | python3 | `doddle.revops.*` | 12 revenue-data skills |
-| `dgtm` | `doddle-gtm-skills/scripts/dgtm` | python3 | `doddle.gtm.*` | 32 GTM skills |
+| CLI | Path | Runtime | Version | Sandbox | Backs |
+|-----|------|---------|---------|---------|------|
+| `dgtm` | `doddle-gtm-skills/scripts/dgtm` | python3 | 0.2.0 | network: false | doddle.gtm.* |
+| `drev` | `doddle-revops-skills/scripts/drev` | python3 | 1.0.0 | network: false | doddle.revops.* |
+| `dseo` | `doddle-seo-geo-skills/scripts/dseo` | python3 | 0.3.0 | network: true | doddle.seo.* |
 
 ---
 

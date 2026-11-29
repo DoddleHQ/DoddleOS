@@ -68,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pack: [doddle-gtm-skills, doddle-revops-skills]
+        pack: [doddle-gtm-skills, doddle-revops-skills, doddle-seo-geo-skills]
 
     steps:
       - name: Checkout

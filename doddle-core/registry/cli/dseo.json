@@ -1,0 +1,28 @@
+{
+  "name": "dseo",
+  "runtime": "python3",
+  "path": "doddle-seo-geo-skills/scripts/dseo",
+  "version": "0.3.0",
+  "envelope": "doddle-seo-envelope-v1",
+  "network": true,
+  "writes": false,
+  "description": "Doddle SEO & GEO deterministic toolkit — crawl, citability, technical, schema, robots/AI-crawler, llms.txt, visibility, clustering, cannibalisation, audit, report and HTML rendering.",
+  "commands": [
+    "score",
+    "audit",
+    "citability",
+    "technical",
+    "schema",
+    "robots",
+    "llmstxt",
+    "report",
+    "visibility",
+    "cluster",
+    "cannibalize",
+    "html",
+    "doctor",
+    "version"
+  ],
+  "networkPolicy": "Outbound HTTP(S) only to the audited target domain and public search/doc endpoints named by the command; no other egress.",
+  "used_by": ["doddle.seo.*"]
+}

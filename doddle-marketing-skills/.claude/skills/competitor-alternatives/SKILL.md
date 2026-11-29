@@ -798,5 +798,5 @@ If you need more context:
 
 - **programmatic-seo**: For building competitor pages at scale
 - **copywriting**: For writing compelling comparison copy
-- **seo-audit**: For optimizing competitor pages
+- **`doddle.seo.seo-audit`**: For optimizing competitor pages
 - **schema-markup**: For FAQ and comparison schema

@@ -18,6 +18,17 @@ Independent OS pack for [DoddleOS](https://github.com/DoddleHQ/DoddleOS). Instal
 | Social | `social-linkedin`, `social-instagram`, `social-tiktok`, `social-twitter`, `social-facebook`, `social-youtube`, `social-analytics`, `social-engagement`, `social-crisis`, `social-listening` |
 | Specialized | `ai-seo`, `aso`, `churn-prevention`, `cold-email`, `community-building`, `customer-research`, `directory-submissions`, `events`, `image`, `influencer-marketing`, `lead-magnets`, `marketing-loops`, `offers`, `partnerships`, `product-led-growth`, `product-marketing`, `public-relations`, `sms`, `video-marketing`, `document-skills` (docx/pdf/pptx/xlsx) |
 
+## SEO layer split
+
+This pack keeps the **strategy** layer for search (`seo-mastery`, `schema-markup`,
+`internal-linking`, `programmatic-seo`, `competitor-alternatives`, `ai-seo`).
+
+The **deterministic audit** layer lives in the peer pack `doddle-seo-geo-skills`
+(`doddle.seo.*`, 32 skills + the `dseo` toolkit): site crawl, computed technical/schema
+scores, AI-crawler and `llms.txt` checks, AI visibility, cannibalisation and reporting.
+When a request needs a *measured* SEO number, use `doddle.seo.*`; when it needs positioning
+or content strategy, use this pack.
+
 ## Installation
 
 ```bash

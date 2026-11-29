@@ -103,6 +103,8 @@ Activate relevant skills during tasks:
 - Write-class blueprints stop at `approve_changes`; verify with `wordpress-reviewer`.
 
 ### SEO & Growth Skills
+- `doddle.seo.*` (pack `doddle-seo-geo-skills`) — measured SEO/GEO: `seo-audit`, `seo-technical`, `seo-onpage`, `seo-schema`, `seo-internal-linking`, `seo-keyword-research`, `seo-migration`, `seo-reporting`, `geo-audit`, `geo-citability`, `geo-llmstxt` — deterministic via the `dseo` toolkit
+
 - `programmatic-seo` - Template pages at scale (NEW)
 - `schema-markup` - Structured data, rich snippets (NEW)
 - `competitor-alternatives` - Comparison and alternative pages (NEW)

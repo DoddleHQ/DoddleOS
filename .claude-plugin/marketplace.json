@@ -6,8 +6,8 @@
     "url": "https://doddlehq.com"
   },
   "metadata": {
-    "description": "DoddleOS agentic task execution operating system for Claude Code - validated graph blueprints across 21 peer packs",
-    "longDescription": "DoddleOS execution engine with 122 agents, 250 slash commands, 245 validated skills across 21 peer packs (marketing + GTM flagship plus WordPress, RevOps, ecom, local, SaaS, health, legal, finance, and more), and interactive training.",
+    "description": "DoddleOS agentic task execution operating system for Claude Code - validated graph blueprints across 22 peer packs",
+    "longDescription": "DoddleOS execution engine with 127 agents, 250 slash commands, 277 validated skills across 22 peer packs (marketing + GTM flagship plus WordPress, RevOps, SEO & GEO, ecom, local, SaaS, health, legal, finance, and more), and interactive training.",
     "version": "2.0.0",
     "updatedAt": "2026-11-25"
   },
@@ -119,6 +119,27 @@
       ],
       "category": "development",
       "tags": ["wordpress", "gutenberg", "php", "plugins", "themes"]
+    },
+    {
+      "name": "doddle-seo-geo-skills",
+      "source": "./doddle-seo-geo-skills",
+      "description": "Doddle SEO & GEO OS — 32 skills and 5 agents for technical/organic SEO and Generative Engine Optimization, backed by the deterministic dseo toolkit.",
+      "author": {
+        "name": "Doddle Team"
+      },
+      "homepage": "https://doddlehq.com",
+      "repository": "https://github.com/DoddleHQ/DoddleOS",
+      "license": "MIT",
+      "keywords": [
+        "seo",
+        "geo",
+        "technical-seo",
+        "ai-search",
+        "llms-txt",
+        "schema"
+      ],
+      "category": "marketing",
+      "tags": ["seo", "geo", "ai-search", "technical-seo", "schema"]
     },
     {
       "name": "doddle-revops-skills",

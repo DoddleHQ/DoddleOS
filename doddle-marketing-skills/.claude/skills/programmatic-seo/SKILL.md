@@ -3,7 +3,7 @@ name: programmatic-seo
 id: doddle.marketing.programmatic-seo
 version: 1.5.1
 blueprint: ./blueprint.yaml
-description: When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," or "building many pages for SEO." For auditing existing SEO issues, see seo-audit.
+description: When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," or "building many pages for SEO." For auditing existing SEO issues, see `doddle.seo.seo-audit`.
 ---
 
 # Programmatic SEO
@@ -672,7 +672,7 @@ If you need more context:
 
 ## Related Skills
 
-- **seo-audit**: For auditing programmatic pages after launch
+- **`doddle.seo.seo-audit`**: For auditing programmatic pages after launch
 - **schema-markup**: For adding structured data to templates
 - **copywriting**: For the non-templated copy portions
 - **analytics-tracking**: For measuring programmatic page performance

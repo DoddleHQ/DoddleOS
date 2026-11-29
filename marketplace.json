@@ -5,13 +5,13 @@
     "email": "contact@doddlehq.com"
   },
   "metadata": {
-    "description": "DoddleOS skills distribution for Claude Code - validated graph blueprints + specs across 21 peer packs (harness draft; runner separate)"
+    "description": "DoddleOS skills distribution for Claude Code - validated graph blueprints + specs across 22 peer packs (harness draft; runner separate)"
   },
   "plugins": [
     {
       "name": "doddleOS-marketing",
       "source": "./",
-      "description": "DoddleOS skills distribution — 122 agents, 250 commands, 245 skills across 21 peer packs (DoddleOS v2 blueprints + draft harness spec; no runner ships here)",
+      "description": "DoddleOS skills distribution — 127 agents, 250 commands, 277 skills across 22 peer packs (DoddleOS v2 blueprints + draft harness spec; no runner ships here)",
       "author": {
         "name": "Doddle Team"
       },
@@ -57,6 +57,27 @@
       ],
       "category": "development",
       "tags": ["wordpress", "gutenberg", "php", "plugins", "themes"]
+    },
+    {
+      "name": "doddle-seo-geo-skills",
+      "source": "./doddle-seo-geo-skills",
+      "description": "Doddle SEO & GEO OS — 32 skills and 5 agents for technical/organic SEO and Generative Engine Optimization, backed by the deterministic dseo toolkit.",
+      "author": {
+        "name": "Doddle Team"
+      },
+      "homepage": "https://doddlehq.com",
+      "repository": "https://github.com/DoddleHQ/DoddleOS",
+      "license": "MIT",
+      "keywords": [
+        "seo",
+        "geo",
+        "technical-seo",
+        "ai-search",
+        "llms-txt",
+        "schema"
+      ],
+      "category": "marketing",
+      "tags": ["seo", "geo", "ai-search", "technical-seo", "schema"]
     },
     {
       "name": "doddle-revops-skills",

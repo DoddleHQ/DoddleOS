@@ -4,7 +4,7 @@ This file is the entry point for AI agents regardless of vendor (Claude Code, Ge
 
 ## What this repo is
 
-DoddleOS is a library of **245 skills across 21 peer packs** — marketing, agency, sales, b2b, GTM, travel, ecommerce, local, SaaS, health, legal, finance, devops, WordPress, RevOps, and more. Each skill is a pair of files: `SKILL.md` (the instructions) + `blueprint.yaml` (an ordered execution graph). No runtime ships here — **you are the runtime**: read the skill, walk the graph, do the work.
+DoddleOS is a library of **277 skills across 22 peer packs** — marketing, agency, sales, b2b, GTM, travel, ecommerce, local, SaaS, health, legal, finance, devops, WordPress, RevOps, SEO & GEO, and more. Each skill is a pair of files: `SKILL.md` (the instructions) + `blueprint.yaml` (an ordered execution graph). No runtime ships here — **you are the runtime**: read the skill, walk the graph, do the work.
 
 ## Core consumption rule
 
@@ -45,7 +45,7 @@ Before doing a task in any covered domain:
 
 ## What does NOT exist yet
 
-- No blueprint runner/harness (specs are draft at `doddle-core/spec/harness*.md` and `doddle-core/spec/harness-cli-resolver.md`). Graphs execute only by you following them. The CLI resolver spec describes how `doddle.tool.cli.drev` and `doddle.tool.cli.dgtm` nodes would run deterministically when a harness lands.
+- No blueprint runner/harness (specs are draft at `doddle-core/spec/harness*.md` and `doddle-core/spec/harness-cli-resolver.md`). Graphs execute only by you following them. The CLI resolver spec describes how `doddle.tool.cli.drev`, `doddle.tool.cli.dgtm` and `doddle.tool.cli.dseo` nodes would run deterministically when a harness lands.
 - **Stub MCP integrations** (`google-business-profile`, `sensortower`, `zalo`): config reserved, server/API keys pending (`doddle-core/registry/integrations/_registry.md`). Skills bind their tool ids with `required: false` / `fallback: manual_review` and show `⚠️ NOT AVAILABLE` until promoted — outputs are templates requiring setup, not live data.
 - **Registered MCP integrations still need credentials.** Stripe, Snowflake, dbt, BigQuery, RudderStack, Segment, Gong, Clay, Apollo, 6sense, Hightouch, Fivetran Activations, Zapier, Make, Discord, and ZoomInfo are registered with verified vendor endpoints, but nothing is live until an API key or OAuth session exists. `clearbit` is registered as **deprecated** (HubSpot data enrichment successor).
 - **Write tools are gated.** Any tool listed in an integration's `writeTools` must sit behind a `gate` node in its blueprint (`doddle-core/spec/harness-cli-resolver.md` §6).

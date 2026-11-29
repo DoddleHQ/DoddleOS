@@ -5,7 +5,9 @@ with a resolver for **CLI-backed tool nodes** — tool nodes whose implementatio
 command instead of an MCP server.
 
 First reference implementation: `doddle.tool.cli.drev` (Doddle RevOps OS), which backs all 12
-`doddle-revops-skills` skills. Second: `doddle.tool.cli.dgtm` (Doddle GTM OS).
+`doddle-revops-skills` skills. Then `doddle.tool.cli.dgtm` (Doddle GTM OS) and
+`doddle.tool.cli.dseo` (Doddle SEO & GEO OS, which fetches the audited target and so
+needs `network: true` with egress restricted to that domain).
 
 Related: `harness.md` §4.1, `harness-phase2.md` §2 (gates), `tool-namespace.md`,
 `blueprint-schema.md`.

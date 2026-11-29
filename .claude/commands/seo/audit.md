@@ -9,7 +9,9 @@ argument-hint: [url-or-sitemap]
 
 **Standards**: Token efficiency, sacrifice grammar for concision, list unresolved questions at end.
 
-**Skills**: Activate `seo-mastery`, `content-strategy` skills.
+**Skills**: Activate `seo-audit` (id `doddle.seo.seo-audit`) — the deterministic audit skill — plus `seo-mastery` and `content-strategy` for strategy framing.
+
+**Toolkit**: `drev`-style CLI `dseo` (pack `doddle-seo-geo-skills`) — `dseo audit <url>` produces the computed audit envelope; the skill narrates it.
 
 **Components**: Reference `./.claude/components/interactive-questions.md` and `./.claude/components/date-helpers.md`
 

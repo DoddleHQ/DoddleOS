@@ -622,7 +622,7 @@ If you need more context:
 ## Related Skills
 
 - **page-cro**: For optimizing the tool's landing page
-- **seo-audit**: For SEO-optimizing the tool
+- **`doddle.seo.seo-audit`**: For SEO-optimizing the tool
 - **analytics-tracking**: For measuring tool usage
 - **email-sequence**: For nurturing leads from the tool
 - **programmatic-seo**: For building tool-based pages at scale
