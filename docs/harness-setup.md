@@ -14,14 +14,14 @@
 | App | Project skills | User skills | Project commands | Context file |
 |-----|----------------|-------------|------------------|--------------|
 | **Claude Code** | `.claude/skills/` | `~/.claude/skills/` | `.claude/commands/**/*.md` | `CLAUDE.md` (+ `AGENTS.md` if configured) |
-| **opencode** | `.opencode/skills/`, **`.claude/skills/`**, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `.opencode/commands/**/*.md` (nested → `/group/name`; the legacy singular `command/` is also discovered) + MCP prompts become `/<server>:<prompt>` | `AGENTS.md` only (V2 does **not** fall back to `CLAUDE.md`) |
+| **opencode** | `.opencode/skills/`, **`.claude/skills/`**, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `.opencode/commands/**/*.md` (nested → `/group/name`; the legacy singular `command/` is also discovered) + MCP prompts become `/<server>:<prompt>` | `AGENTS.md` only (opencode does **not** fall back to `CLAUDE.md`) |
 | **Gemini CLI** | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/commands/*.toml` (nested → `/dir:cmd`) | `general.context.fileName` — defaults to `["AGENTS.md", "GEMINI.md"]` |
 | **Antigravity CLI** | `.agents/skills/` | `~/.agents/skills/` | `.agents/commands/` | `AGENTS.md` |
 | **Codex** (CLI, IDE extension, ChatGPT desktop app) | `.agents/skills/` (walked from cwd up to the repo root) | `~/.agents/skills/` | built-in | `AGENTS.md` |
 | **Grok Build** (`grok`) | `.grok/skills/`, **`.agents/skills/`**, **`.claude/skills/`**, `.cursor/skills/` | `~/.grok/skills/`, `~/.agents/skills/`, `~/.claude/skills/` | `.grok/commands/`, `.agents/commands/`, `.claude/commands/` (flat `*.md` → slash command) | `AGENTS.md`, `CLAUDE.md`, `AGENT.md`, `Agents.md` |
 | **GitHub Copilot CLI** | **`.github/skills/`**, `.agents/skills/`, **`.claude/skills/`** | `~/.copilot/skills/`, `~/.agents/skills/` | skills *are* slash commands | `AGENTS.md`, `.github/instructions/` |
 | **Cursor** | `.cursor/skills/`, `.agents/skills/` | `~/.cursor/skills/` | — | `AGENTS.md`, `.cursor/rules/` |
-| **opencode desktop** (macOS/Windows/Linux) | *same as the CLI* — it is a client of the same OpenCode 2 server | *same as the CLI* | *same as the CLI* | `AGENTS.md` |
+| **opencode desktop** (macOS/Windows/Linux) | *same as the CLI* — it is a client of the same OpenCode server | *same as the CLI* | *same as the CLI* | `AGENTS.md` |
 
 Skill priority where several are scanned (GitHub Copilot CLI): `.github/skills/` > `.agents/skills/`
 > `.claude/skills/` — first match wins for a duplicate name, so a `.claude/skills/` pack is picked
@@ -61,6 +61,17 @@ cp -r doddle-seo-geo-skills/.claude/skills/* .agents/skills/
 
 - `.claude/skills/` serves **Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor**.
 - `.agents/skills/` serves **Codex, Gemini CLI, Antigravity CLI**.
+
+Packs that ship a toolkit need it too — the skills call it from the project root. The SEO/GEO
+pack's `dseo` goes in `scripts/`:
+
+```bash
+mkdir -p scripts
+cp -r doddle-seo-geo-skills/scripts/. scripts/
+```
+
+A full, non-clobbering, paste-ready version of this install (with `rsync --ignore-existing` and a
+smoke test) is in [`docs/opencode-project-audit.md`](opencode-project-audit.md).
 
 **Microsoft 365 Copilot** takes an upload instead — one zip per skill, `SKILL.md` at the root:
 
@@ -118,7 +129,7 @@ entirely and put the path in the harness config, see [§3c](#3c-configure-your-s
 }
 ```
 
-### opencode — `opencode.json` (V2: servers live under `mcp.servers`)
+### opencode — `opencode.json` (servers live under `mcp.servers`)
 
 ```json
 {
@@ -418,7 +429,7 @@ The audit is a **skill**, so it activates on intent in every app:
 | App | How you invoke it | What you get |
 |-----|-------------------|--------------|
 | Claude Code | `/seo:project-audit https://example.com sc-domain:https://example.com` | Full flow + the slash-command workflow |
-| opencode | Ask in plain language, or `@seo-audit` (skills are forced with `@skill-id`) | The skill body + MCP tools; no `/seo:*` command (those are Claude Code files) |
+| opencode | `/seo/project-audit https://example.com sc-domain:https://example.com` — opencode namespaces with `/`, not `:` — or `@seo-audit` to force the skill | The slash-command workflow + MCP tools |
 | Gemini CLI | Ask in plain language (Gemini activates skills via `activate_skill` and asks you to approve) | Same skill body + MCP tools; `/seo:*` needs TOML conversion |
 | Codex | Ask in plain language, or `$seo-audit` | Skill body + MCP tools; no command files |
 | Grok Build | Ask in plain language, or `/seo-audit` | Skill body + MCP tools; `/skills` lists what was discovered |

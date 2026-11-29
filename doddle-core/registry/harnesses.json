@@ -84,7 +84,7 @@
         "config": "opencode.json (mcp.servers)",
         "cli": "opencode mcp add search-console -- npx -y mcp-server-gsc"
       },
-      "notes": "Reads .claude/skills/ directly, so a pack copied the way the README says works unchanged. V2 does not fall back to CLAUDE.md. Tool names are <server>_<tool>."
+      "notes": "Reads .claude/skills/ directly, so a pack copied the way the README says works unchanged. opencode does not fall back to CLAUDE.md. Tool names are <server>_<tool>."
     },
     {
       "id": "opencode-desktop",
