@@ -9,7 +9,9 @@ argument-hint: [competitor-url]
 
 **Standards**: Token efficiency, sacrifice grammar for concision, list unresolved questions at end.
 
-**Skills**: Activate `seo-mastery`, `content-strategy` skills.
+**Skills**: Activate `seo-competitor` (id `doddle.seo.seo-competitor`) for the measured gap analysis, plus `competitor-alternatives` (id `doddle.marketing.competitor-alternatives`) for the comparison-page strategy and copy outline.
+
+**Toolkit**: `dseo` (pack `doddle-seo-geo-skills`) — `dseo audit <competitor-url>` gives the baseline crawl and computed technical/schema scores; live SERP data via Semrush / DataForSEO.
 
 **Components**: Reference `./.claude/components/interactive-questions.md`
 

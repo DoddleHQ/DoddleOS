@@ -438,6 +438,18 @@ Fallback: if tool unavailable, state data as NOT AVAILABLE per `data-reliability
 
 ---
 
+---
+
+## Measured Layer (`doddle.seo.*`)
+
+The deterministic counterpart lives in the peer pack `doddle-seo-geo-skills`:
+
+- `doddle.seo.geo-citability` — a page’s quotability for AI answers (`dseo citability`)
+- `doddle.seo.geo-audit` — whole-site GEO score and ranked fixes (`dseo audit`)
+
+Run `dseo` for every number and let the sibling skill narrate it. If that pack is not
+installed, say the measurement layer is unavailable — never estimate its scores.
+
 ## Questions to Ask
 
 1. What topic or URL should be optimized for AI search?

@@ -212,6 +212,17 @@ Fallback: if tool unavailable, state data as NOT AVAILABLE per `data-reliability
 
 ---
 
+---
+
+## Measured Layer (`doddle.seo.*`)
+
+The deterministic counterpart lives in the peer pack `doddle-seo-geo-skills`:
+
+- `doddle.seo.seo-internal-linking` — hub-spoke architecture and orphan detection over a real crawl
+
+Run `dseo` for every number and let the sibling skill narrate it. If that pack is not
+installed, say the measurement layer is unavailable — never estimate its scores.
+
 ## Questions to Ask
 
 1. Sitemap or domain to map?

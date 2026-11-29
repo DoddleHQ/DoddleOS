@@ -9,7 +9,9 @@ argument-hint: [content-file] [target-keyword]
 
 **Standards**: Token efficiency, sacrifice grammar for concision, list unresolved questions at end.
 
-**Skills**: Activate `seo-mastery`, `content-strategy` skills.
+**Skills**: Activate `seo-onpage` (id `doddle.seo.seo-onpage`) for titles, metas and headings, `seo-technical` (id `doddle.seo.seo-technical`) for indexability and rendering, `seo-internal-linking` (id `doddle.seo.seo-internal-linking`) for link architecture, plus `seo-mastery` for the strategy frame.
+
+**Toolkit**: `dseo` (pack `doddle-seo-geo-skills`) — `dseo technical <url>` and `dseo score <url>` produce the measured on-page and technical evidence; `dseo audit <url>` covers the whole site.
 
 **Components**: Reference `./.claude/components/interactive-questions.md`
 

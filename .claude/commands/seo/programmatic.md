@@ -9,7 +9,9 @@ argument-hint: [keyword-pattern-or-context]
 
 **Standards**: Token efficiency, sacrifice grammar for concision, list unresolved questions at end.
 
-**Skills**: Activate `programmatic-seo`, `seo-mastery`, `schema-markup` skills.
+**Skills**: Activate `seo-programmatic` (id `doddle.seo.seo-programmatic`) for pages-at-scale quality gates over a real crawl, plus `programmatic-seo` (id `doddle.marketing.programmatic-seo`) for the template and data strategy.
+
+**Toolkit**: `dseo` (pack `doddle-seo-geo-skills`) — `dseo audit <site>` measures what the current pages score before a scale-up decision.
 
 **Components**: Reference `./.claude/components/interactive-questions.md`
 

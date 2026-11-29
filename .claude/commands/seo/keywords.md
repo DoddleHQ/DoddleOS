@@ -9,7 +9,9 @@ argument-hint: [topic-or-seed-keyword]
 
 **Standards**: Token efficiency, sacrifice grammar for concision, list unresolved questions at end.
 
-**Skills**: Activate `seo-mastery`, `content-strategy` skills.
+**Skills**: Activate `seo-keyword-research` (id `doddle.seo.seo-keyword-research`) for intent and clustering, `seo-keyword-clustering` (id `doddle.seo.seo-keyword-clustering`) for SERP-overlap clusters and cannibalising queries, plus `seo-mastery` for strategy framing.
+
+**Toolkit**: `dseo` (pack `doddle-seo-geo-skills`) — `dseo cluster` groups overlapping SERP keywords, `dseo cannibalize` finds queries split across pages; keyword volume via Semrush / DataForSEO.
 
 **Components**: Reference `./.claude/components/interactive-questions.md`
 

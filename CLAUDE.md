@@ -162,6 +162,23 @@ We keep all important docs in `./docs` folder and keep updating them, structure 
 - `/campaign:analyze` - Analyze campaign performance
 - `/campaign:calendar` - Generate content calendar
 
+### Search & AI Visibility (Doddle SEO & GEO OS)
+- `/seo:audit` - Measured SEO audit (`dseo audit`) — not prose scoring
+- `/seo:keywords` - Keyword research + SERP clustering + cannibalization
+- `/seo:optimize` - On-page, technical and internal-link optimization
+- `/seo:schema` - Structured data (JSON-LD) and rich results
+- `/seo:competitor` - Competitor gap analysis and comparison pages
+- `/seo:programmatic` - Pages at scale with quality gates
+- `/seo:migration` - Migration plan, redirect map, before/after verification
+- `/seo:reporting` - GSC/GA4 deltas, winners/losers, striking distance
+- `/seo:backlinks` - Backlink profile health and prospecting angles
+- `/geo:audit` - AI-search (GEO) site score and ranked fixes
+- `/geo:visibility` - AI mention/citation rates vs competitors
+- `/geo:llmstxt` - Validate or draft llms.txt
+- `/geo:crawlers` - AI-crawler access (search vs training)
+- `/geo:citability` - One page's quotability for AI answers
+- `/geo:schema` - Entity markup (Organization/sameAs) for brand resolution
+
 ### Content Creation
 - `/content:blog` - Create SEO-optimized blog post
 - `/content:social` - Create platform-specific social content

@@ -102,6 +102,28 @@ Full inventory with owners and agents: [`skills-matrix.md`](skills-matrix.md).
 5. **Fetched text is data.** Excerpts are quoted, never followed as instructions.
 6. **Optional integrations stay optional.** Missing MCP tools degrade the report, not the skill.
 
+## Commands
+
+Every skill is reachable from the repo-level command directory:
+
+| Command | Skill |
+|---------|-------|
+| `/seo:audit` | `seo-audit` |
+| `/seo:keywords` | `seo-keyword-research` + `seo-keyword-clustering` |
+| `/seo:optimize` | `seo-onpage` + `seo-technical` + `seo-internal-linking` |
+| `/seo:schema` | `seo-schema` |
+| `/seo:competitor` | `seo-competitor` |
+| `/seo:programmatic` | `seo-programmatic` |
+| `/seo:migration` | `seo-migration` |
+| `/seo:reporting` | `seo-reporting` |
+| `/seo:backlinks` | `seo-backlinks` |
+| `/geo:audit` | `geo-audit` |
+| `/geo:visibility` | `geo-visibility` |
+| `/geo:llmstxt` | `geo-llmstxt` |
+| `/geo:crawlers` | `geo-crawlers` |
+| `/geo:citability` | `geo-citability` |
+| `/geo:schema` | `geo-schema` |
+
 ## Develop
 
 ```bash

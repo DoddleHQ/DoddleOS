@@ -407,6 +407,18 @@ Fallback: if tool unavailable, state data as NOT AVAILABLE per `data-reliability
 
 ---
 
+---
+
+## Measured Layer (`doddle.seo.*`)
+
+The deterministic counterpart lives in the peer pack `doddle-seo-geo-skills`:
+
+- `doddle.seo.seo-audit` — whole-site audit with computed technical/schema scores (`dseo audit`)
+- `doddle.seo.seo-technical` — indexability, canonical, rendering, hygiene (`dseo technical`)
+
+Run `dseo` for every number and let the sibling skill narrate it. If that pack is not
+installed, say the measurement layer is unavailable — never estimate its scores.
+
 ## Questions to Ask
 
 1. What topic or URL should be optimized?

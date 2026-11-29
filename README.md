@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Claude_Code%20|%20Cursor%20|%20Copilot-Compatible-blueviolet" alt="AI Assistants">
   <br>
   <img src="https://img.shields.io/badge/Agents-127-green" alt="Agents">
-  <img src="https://img.shields.io/badge/Commands-250-orange" alt="Commands">
+  <img src="https://img.shields.io/badge/Commands-259-orange" alt="Commands">
   <img src="https://img.shields.io/badge/Skills-277-blue" alt="Skills">
 </p>
 
@@ -174,6 +174,14 @@ cp -r doddleOS-marketing/.claude/workflows/* ~/.claude/workflows/
 /content:good "Blog post about AI marketing"
 /content:editing "polish this draft"
 /seo:keywords "ai marketing automation"
+```
+
+### Search & AI Visibility
+
+```bash
+/seo:audit https://example.com      # measured audit, not prose
+/geo:audit https://example.com      # AI-search readiness
+/seo:keywords "project management software"
 ```
 
 ### Conversion Optimization

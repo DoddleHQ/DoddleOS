@@ -9,7 +9,9 @@ argument-hint: [page-type-or-url]
 
 **Standards**: Token efficiency, sacrifice grammar for concision, list unresolved questions at end.
 
-**Skills**: Activate `schema-markup`, `seo-mastery` skills.
+**Skills**: Activate `seo-schema` (id `doddle.seo.seo-schema`) for JSON-LD validation and rich-result mapping, plus `schema-markup` (id `doddle.marketing.schema-markup`) for the implementation guide and placement.
+
+**Toolkit**: `dseo` (pack `doddle-seo-geo-skills`) — `dseo schema <url>` parses the live JSON-LD and reports types, `sameAs`, errors and warnings.
 
 **Components**: Reference `./.claude/components/interactive-questions.md`
 
