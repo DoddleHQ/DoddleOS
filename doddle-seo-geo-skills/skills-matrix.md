@@ -31,7 +31,7 @@
 | `seo-internal-linking` | `dseo audit` + advisory | technical-auditor | Hub-spoke architecture, anchors, orphans |
 | `seo-hreflang` | `dseo technical` + advisory | technical-auditor | International / hreflang |
 | `seo-keyword-research` | live `semrush.domainOverview`, `dataforseo.serpGoogle` | seo-strategist | Intent, clustering, URL decisions |
-| `seo-keyword-clustering` | `dseo cluster`, `dseo cannibalize` + live `dataforseo.serpGoogle`/`gsc.getSearchAnalytics` | seo-strategist | SERP-overlap clusters and cannibalising queries |
+| `seo-keyword-clustering` | `dseo cluster`, `dseo cannibalize`, `dseo gsc-import` + live `dataforseo.serpGoogle`/`gsc.getSearchAnalytics` | seo-strategist | SERP-overlap clusters and cannibalising queries |
 | `seo-topical-map` | advisory | seo-strategist | Clusters and topical authority |
 | `seo-content-brief` | advisory + live SERP | seo-strategist | Ready-to-write briefs |
 | `seo-competitor` | `dseo audit` + live tools | seo-strategist | Gap analysis and comparison pages |
@@ -40,7 +40,7 @@
 | `seo-local` | `dseo schema` + advisory | seo-strategist | GBP, NAP, local intent |
 | `seo-ecommerce` | `dseo schema`, `dseo audit` | seo-strategist | Category/PDP, facets, variants |
 | `seo-strategy` | advisory + notion/hubspot | seo-strategist | Roadmap and prioritisation |
-| `seo-reporting` | live `gsc.getSearchAnalytics`, `ga4.getReport` | seo-strategist | Deltas, winners/losers, forecasts |
+| `seo-reporting` | live `gsc.getSearchAnalytics`, `ga4.getReport`, or `dseo gsc-import` on a user export | seo-strategist | Deltas, winners/losers, forecasts |
 | `seo-sxo` | live `dataforseo.serpGoogle` + `dseo score` | seo-strategist | SERP features and CTR |
 | `seo-programmatic` | `dseo audit` + advisory | technical-auditor | Pages at scale, quality gates |
 | `seo-migration` | `dseo technical`/`audit` + advisory | technical-auditor | Redirects and post-launch checks |

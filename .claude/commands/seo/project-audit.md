@@ -24,6 +24,7 @@ argument-hint: [url property window]
 1. **Fix the frame.** Get the site URL, the GSC property, the current window, and the comparison basis. State all four before any number. A percentage without a window and a base is not a finding.
 2. **Measure the site.** Run `dseo audit <url> --json`. Keep `scores.composite`, `completeness.categories`, and `findings[]` — this is the *deterministic* half of the audit.
 3. **Pull the search layer.** Call `gsc.getSearchAnalytics` for clicks, impressions, CTR and average position by query **and** by page, current window vs comparison. Call `ga4.getReport` for organic sessions and conversions on the same windows. Tag them `live` — never blend them into the deterministic score.
+   **If the Search Console MCP server is not configured, ask the user for a Performance export** (Performance → Export → CSV/XLSX) and run `dseo gsc-import <file> --window "<window>" --compare <previous.csv>`; it computes the same four checks deterministically. A queries-only export has no page per query, so cannibalisation stays NOT AVAILABLE — export both dimensions rather than estimating it.
 4. **Run the four standard GSC checks** and keep each one separate:
    - CTR anomalies at position ≤ 5 — a strong rank with a weak CTR is a snippet problem, not a ranking problem.
    - Striking distance — queries at position 8–20, the cheapest visible wins.

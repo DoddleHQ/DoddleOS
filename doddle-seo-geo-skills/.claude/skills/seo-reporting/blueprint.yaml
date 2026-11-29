@@ -8,11 +8,13 @@ inputs:
   - {name: window, type: string, required: true, description: "Current window, e.g. last 28 days"}
   - {name: comparison, type: string, required: true, description: "Comparison basis, e.g. previous 28 days"}
   - {name: segment, type: string, required: false, description: "Query/page filter to focus the report"}
+  - {name: export, type: file, required: false, description: "Search Console Performance export (CSV/XLSX) when the MCP server is not configured"}
 outputs:
   - {name: report, type: markdown, description: "Winners/losers, CTR anomalies, striking distance, cannibalisation, deltas"}
   - {name: gsc, type: json, description: "The GSC search-performance payload"}
   - {name: ga4, type: json, description: "The GA4 report payload"}
 tools:
+  - {id: doddle.tool.cli.dseo, required: false, fallback: manual_review}
   - {id: doddle.tool.v1.gsc.getSearchAnalytics, required: false, fallback: manual_review}
   - {id: doddle.tool.v1.ga4.getReport, required: false, fallback: manual_review}
 integrations:
@@ -21,5 +23,6 @@ integrations:
 nodes:
   - {id: gsc, type: tool, ref: doddle.tool.v1.gsc.getSearchAnalytics, needs: [inputs], produces: [gsc]}
   - {id: ga4, type: tool, ref: doddle.tool.v1.ga4.getReport, needs: [inputs], produces: [ga4]}
-  - {id: narrate, type: agent, ref: seo-strategist, needs: [gsc, ga4], produces: [report]}
+  - {id: import, type: tool, ref: doddle.tool.cli.dseo, needs: [inputs], produces: [imported_evidence]}
+  - {id: narrate, type: agent, ref: seo-strategist, needs: [gsc, ga4, import], produces: [report]}
 on_fail: {retry: 1, fallback: manual_review}

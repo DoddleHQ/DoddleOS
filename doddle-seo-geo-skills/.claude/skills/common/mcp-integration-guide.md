@@ -32,8 +32,8 @@ cover live, property-specific data.
 
 | Tool missing | What to do |
 |--------------|------------|
-| `gsc.getSearchAnalytics` | Report organic performance as NOT AVAILABLE; do not substitute third-party estimates |
-| `ga4.getReport` | Report sessions/conversions as NOT AVAILABLE; still run deterministic audit |
+| `gsc.getSearchAnalytics` | Ask the user for a Search Console Performance export (Performance → Export → CSV/XLSX) and run `dseo gsc-import`; only if neither path is available, report organic performance as NOT AVAILABLE — never substitute third-party estimates |
+| `ga4.getReport` | Ask the user for a GA4 export, or report sessions/conversions as NOT AVAILABLE — still run the deterministic audit |
 | `semrush.domainOverview` | Ask the user for target keywords; do not invent search volume |
 | `dataforseo.serpGoogle` | Use the deterministic audit; note SERP-feature checks were skipped |
 | `ahrefs.backlinks` | Run `dseo` technical audit; mark backlink section NOT AVAILABLE |

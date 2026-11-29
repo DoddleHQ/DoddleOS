@@ -16,6 +16,7 @@ Commands::
     dseo visibility <file>    [--json] [--brand B] [--site S] [--competitors a,b]
     dseo cluster  <file>      [--json] [--threshold 0.4]
     dseo cannibalize <file>   [--json]
+    dseo gsc-import <export> [--window W] [--compare FILE] [--compare-window W] [--out FILE]
     dseo html  <envelope.json> [--out FILE] [--title T]
     dseo doctor
 """
@@ -37,6 +38,7 @@ from .audit import audit_site
 from .clustering import cluster_envelope, cannibalize_envelope
 from .envelope import CURRENT, make_envelope, tier_for, utc_now
 from .fetch import fetch
+from .gsc import gsc_import_envelope
 from .htmlparse import parse
 from .htmlreport import render_html
 from .report import render_markdown
@@ -291,6 +293,18 @@ def cmd_cannibalize(args: argparse.Namespace) -> int:
     return 0 if env["ok"] else 1
 
 
+def cmd_gsc_import(args: argparse.Namespace) -> int:
+    env = gsc_import_envelope(
+        args.target,
+        window=args.window,
+        compare_path=args.compare,
+        compare_window=args.compare_window,
+        out_path=args.out,
+    )
+    _emit(env, _wants_json(args))
+    return 0 if env["ok"] else 1
+
+
 def cmd_html(args: argparse.Namespace) -> int:
     try:
         with open(args.target, encoding="utf-8") as fh:
@@ -397,6 +411,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("cannibalize", parents=[common],
                         help="cannibalising queries from a GSC export (CSV or JSON)")
     sp.set_defaults(func=cmd_cannibalize)
+
+    sp = sub.add_parser("gsc-import",
+                        help="import a Search Console Performance export (CSV/XLSX) and run the standard checks")
+    sp.add_argument("target", metavar="export",
+                    help="Search Console Performance export (CSV, XLSX) or JSON rows")
+    sp.add_argument("--window", help="label for the window the export covers, e.g. 'last 28 days'")
+    sp.add_argument("--compare", help="previous window's export, for winners/losers")
+    sp.add_argument("--compare-window", help="label for the comparison window")
+    sp.add_argument("--out", help="write canonical rows JSON (feed to `dseo cannibalize`)")
+    sp.add_argument("--json", action="store_true", help="force JSON output")
+    sp.set_defaults(func=cmd_gsc_import)
 
     sp = sub.add_parser("html", parents=[common],
                         help="render a saved dseo envelope as self-contained HTML")

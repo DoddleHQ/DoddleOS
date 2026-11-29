@@ -11,14 +11,40 @@ description: "When the user wants an SEO performance report or forecast: organic
 Report what organic search actually did for the user's property — from Search Console and GA4 —
 with the window and the comparison basis stated on every number. Never substitute an estimate.
 
-## Advisory (no toolkit)
+## Deterministic Toolkit
 
-This skill runs no deterministic `dseo` command; there is nothing on a crawled page that answers
-"how did we perform". Every input is `live` and comes from the user's own property:
+There is nothing on a crawled page that answers "how did we perform" — the search layer comes
+from Search Console. Two ways to get it:
+
+| Path | Command | When |
+|------|---------|------|
+| **Live (preferred)** | `doddle.tool.v1.gsc.getSearchAnalytics` | The Search Console MCP server is configured |
+| **Export (fallback)** | `dseo gsc-import <export> [--window W] [--compare FILE] [--compare-window W]` | The user exports Performance → Export (CSV or XLSX) and drops the file in |
+
+`dseo gsc-import` parses the GSC export as downloaded — section labels, the `Totals` row, and
+`CTR`/`Position` formatting included — and computes the four standard checks deterministically:
+
+```
+dseo gsc-import gsc-export.csv --window "last 28 days" \
+  --compare gsc-prev.csv --compare-window "previous 28 days" \
+  --out gsc-rows.json
+```
+
+Read `totals`, `checks.ctr_anomalies`, `checks.striking_distance`, `signals[]`, `findings[]`, and
+`completeness.missing`. `--out` writes canonical rows you can feed straight into
+`dseo cannibalize`.
+
+**A GSC export carries one dimension.** A *Queries* export has no page, so cannibalisation is
+`NOT AVAILABLE` (it appears in `completeness.missing` as `page_dimension`); a *Pages* export has no
+query. Export both dimensions, or use the MCP/API path, to get the full picture. Say which is
+missing rather than estimating it.
+
+Everything below is `live` and comes from the user's own property — whether it arrived through the
+MCP server or a file the user exported:
 
 | Input | Source | If unavailable |
 |-------|--------|----------------|
-| Clicks, impressions, CTR, average position by query and by page; current vs previous period | `doddle.tool.v1.gsc.getSearchAnalytics` | Print `⚠️ NOT AVAILABLE — configure Search Console`; do not substitute a third-party or modelled figure |
+| Clicks, impressions, CTR, average position by query and by page; current vs previous period | `doddle.tool.v1.gsc.getSearchAnalytics`, or `dseo gsc-import` on a user export | Ask the user for a Performance export (Performance → Export → CSV/XLSX). If neither is available, print `⚠️ NOT AVAILABLE — configure Search Console or attach a Performance export`; do not substitute a third-party or modelled figure |
 | Sessions and conversions (organic, and by landing page) | `doddle.tool.v1.ga4.getReport` | Print `⚠️ NOT AVAILABLE — configure GA4`; still report Search Console data |
 
 Search Console supplies search-side metrics; GA4 supplies on-site sessions and conversions.
@@ -39,8 +65,10 @@ workspace, and in chat it is three bullets plus the artifact path — never the 
    periods from the user. State both before any number. A percentage without a window and a
    base is not a finding.
 2. **Pull Search Console.** Call `doddle.tool.v1.gsc.getSearchAnalytics` for clicks, impressions, CTR, and
-   average position grouped by query **and** by page, current vs previous. If unavailable, emit
-   `⚠️ NOT AVAILABLE — configure Search Console` and skip to step 6.
+   average position grouped by query **and** by page, current vs previous.
+   If the MCP server is not configured, **ask the user for a Performance export** and run
+   `dseo gsc-import <file> [--compare <prev>]`. If neither path is available, emit
+   `⚠️ NOT AVAILABLE — configure Search Console or attach a Performance export` and skip to step 6.
 3. **Pull GA4.** Call `doddle.tool.v1.ga4.getReport` for organic sessions and conversions, the
    same windows. If unavailable, emit `⚠️ NOT AVAILABLE — configure GA4`.
 4. **Classify winners and losers** by the delta between windows, and name each with its query or
@@ -87,7 +115,8 @@ Hard rules:
 | Mistake | Why It's Wrong | Do This Instead |
 |---------|----------------|-----------------|
 | Reporting a delta with no window or base | A percentage alone is not a finding | State "current window vs previous window" every time |
-| Estimating traffic when Search Console is missing | Fabricates a metric | Print `⚠️ NOT AVAILABLE — configure Search Console` |
+| Estimating traffic when Search Console is missing | Fabricates a metric | Ask for a Performance export, then `dseo gsc-import`; otherwise print `⚠️ NOT AVAILABLE` |
+| Reading cannibalisation from a queries-only export | The export has no page per query | It is `NOT AVAILABLE` (`page_dimension`) — export both dimensions |
 | Calling a CTR problem without checking position | Low CTR at position 30 is expected, not a snippet flaw | Only flag CTR anomalies at position ≤ 5 |
 | Treating rank-5 queries as striking distance | Striking distance is the push-to-page-one band | Use position 8–20 for striking distance |
 | Missing cannibalisation | Two URLs splitting one intent cap each other | Flag URLs sharing a query/intent, then consolidate via strategy |

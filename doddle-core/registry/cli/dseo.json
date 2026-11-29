@@ -19,6 +19,7 @@
     "visibility",
     "cluster",
     "cannibalize",
+    "gsc-import",
     "html",
     "doctor",
     "version"
