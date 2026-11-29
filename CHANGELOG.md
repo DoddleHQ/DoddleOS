@@ -1,3 +1,23 @@
+## [1.22.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.22.0...v1.22.1) (2026-11-29)
+
+
+### 🐞 Bug Fixes
+
+* **core:** repair three broken relative links and add a CI link/anchor check ([1efc9ab](https://github.com/DoddleHQ/DoddleOS/commit/1efc9ab826991f502669de822ad1783b722a70b7))
+
+
+### 📚 Documentation
+
+* **core:** add an end-to-end opencode guide for running the full SEO project audit ([bcb06f8](https://github.com/DoddleHQ/DoddleOS/commit/bcb06f8c612fab966949264688b860eb927e3236))
+* **core:** add the harness registry and complete the harness matrix for Grok, Copilot and hosted apps ([ad861a9](https://github.com/DoddleHQ/DoddleOS/commit/ad861a9a0c5256d932901144a1940b54cd5a1936))
+* **core:** document shell-profile configuration for every harness (zsh, bash, persistent credentials) ([780ae67](https://github.com/DoddleHQ/DoddleOS/commit/780ae67ad38d2856e4f605474fdcbcaf0b81be95))
+* **core:** document the opencode desktop app — V2-only client, config sharing and Dock PATH caveats ([ea013bb](https://github.com/DoddleHQ/DoddleOS/commit/ea013bbeb793eca0ce3c9e24b2afbb1c703b00fc))
+* **core:** fix stale version labels, the opencode command row, and add the toolkit copy to the generic install ([f84b92a](https://github.com/DoddleHQ/DoddleOS/commit/f84b92a543c635bbe50ad3e216999ec7c23f69c7))
+* **core:** make the opencode audit guide desktop-first and drop the CLI-version detour ([1839ed3](https://github.com/DoddleHQ/DoddleOS/commit/1839ed3dbac1054300fad435ca83148768038fe7))
+* **core:** make the opencode audit setup paste-ready, non-clobbering and layout-correct ([7157971](https://github.com/DoddleHQ/DoddleOS/commit/7157971ca32a719f5d5edd1787af2728e01546f1))
+* **core:** strip shell comments from paste blocks and note the zsh interactive_comments default ([ef7b081](https://github.com/DoddleHQ/DoddleOS/commit/ef7b081226b7d607039e27c8bf66bc6a5babd759))
+* record hosted-app constraints for Gemini app and ChatGPT web ([a828a39](https://github.com/DoddleHQ/DoddleOS/commit/a828a39d48032cde668ef896cf44ff57f19f8c39))
+
 ## [1.22.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.21.0...v1.22.0) (2026-11-29)
 
 
