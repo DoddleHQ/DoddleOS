@@ -608,6 +608,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 - [Model Context Protocol](https://modelcontextprotocol.io)
 
 ### Community
+- [Harness setup — Claude Code, opencode, Gemini CLI](docs/harness-setup.md) — where each app reads skills/commands, and the MCP config for Search Console
 - [GitHub Issues](https://github.com/DoddleHQ/DoddleOS/issues)
 - [GitHub Discussions](https://github.com/DoddleHQ/DoddleOS/discussions)
 

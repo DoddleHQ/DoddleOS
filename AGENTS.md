@@ -37,6 +37,13 @@ Before doing a task in any covered domain:
 | MCP config (`.claude/.mcp.json`) | ⚠️ format per tool | Tool ids are stable and portable: `doddle.tool.v1.<server>.<tool>` |
 | `GEMINI.md` | ⚠️ role-specific | Defines an MCP-proxy JSON-only sub-role for Gemini CLI — do **not** treat it as primary agent instructions |
 
+## Running in other agents
+
+The skills, references and CLIs are portable; **command files and MCP config are not**. Where each
+app looks for skills, commands and context — plus the exact Search Console MCP config for Claude
+Code, opencode and Gemini CLI — is in [`docs/harness-setup.md`](docs/harness-setup.md). Read it
+before telling a user to run a DoddleOS skill in another harness.
+
 ## Multi-step tasks
 
 - Check `.claude/workflows/` for an existing workflow covering the task (marketing, sales, CRM) before improvising.
