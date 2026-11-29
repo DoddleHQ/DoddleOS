@@ -21,6 +21,7 @@
 | **Grok Build** (`grok`) | `.grok/skills/`, **`.agents/skills/`**, **`.claude/skills/`**, `.cursor/skills/` | `~/.grok/skills/`, `~/.agents/skills/`, `~/.claude/skills/` | `.grok/commands/`, `.agents/commands/`, `.claude/commands/` (flat `*.md` → slash command) | `AGENTS.md`, `CLAUDE.md`, `AGENT.md`, `Agents.md` |
 | **GitHub Copilot CLI** | **`.github/skills/`**, `.agents/skills/`, **`.claude/skills/`** | `~/.copilot/skills/`, `~/.agents/skills/` | skills *are* slash commands | `AGENTS.md`, `.github/instructions/` |
 | **Cursor** | `.cursor/skills/`, `.agents/skills/` | `~/.cursor/skills/` | — | `AGENTS.md`, `.cursor/rules/` |
+| **opencode desktop** (macOS/Windows/Linux) | *same as the CLI* — it is a client of the same OpenCode 2 server | *same as the CLI* | *same as the CLI* | `AGENTS.md` |
 
 Skill priority where several are scanned (GitHub Copilot CLI): `.github/skills/` > `.agents/skills/`
 > `.claude/skills/` — first match wins for a duplicate name, so a `.claude/skills/` pack is picked
@@ -377,6 +378,48 @@ python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok"
 ```
 
 `command -v dseo` prints nothing if you skipped the PATH step — that is expected and harmless.
+
+## 3d. The opencode desktop app
+
+The desktop app (macOS, Windows, Linux) is **a client of the same OpenCode 2 server** the
+terminal talks to — it owns nothing extra. Project config (`opencode.json`),
+`.opencode/commands/`, `.claude/skills/`, MCP servers and providers are the same files, so
+**every install step in §2 applies unchanged**. Only three things differ.
+
+**1. It is OpenCode 2 only.** It refuses a v1 server (*"which isn't compatible with this app"*).
+Check what you have:
+
+```bash
+opencode --version
+```
+
+A bare number like `1.19.4` is v1. Upgrade before opening the app:
+
+```bash
+curl -fsSL https://opencode.ai/v2/install | bash
+```
+
+Desktop builds: `brew install --cask opencode-desktop`, or the DMG/EXE/deb/rpm/AppImage from
+[opencode.ai/download](https://opencode.ai/download).
+
+**2. Upgrade the CLI *before* you run `opencode mcp add`.** v1 writes the server straight under
+`mcp`; **V2 requires it under `mcp.servers`** and ignores the old shape. A v1-written entry is
+invisible to the V2 server.
+
+**3. A Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`.** Environment variables
+exported in your shell profile are invisible to it:
+
+- Put the credential **path literally** in the config. `opencode mcp add --env
+  GOOGLE_APPLICATION_CREDENTIALS="$HOME/gsc-service-account.json"` writes the *expanded absolute
+  path*, not a `{env:...}` placeholder — so it works from the Dock. Do not "improve" it into
+  `{env:GOOGLE_APPLICATION_CREDENTIALS}`: that reintroduces the dependency on a shell.
+- The MCP server's own command must resolve from the app's PATH. macOS builds the GUI PATH from
+  `/etc/paths` and `/etc/paths.d/*` — check `cat /etc/paths` and keep the binary in one of those
+  directories, or use its absolute path in `command`.
+
+Manage servers from the app itself (**Extensions → MCP servers**) or from the CLI — both write the
+same config file. The app's built-in terminal tab and browser are for *you*; the agent's shell
+tool runs on the server, in the project directory.
 
 ## 4. Running the SEO audit in each app
 

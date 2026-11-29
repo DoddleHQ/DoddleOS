@@ -195,6 +195,13 @@ Two rules that bite:
 
 ## Step 6 — Verify in opencode
 
+> **Using the opencode desktop app?** It is a client of the same OpenCode 2 server, so Steps 1–3
+> and 5–7 are identical — but the app is **V2 only** (your CLI may still be v1), and a
+> Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`. See
+> [harness-setup.md §3d](harness-setup.md#3d-the-opencode-desktop-app) before you run
+> `opencode mcp add` — v1 writes a config shape V2 ignores.
+
+
 Start opencode in the project, then:
 
 - `/mcps` → the server should be **connected**

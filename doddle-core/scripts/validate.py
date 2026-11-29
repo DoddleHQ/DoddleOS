@@ -161,7 +161,7 @@ def check_harness_registry(errors, warnings):
         if hid in seen:
             errors.append(f"{path}: duplicate harness id '{hid}'")
         seen.add(hid)
-        if h.get("surface") not in {"cli", "ide", "hosted", "api"}:
+        if h.get("surface") not in {"cli", "ide", "desktop", "hosted", "api"}:
             errors.append(f"{path}: harness '{hid}' unknown surface '{h.get('surface')}'")
         if h.get("skillFormat") not in {"folder", "upload", "none"}:
             errors.append(f"{path}: harness '{hid}' unknown skillFormat '{h.get('skillFormat')}'")
