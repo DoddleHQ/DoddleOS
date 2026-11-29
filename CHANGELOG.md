@@ -1,3 +1,15 @@
+## [1.21.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.20.1...v1.21.0) (2026-11-29)
+
+
+### 🚀 Features
+
+* **core:** generate opencode and Gemini CLI command ports; scope GEMINI.md to the MCP-proxy sub-role ([f8bd313](https://github.com/DoddleHQ/DoddleOS/commit/f8bd313834226a2654457b038eb4556fc2518b80))
+
+
+### 📚 Documentation
+
+* add harness setup guide for Claude Code, opencode and Gemini CLI ([ead1483](https://github.com/DoddleHQ/DoddleOS/commit/ead14839ebad574d954636c1dc056d66f3e3cf28))
+
 ## [1.20.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.20.0...v1.20.1) (2026-11-29)
 
 
