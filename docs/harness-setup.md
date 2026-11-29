@@ -14,7 +14,7 @@
 | App | Project skills | User skills | Project commands | Context file |
 |-----|----------------|-------------|------------------|--------------|
 | **Claude Code** | `.claude/skills/` | `~/.claude/skills/` | `.claude/commands/**/*.md` | `CLAUDE.md` (+ `AGENTS.md` if configured) |
-| **opencode** | `.opencode/skills/`, **`.claude/skills/`**, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `.opencode/command/*.md` (+ MCP prompts become `/<server>:<prompt>`) | `AGENTS.md` only (V2 does **not** fall back to `CLAUDE.md`) |
+| **opencode** | `.opencode/skills/`, **`.claude/skills/`**, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `.opencode/commands/**/*.md` (nested → `/group/name`; the legacy singular `command/` is also discovered) + MCP prompts become `/<server>:<prompt>` | `AGENTS.md` only (V2 does **not** fall back to `CLAUDE.md`) |
 | **Gemini CLI** | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/commands/*.toml` (nested → `/dir:cmd`) | `general.context.fileName` — defaults to `["AGENTS.md", "GEMINI.md"]` |
 | **Antigravity CLI** | `.agents/skills/` | `~/.agents/skills/` | `.agents/commands/` | `AGENTS.md` |
 | **Codex** (CLI, IDE extension, ChatGPT desktop app) | `.agents/skills/` (walked from cwd up to the repo root) | `~/.agents/skills/` | built-in | `AGENTS.md` |
@@ -276,6 +276,9 @@ CLI uses `mcp_<server>_<tool>`; Grok Build uses `<server>__<tool>`. Our skills r
 **logical** tool IDs (`doddle.tool.v1.gsc.getSearchAnalytics`) in the blueprint, and the agent maps
 them to whatever the host exposes — that mapping is the agent's job, and the fallback is
 `⚠️ NOT AVAILABLE — configure Search Console`.
+
+A full, copy-pasteable setup — install the pack, wire Search Console, run the audit — is in
+[`docs/opencode-project-audit.md`](opencode-project-audit.md).
 
 ## 4b. Hosted apps — Gemini app, ChatGPT web, Grok chat, M365 Copilot (no local shell)
 

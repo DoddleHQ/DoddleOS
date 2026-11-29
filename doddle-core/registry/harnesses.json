@@ -46,7 +46,7 @@
         "user": ["~/.config/opencode/skills/", "~/.claude/skills/", "~/.agents/skills/"]
       },
       "commandPaths": {
-        "project": [".opencode/command/*.md"],
+        "project": [".opencode/commands/**/*.md"],
         "invocation": "/seo/audit"
       },
       "contextFiles": ["AGENTS.md"],
