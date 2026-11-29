@@ -1,11 +1,13 @@
 # Full SEO project audit in opencode — step by step
 
-> Install the SEO/GEO pack into **your** project, wire Search Console, run the deterministic
-> crawl, and get one prioritised action list. Verified November 2026 against opencode's MCP and
-> commands docs.
+> **Desktop-first.** The opencode desktop app is the primary surface here. The only Terminal
+> work is a one-time file copy — and the app has its own **built-in terminal tab** if you would
+> rather stay inside it. Verified November 2026 against opencode's desktop, MCP and commands
+> docs.
 >
-> Every block below is **paste-ready** and runs from your project directory. No placeholder
-> paths — the only paths involved are your project and one clone you make once.
+> Every shell block here is **paste-ready and comment-free**. (zsh runs a `#` line as a command,
+> because `interactive_comments` is off by default — see
+> [harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash).)
 
 The audit has two halves, and only one of them needs credentials:
 
@@ -14,40 +16,44 @@ The audit has two halves, and only one of them needs credentials:
 | **Measured crawl** — indexability, schema, citability, technical | `dseo` (local Python, deterministic) | nothing — it always works with a shell |
 | **Search layer** — clicks, impressions, CTR, position, winners/losers | Search Console (live MCP) or a GSC export | the audit is crawl-only and says so in its headline |
 
-> **zsh note.** zsh has `interactive_comments` **off** by default, so a `#` line in an
-> interactive shell is executed as a command (`zsh: command not found: #`). Every block in this
-> guide is therefore comment-free — paste them exactly as written. If you want `#` comments back
-> in your shell, add `setopt interactive_comments` to `~/.zshrc` — see
-> [harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash).
+---
+
+## What you need first
+
+- [ ] The **opencode desktop app** — [opencode.ai/download](https://opencode.ai/download) (macOS `.dmg`, Windows `.exe`, Linux `.deb`/`.rpm`/`.AppImage`) or `brew install --cask opencode-desktop`
+- [ ] A model provider — connect it inside the app
+- [ ] **Python 3.9+** and **Node 18+** (for `npx`) on the machine
+- [ ] Your site publicly crawlable
+- [ ] *(optional, Step 6)* a Google Search Console property
 
 ---
 
-## Step 0 — Open Terminal in your project
+## Step 1 — Open your project in the app
 
-Open Terminal, change into the project you want to audit, and confirm where you are:
+Launch the app and open your project folder. It appears under **Projects**; sessions run in tabs
+beside it.
+
+This is worth knowing once: the desktop app is **a client of the same OpenCode server** the
+terminal talks to. It owns nothing extra — your project config (`opencode.json`), your
+`.opencode/commands/`, your `.claude/skills/`, your MCP servers and your provider are the *same
+files*. So anything you set up in the app is visible in the terminal, and the other way round.
+
+---
+
+## Step 2 — Install the SEO pack into the project (one-time copy)
+
+Open the **terminal tab beside your session** in the app (or Terminal.app), make sure you are in
+your project folder, and paste this block:
 
 ```bash
 pwd
 ```
 
-`pwd` must print your project directory. Every command below is relative to that directory.
-
----
-
-## Step 1 — Fetch DoddleOS once
+`pwd` must print your project directory. Then:
 
 ```bash
 test -d "$HOME/.doddleos/.git" || git clone --depth 1 https://github.com/DoddleHQ/DoddleOS.git "$HOME/.doddleos"
 ```
-
-Re-running it is harmless — the clone is skipped when it already exists.
-
-The clone root **is** the pack layout: `doddle-seo-geo-skills/`, `.opencode/`, `docs/`, and so on
-sit directly inside it — there is no extra `Skills/` level.
-
----
-
-## Step 2 — Merge the pack into your project
 
 ```bash
 mkdir -p .claude/skills .claude/agents .opencode/commands/seo scripts
@@ -67,8 +73,8 @@ What each line does:
 | `scripts/` | the `dseo` toolkit, at the project root, because the skills call `python3 scripts/dseo …` |
 | `.opencode/commands/seo/` | the slash-command ports, including `project-audit.md` |
 
-**`--ignore-existing` means nothing you already have is overwritten.** Existing files stay as they
-are; to take a newer version of one, delete it and re-run the line.
+**`--ignore-existing` means nothing you already have is overwritten.** To take a newer version of
+a file, delete it and re-run the line.
 
 > No `rsync`? The equivalent is `cp -Rn <source>/. <destination>/`. macOS's `cp` exits 1 when it
 > skips an existing file — harmless, but noisy.
@@ -78,40 +84,70 @@ are; to take a newer version of one, delete it and re-run the line.
 ## Step 3 — Smoke test
 
 ```bash
-test -f .opencode/commands/seo/project-audit.md && echo "command port: ok"
-python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok"
+test -f .opencode/commands/seo/project-audit.md && echo "command port: ok" || echo "command port: MISSING"
+python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok" || echo "toolkit: FAILED"
 ```
 
 Two checks, and they are the only two that matter:
 
 - **the command port exists** — the `/seo/project-audit` workflow is in place;
 - **`dseo doctor` exits 0** — the toolkit imports, the interpreter is new enough, and the scripts
-  landed where the skills expect them. (It exits 1 if any check fails.)
+  landed where the skills expect them.
 
-A skill *count* proves nothing here: a project that already has its own skills will have a
-different number every time, and the count says nothing about whether the audit can run.
+A skill *count* proves nothing: a project that already has its own skills has a different number
+every time, and the count says nothing about whether the audit can run.
 
-Full toolkit output:
+To see the full toolkit report:
 
 ```bash
 python3 scripts/dseo doctor
 ```
 
+---
+
+## Step 4 — Connect a model provider
+
+Inside the app, connect your provider and pick a model (the app's model picker, or `/connect`).
+Then run your **first audit, crawl-only**, in the session:
+
+```text
+Run a crawl-only SEO audit of https://your-site.com/ using `python3 scripts/dseo`. Prioritize the fixes and mark Search Console data as unavailable.
 ```
-{
-  "ok": true,
-  "command": "doctor",
-  "checks": [ { "name": "python", "ok": true, "detail": "3.9.6" },
-              { "name": "toolkit_import", "ok": true, "detail": "0.3.0" },
-              { "name": "stdout_tty", "ok": true, "detail": "False" } ]
-}
-```
+
+You should get the full report: headline score, scorecard, findings table, prioritised plan,
+data sources, and one next command. The crawl half needs no credentials — **you do not have to
+wait for Google Cloud access to get started.**
 
 ---
 
-## Step 4 — Search Console access (pick one)
+## Step 5 — Read the slash command instead of the prompt
 
-### 4A · Live via MCP — gives you every check
+The pack ships the audit as a command. In the app's composer, type `/seo` and you should see
+`project-audit`, `audit`, `reporting`, `keywords`, `schema` and the rest.
+
+```text
+/seo/project-audit https://your-site.com/ sc-domain:https://your-site.com/ "last 28 days" "previous 28 days"
+```
+
+| Argument | Example | Notes |
+|----------|---------|-------|
+| url | `https://your-site.com/` | the site to crawl |
+| property | `sc-domain:https://your-site.com/` | exactly as GSC shows it in Settings — `sc-domain:` for a domain property, `URL-prefix:` for a URL-prefix property |
+| window | `"last 28 days"` | state it; a percentage without a window is not a finding |
+| comparison | `"previous 28 days"` | the base for every delta |
+
+> **GSC lags 2–3 days.** End the current window at least three days ago, or the tail is empty.
+
+Plain language works too — the skills activate on their description:
+
+> "Run a full SEO project audit for https://your-site.com/ using my Search Console property
+> sc-domain:https://your-site.com/ over the last 28 days versus the previous 28 days."
+
+---
+
+## Step 6 — Optional: add live Search Console data
+
+### 6.1 · Create the service account (browser)
 
 1. [Google Cloud Console](https://console.cloud.google.com) → create a project (or pick one).
 2. **APIs & Services → Library** → search **"Search Console API"** → **Enable**.
@@ -119,130 +155,60 @@ python3 scripts/dseo doctor
    **Create and continue** → **Done**. Copy the service account email
    (`gsc-audit@YOUR-PROJECT.iam.gserviceaccount.com`).
 4. **Service account → Keys → Add key → Create new key → JSON** → save it as
-   `~/gsc-service-account.json`.
-5. [Search Console](https://search.google.com/search-console) → **Settings → Users and
-   permissions → Add user** → add that email with **Full** permission.
-   *Without this step every call returns 403 even though the server connects.*
-6. Point the environment at the key:
+   `~/gsc-service-account.json` — **outside your project**.
+
+### 6.2 · Give it access to the property (browser)
+
+[Search Console](https://search.google.com/search-console) → **Settings → Users and permissions →
+Add user** → add that email with **Full** permission.
+
+*Without this step every call returns 403 even though the server connects.*
+
+Keep the key out of git:
 
 ```bash
-export GOOGLE_APPLICATION_CREDENTIALS="$HOME/gsc-service-account.json"
+printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore
 ```
 
-That export dies with the shell. To make it permanent, or to skip the shell entirely and put the
-key path straight in `opencode.json`, see
-[harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash).
+### 6.3 · Add the MCP server
 
-Keep the key out of git: `printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore`.
+**In the app** — **Extensions → MCP servers → Add** — a local (stdio) server with the same three
+values the CLI takes:
 
-### 4B · No GSC access — export the data instead
+| Field | Value |
+|-------|-------|
+| Name | `search-console` |
+| Type | local / stdio |
+| Command | `npx -y mcp-server-gsc` |
+| Environment | `GOOGLE_APPLICATION_CREDENTIALS=/Users/you/gsc-service-account.json` |
 
-Search Console → **Performance → Export → CSV/XLSX** → save into the project as
-`gsc-export.csv`, and the previous period as `gsc-prev.csv`.
-
-The audit then runs
-`python3 scripts/dseo gsc-import gsc-export.csv --window "last 28 days" --compare gsc-prev.csv`,
-which computes the same four checks deterministically.
-
-> **One dimension per export.** A *Queries* export has no page, so **cannibalisation is
-> `NOT AVAILABLE`** (`page_dimension` in `completeness.missing`). A *Pages* export has no query.
-> For the full picture export the **Bulk** data (`data.csv` — queries *and* pages) or use 4A.
-
----
-
-## Step 5 — Tell opencode about the MCP server
-
-### The CLI (writes `opencode.json` in the project)
+**Or from the shell** (writes the same config file):
 
 ```bash
-opencode mcp add search-console --env GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_APPLICATION_CREDENTIALS" -- npx -y mcp-server-gsc
+opencode mcp add search-console --env GOOGLE_APPLICATION_CREDENTIALS="$HOME/gsc-service-account.json" -- npx -y mcp-server-gsc
 opencode mcp list
 ```
 
-Add `--global` to make it available in every project.
+> **Use the absolute path, not a variable reference.** The shell form writes the *expanded* path
+> into the config, so it works when the app is launched from the Dock — where `~/.zshrc` is never
+> read. Do not replace it with `{env:GOOGLE_APPLICATION_CREDENTIALS}`: that reintroduces the
+> dependency on a shell that a Dock launch does not have.
+>
+> If `npx` is not found, the app's PATH does not include your Node install — macOS builds the
+> GUI PATH from `/etc/paths` and `/etc/paths.d/*`. Use the absolute path to `npx` in the command
+> field instead.
 
-### Or hand-written `opencode.json`
+### 6.4 · Verify and run
 
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "servers": {
-      "search-console": {
-        "type": "local",
-        "command": ["npx", "-y", "mcp-server-gsc"],
-        "environment": {
-          "GOOGLE_APPLICATION_CREDENTIALS": "{env:GOOGLE_APPLICATION_CREDENTIALS}"
-        }
-      }
-    }
-  }
-}
-```
-
-Two rules that bite:
-
-- **`{env:NAME}` is opencode's substitution syntax. `$NAME` is NOT expanded in JSON strings.**
-  Either export the variable before you launch opencode, or paste the absolute path into
-  `environment` — `"/Users/you/gsc-service-account.json"` works with no env var at all, and is
-  the more reliable of the two when opencode is launched from the Dock rather than a terminal.
-- **The server name becomes the tool prefix.** `search-console` + `get_search_analytics` →
-  `search-console_get_search_analytics` (opencode names MCP tools `<server>_<tool>`). Under the
-  default Code Mode the agent sees them as `tools.search-console.get_search_analytics(...)`.
-  Keep the server name short — it prefixes every tool.
-
----
-
-## Step 6 — Verify in opencode
-
-> **Using the opencode desktop app?** It is a client of the same OpenCode 2 server, so Steps 1–3
-> and 5–7 are identical — but the app is **V2 only** (your CLI may still be v1), and a
-> Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`. See
-> [harness-setup.md §3d](harness-setup.md#3d-the-opencode-desktop-app) before you run
-> `opencode mcp add` — v1 writes a config shape V2 ignores.
-
-
-Start opencode in the project, then:
-
-- `/mcps` → the server should be **connected**
-- type `/seo` → the palette should list `/seo/project-audit`, `/seo/audit`, `/seo/reporting`
-- `/seo-audit` may also appear (opencode merges skills into the command registry); `@seo-audit`
-  forces the skill
-
----
-
-## Step 7 — Run the audit
+In the app's **Extensions → MCP servers** panel the server should read **connected**. Then:
 
 ```text
-/seo/project-audit https://your-site.com sc-domain:https://your-site.com "last 28 days" "previous 28 days"
-```
-
-The command takes **url, property, window** (and a comparison basis):
-
-| Argument | Example | Notes |
-|----------|---------|-------|
-| url | `https://your-site.com` | the site to crawl |
-| property | `sc-domain:https://your-site.com` | exactly as GSC shows it in Settings — `sc-domain:` for a domain property, `URL-prefix:` for a URL-prefix property |
-| window | `"last 28 days"` | state it; a percentage without a window is not a finding |
-| comparison | `"previous 28 days"` | the base for every delta |
-
-> **GSC lags 2–3 days.** End the current window at least three days ago, or the tail is empty.
-
-**Plain language works too** — opencode activates the skill by its description:
-
-> "Run a full SEO project audit for https://your-site.com using my Search Console property
-> sc-domain:https://your-site.com over the last 28 days versus the previous 28 days."
-
-**Crawl-only variant** (no GSC, still useful):
-
-```bash
-python3 scripts/dseo audit https://your-site.com --json
-python3 scripts/dseo report https://your-site.com --out SEO-AUDIT.md
+/seo/project-audit https://your-site.com/ sc-domain:https://your-site.com/ "last 28 days" "previous 28 days"
 ```
 
 ---
 
-## Step 8 — What comes back
+## Step 7 — What comes back
 
 Per the pack's response contract, in this order:
 
@@ -264,14 +230,15 @@ Anything unavailable is printed as `⚠️ NOT AVAILABLE — <reason>`. Nothing 
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into `~/.local/bin` |
+| `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into a PATH directory |
 | `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the Step 2 rsync line |
-| Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | `opencode mcp list`; `/mcps` in the TUI; check `GOOGLE_APPLICATION_CREDENTIALS` is exported **in the shell that launched opencode** — see [harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash) |
+| `/seo` shows nothing | the command ports are not in the project | re-run the `.opencode/commands/seo/` rsync line, then reopen the session |
+| Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | Extensions → MCP servers → check the state; confirm the key path exists |
 | MCP connects, every call 403s | the service account email is not a user on the GSC property | Search Console → Settings → Users and permissions → add it |
-| `mcp-server-gsc` fails to start | `npx` cannot reach the registry | `npx -y mcp-server-gsc --help` in a terminal; check the Node version |
+| The server will not start (`npx` not found) | the app's PATH lacks your Node install | put the absolute path to `npx` in the command field |
 | `cannibalisation NOT AVAILABLE` | the export carries queries but no pages | export the Bulk file (both dimensions) or use the live MCP path |
 | The crawl returns 0 pages | the site blocks the bot, or it is not public | check `robots.txt`; for staging add `--allow-private` |
-| The agent never calls the GSC tool | it cannot map the logical id | ask for `search-console_get_search_analytics` explicitly; confirm the server name in `opencode.json` |
+| The agent never calls the GSC tool | it cannot map the logical id | ask for `search-console_get_search_analytics` explicitly; confirm the server name |
 | Scores changed between two runs | the site changed, or the evidence is stale | the envelope carries `evidence.stamp` — the headline must say so when it is not `CURRENT` |
 
 ---
@@ -298,5 +265,6 @@ Useful flags: `--max-pages 20` (smaller crawl), `--rate 1.0` (slower, politer),
 ## Reference
 
 - Harness matrix (every app, paths and transports): [`harness-setup.md`](harness-setup.md)
+- The desktop app in detail: [harness-setup.md §3d](harness-setup.md#3d-the-opencode-desktop-app)
 - Machine-readable harness registry: [`../doddle-core/registry/harnesses.json`](../doddle-core/registry/harnesses.json)
 - Pack README and toolkit reference: [`../doddle-seo-geo-skills/README.md`](../doddle-seo-geo-skills/README.md)

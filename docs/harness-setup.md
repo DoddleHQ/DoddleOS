@@ -381,32 +381,18 @@ python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok"
 
 ## 3d. The opencode desktop app
 
-The desktop app (macOS, Windows, Linux) is **a client of the same OpenCode 2 server** the
-terminal talks to — it owns nothing extra. Project config (`opencode.json`),
-`.opencode/commands/`, `.claude/skills/`, MCP servers and providers are the same files, so
-**every install step in §2 applies unchanged**. Only three things differ.
+The desktop app (macOS, Windows, Linux) is **a client of the same OpenCode server** the terminal
+talks to — it owns nothing extra. Project config (`opencode.json`), `.opencode/commands/`,
+`.claude/skills/`, MCP servers and providers are the same files, so **every install step in §2
+applies unchanged**. Three things differ.
 
-**1. It is OpenCode 2 only.** It refuses a v1 server (*"which isn't compatible with this app"*).
-Check what you have:
+**1. It is the primary surface for desktop-only work.** Install it with
+`brew install --cask opencode-desktop`, or download the DMG/EXE/deb/rpm/AppImage from
+[opencode.ai/download](https://opencode.ai/download). It opens a project folder, runs sessions in
+tabs, shows diffs, and has a **built-in terminal tab beside the session** — so the one-time file
+copy can be done inside the app instead of a separate Terminal window.
 
-```bash
-opencode --version
-```
-
-A bare number like `1.19.4` is v1. Upgrade before opening the app:
-
-```bash
-curl -fsSL https://opencode.ai/v2/install | bash
-```
-
-Desktop builds: `brew install --cask opencode-desktop`, or the DMG/EXE/deb/rpm/AppImage from
-[opencode.ai/download](https://opencode.ai/download).
-
-**2. Upgrade the CLI *before* you run `opencode mcp add`.** v1 writes the server straight under
-`mcp`; **V2 requires it under `mcp.servers`** and ignores the old shape. A v1-written entry is
-invisible to the V2 server.
-
-**3. A Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`.** Environment variables
+**2. A Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`.** Environment variables
 exported in your shell profile are invisible to it:
 
 - Put the credential **path literally** in the config. `opencode mcp add --env
@@ -417,9 +403,11 @@ exported in your shell profile are invisible to it:
   `/etc/paths` and `/etc/paths.d/*` — check `cat /etc/paths` and keep the binary in one of those
   directories, or use its absolute path in `command`.
 
-Manage servers from the app itself (**Extensions → MCP servers**) or from the CLI — both write the
-same config file. The app's built-in terminal tab and browser are for *you*; the agent's shell
-tool runs on the server, in the project directory.
+**3. Manage servers from the app.** **Extensions** holds MCP servers, plugins and skills in one
+menu, and writes the same config file the CLI writes.
+
+The app's built-in terminal tab and browser are for *you*; the agent's shell tool runs on the
+server, in the project directory.
 
 ## 4. Running the SEO audit in each app
 
@@ -435,6 +423,7 @@ The audit is a **skill**, so it activates on intent in every app:
 | Codex | Ask in plain language, or `$seo-audit` | Skill body + MCP tools; no command files |
 | Grok Build | Ask in plain language, or `/seo-audit` | Skill body + MCP tools; `/skills` lists what was discovered |
 | GitHub Copilot CLI | Ask in plain language, or `/seo-audit` | Skill body + MCP tools; `/skills list`, `/skills info <name>` |
+| opencode desktop | Type `/seo/project-audit …` in the composer | Same skill body + MCP tools; sessions in tabs, diffs, built-in terminal beside the session |
 | Cursor | Ask in plain language | Skill body + MCP tools |
 
 opencode names MCP tools `<server>_<tool>` (so `search-console_get_search_analytics`); Gemini

@@ -123,7 +123,7 @@
         "config": "opencode.json (mcp.servers) — the same file the CLI writes",
         "cli": "opencode mcp add search-console -- npx -y mcp-server-gsc"
       },
-      "notes": "A client of the same OpenCode 2 server as the terminal: project config, commands, skills, MCP servers and providers are the same files. OpenCode 2 only — it refuses a v1 server, so upgrade the CLI before opening it. v1 'opencode mcp add' writes the server straight under 'mcp', which V2 ignores (it requires mcp.servers). A Dock-launched app reads neither ~/.zshrc nor ~/.zprofile: keep credential paths literal in the config and make sure the MCP server command resolves from the launchd PATH (/etc/paths). MCP servers can also be managed in-app under Extensions."
+      "notes": "A client of the same OpenCode server as the terminal: project config, commands, skills, MCP servers and providers are the same files, so every install step applies unchanged. Has a built-in terminal tab beside the session, so the one-time file copy can run inside the app. A Dock-launched app reads neither ~/.zshrc nor ~/.zprofile: keep credential paths literal in the config (the CLI's --env form writes the expanded absolute path) and make sure the MCP server command resolves from the launchd PATH (/etc/paths on macOS). MCP servers, plugins and skills are managed in-app under Extensions, writing the same config file the CLI writes."
     },
     {
       "id": "gemini-cli",
