@@ -157,6 +157,34 @@ CLI uses `mcp_<server>_<tool>`. Our skills reference **logical** tool IDs
 the host exposes — that mapping is the agent's job, and the fallback is
 `⚠️ NOT AVAILABLE — configure Search Console`.
 
+## 4b. Hosted apps — Gemini app, ChatGPT web (no local shell)
+
+Some hosts have **no local shell and no local skills folder**. Verified November 2026:
+
+| Host | Local skills | Local `dseo` | MCP transport | Who can connect |
+|-------|--------------|---------------|----------------|-----------------|
+| **Gemini app** (gemini.google.com) | ✗ | ✗ | **remote HTTPS only** (Streamable HTTP) | Personal Google account, **18+, US-based, English only, Keep Activity on**. Work/school accounts cannot. Teams use Gemini Enterprise (admin adds the server, Streamable HTTP, no auto-registration) |
+| **ChatGPT web** | ✗ | ✗ | **remote only** (SSE or Streamable HTTP); local servers need OpenAI's **Secure MCP Tunnel** | Pro = read/fetch only; **Business/Enterprise/Edu = write tools + admin publishing + RBAC**; Free/Plus not listed |
+| **ChatGPT desktop** | ✓ (Codex settings) | ✓ | remote + **local stdio** | — |
+| **Codex CLI / IDE** | ✓ `.agents/skills` | ✓ | stdio + remote | — |
+
+Two consequences:
+
+1. **The skills do not travel to Gemini app or ChatGPT web on their own.** They are folders on
+   your machine. Either package them (ChatGPT plugins can bundle skills) or expose the
+   capability as an MCP server — which is what those hosts can actually call.
+2. **The deterministic toolkit is the blocker, not the prose.** `dseo` needs Python 3.9+ and
+   network egress; a hosted chat has neither. Two ways around it:
+   - **Tunnel your local server.** Run the toolkit as a local MCP server and expose it through
+     OpenAI's Secure MCP Tunnel (ChatGPT) or your own public HTTPS endpoint (Gemini). The
+     arithmetic stays on your machine; only the tool calls travel.
+   - **Deploy the toolkit as a hosted MCP server.** Same `dseo` code, served over Streamable
+     HTTP. This is the supported path for the Gemini app and for teams on Gemini Enterprise.
+
+Either way, the audit output is the same envelope — the host model still narrates, the toolkit
+still computes. Add `readOnlyHint` annotations on every tool: Gemini shows safety badges from
+them, and Gemini and ChatGPT both ask the user to confirm write actions.
+
 ## 5. The toolkit needs shell access, not MCP
 
 `dseo` is a local Python script, so it needs two things in the host:
