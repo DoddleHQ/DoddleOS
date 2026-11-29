@@ -17,7 +17,8 @@ The audit has two halves, and only one of them needs credentials:
 > **zsh note.** zsh has `interactive_comments` **off** by default, so a `#` line in an
 > interactive shell is executed as a command (`zsh: command not found: #`). Every block in this
 > guide is therefore comment-free — paste them exactly as written. If you want `#` comments back
-> in your shell: `setopt interactive_comments` in `~/.zshrc`.
+> in your shell, add `setopt interactive_comments` to `~/.zshrc` — see
+> [harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash).
 
 ---
 
@@ -128,6 +129,10 @@ python3 scripts/dseo doctor
 export GOOGLE_APPLICATION_CREDENTIALS="$HOME/gsc-service-account.json"
 ```
 
+That export dies with the shell. To make it permanent, or to skip the shell entirely and put the
+key path straight in `opencode.json`, see
+[harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash).
+
 Keep the key out of git: `printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore`.
 
 ### 4B · No GSC access — export the data instead
@@ -179,7 +184,8 @@ Two rules that bite:
 
 - **`{env:NAME}` is opencode's substitution syntax. `$NAME` is NOT expanded in JSON strings.**
   Either export the variable before you launch opencode, or paste the absolute path into
-  `environment` — `"/Users/you/gsc-service-account.json"` works with no env var at all.
+  `environment` — `"/Users/you/gsc-service-account.json"` works with no env var at all, and is
+  the more reliable of the two when opencode is launched from the Dock rather than a terminal.
 - **The server name becomes the tool prefix.** `search-console` + `get_search_analytics` →
   `search-console_get_search_analytics` (opencode names MCP tools `<server>_<tool>`). Under the
   default Code Mode the agent sees them as `tools.search-console.get_search_analytics(...)`.
@@ -253,7 +259,7 @@ Anything unavailable is printed as `⚠️ NOT AVAILABLE — <reason>`. Nothing 
 |---------|-------|-----|
 | `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into `~/.local/bin` |
 | `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the Step 2 rsync line |
-| Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | `opencode mcp list`; `/mcps` in the TUI; check `GOOGLE_APPLICATION_CREDENTIALS` is exported **in the shell that launched opencode** |
+| Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | `opencode mcp list`; `/mcps` in the TUI; check `GOOGLE_APPLICATION_CREDENTIALS` is exported **in the shell that launched opencode** — see [harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash) |
 | MCP connects, every call 403s | the service account email is not a user on the GSC property | Search Console → Settings → Users and permissions → add it |
 | `mcp-server-gsc` fails to start | `npx` cannot reach the registry | `npx -y mcp-server-gsc --help` in a terminal; check the Node version |
 | `cannibalisation NOT AVAILABLE` | the export carries queries but no pages | export the Bulk file (both dimensions) or use the live MCP path |

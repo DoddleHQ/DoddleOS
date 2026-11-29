@@ -100,6 +100,9 @@ shell runs it the same way — only the config file differs.
 export GOOGLE_APPLICATION_CREDENTIALS="/absolute/path/to/service-account.json"
 ```
 
+That `export` only lives as long as the shell. To make it permanent, or to skip the shell
+entirely and put the path in the harness config, see [§3c](#3c-configure-your-shell-zsh--bash).
+
 ### Claude Code — `.claude/.mcp.json`
 
 ```json
@@ -259,6 +262,121 @@ Grok Build reads `.claude/commands/` natively: a flat `*.md` file becomes a slas
 after the file. Our commands live in `.claude/commands/seo/audit.md` (a subdirectory), so Grok
 Build will not pick them up as `/seo/audit` — ask for the skill by name, or copy the command
 files flat into `.grok/commands/`.
+
+## 3c. Configure your shell (zsh / bash)
+
+Two different kinds of setup live in two different places:
+
+| What | Where it goes | Why |
+|------|---------------|-----|
+| **Tool config** — server names, commands, transport | the harness's own file: `.mcp.json`, `opencode.json`, `~/.codex/config.toml`, `~/.grok/config.toml`, `~/.copilot/mcp-config.json` | per-harness, safe to commit |
+| **Tool credentials** — the path to your service-account key | your **shell profile**, or the config file itself | per-machine, secret, never committed |
+
+### Which profile file?
+
+| Shell | Interactive shells | Login shells | Every zsh shell |
+|-------|-------------------|--------------|----------------|
+| zsh (macOS default) | `~/.zshrc` | `~/.zprofile` | `~/.zshenv` |
+| bash | `~/.bashrc` | `~/.bash_profile` (macOS) / `~/.profile` (Linux) | — |
+
+`~/.zshrc` is read by Terminal, iTerm, and VS Code's integrated terminal. Apps launched from
+**Finder or the Dock read neither** — an env var exported in your profile is invisible to them.
+If a harness is launched that way, use Option B.
+
+### Option A — credentials in your shell profile (one edit, every harness)
+
+Add this to `~/.zshrc` (zsh) or `~/.bashrc` (bash):
+
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS="$HOME/gsc-service-account.json"
+```
+
+Put it in `~/.zshenv` instead if non-interactive zsh shells also need it (scripts, some
+launchers).
+
+Then open a **new** shell — `exec zsh` — because a running shell keeps the environment it
+started with.
+
+### Option B — the path straight in the harness config (no shell involved)
+
+Claude Code — `.claude/.mcp.json`:
+
+```json
+"env": { "GOOGLE_APPLICATION_CREDENTIALS": "/Users/you/gsc-service-account.json" }
+```
+
+opencode — `opencode.json`:
+
+```json
+"environment": { "GOOGLE_APPLICATION_CREDENTIALS": "/Users/you/gsc-service-account.json" }
+```
+
+Codex — `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.search-console.env]
+GOOGLE_APPLICATION_CREDENTIALS = "/Users/you/gsc-service-account.json"
+```
+
+Grok Build — `~/.grok/config.toml`:
+
+```toml
+[mcp_servers.search-console.env]
+GOOGLE_APPLICATION_CREDENTIALS = "/Users/you/gsc-service-account.json"
+```
+
+GitHub Copilot CLI — `~/.copilot/mcp-config.json`:
+
+```json
+"env": { "GOOGLE_APPLICATION_CREDENTIALS": "/Users/you/gsc-service-account.json" }
+```
+
+**Which one:** Option B when you use a single harness, or when the harness is launched from the
+Dock. Option A when you use several harnesses on one machine and want one edit to cover them.
+
+Either way, keep the key out of git:
+
+```bash
+printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore
+```
+
+### Put `dseo` on PATH (optional)
+
+The skills call `python3 scripts/dseo …` from the project root, so this is convenience only.
+Add to `~/.zshrc` (zsh) or `~/.bashrc` (bash):
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Then link the launcher, once per project:
+
+```bash
+mkdir -p ~/.local/bin
+ln -sf "$PWD/scripts/dseo" ~/.local/bin/dseo
+```
+
+### zsh: make `#` comments work again
+
+zsh ships with `interactive_comments` **off**, so a `#` line pasted into the prompt is executed
+as a command (`zsh: command not found: #`). Add this to `~/.zshrc`:
+
+```bash
+setopt interactive_comments
+```
+
+bash has this on by default — the difference is zsh-only.
+
+### Verify the whole thing
+
+```bash
+echo "$GOOGLE_APPLICATION_CREDENTIALS"
+ls -l "$GOOGLE_APPLICATION_CREDENTIALS"
+command -v dseo
+python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok"
+```
+
+`command -v dseo` prints nothing if you skipped the PATH step — that is expected and harmless.
 
 ## 4. Running the SEO audit in each app
 
