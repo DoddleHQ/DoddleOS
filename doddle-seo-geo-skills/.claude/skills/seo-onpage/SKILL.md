@@ -57,7 +57,7 @@ is unavailable, mark it `⚠️ NOT AVAILABLE — configure Search Console`.
    noindexed page cannot rank regardless of how good the snippet is.
 3. **Read the snippet signals.** Report `title` and `meta_description` values against their
    `detail.target` ranges and the H1 count from `technical.single_h1`.
-4. **Establish intent.** Pull the live SERP for the target query (or `gsc.query` for queries the
+4. **Establish intent.** Pull the live SERP for the target query (or `gsc.getSearchAnalytics` for queries the
    page already ranks for). Classify the dominant intent — informational, commercial,
    transactional, navigational — and the format the SERP rewards (guide, listicle, comparison
    table, product page, FAQ). Tag this `live`/`advisory`.
@@ -99,8 +99,8 @@ Hard rules:
 |---------|----------------|-----------------|
 | Reporting heading hierarchy as measured | The envelope exposes only `h1_count`, not order or skips | Mark hierarchy `advisory`; verify the source manually |
 | Asserting a pixel-perfect title length | The toolkit's target is character-based (`15-65`) | Quote `detail.target`; don't invent widths |
-| Guessing search volume or difficulty | Not in the envelope | Use `semrush.domain`/`gsc.query`, else `⚠️ NOT AVAILABLE` |
-| Inferring intent from one keyword | Intent is defined by the SERP, not the phrase | Sample the live SERP (`dataforseo.serp`) |
+| Guessing search volume or difficulty | Not in the envelope | Use `semrush.domainOverview`/`gsc.getSearchAnalytics`, else `⚠️ NOT AVAILABLE` |
+| Inferring intent from one keyword | Intent is defined by the SERP, not the phrase | Sample the live SERP (`dataforseo.serpGoogle`) |
 | Inventing SERP features | Features are query- and market-specific | Only report features returned by the live tool |
 | Rewriting copy on a noindexed page | It can never rank | Check `technical.indexable` first |
 

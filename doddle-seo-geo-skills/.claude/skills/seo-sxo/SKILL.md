@@ -81,7 +81,7 @@ Hard rules:
 
 | Mistake | Why It's Wrong | Do This Instead |
 |---------|----------------|-----------------|
-| Claiming a feature is present without the SERP tool | Features are query- and market-specific | Report only features `dataforseo.serp` returned |
+| Claiming a feature is present without the SERP tool | Features are query- and market-specific | Report only features `dataforseo.serpGoogle` returned |
 | Reporting heading hierarchy as measured | The envelope exposes structure, not H2→H4 order | Mark hierarchy `advisory`; verify manually |
 | Inventing a pixel-perfect title length | The toolkit target is character-based | Quote `detail.target`; do not invent widths |
 | Chasing a snippet with no answer-first lead | Snippets lift a self-contained answer | Fix `citability.answer_first` first |

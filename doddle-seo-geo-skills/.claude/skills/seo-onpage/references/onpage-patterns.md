@@ -12,7 +12,7 @@ these are patterns, applied with judgement and tagged `advisory`.
 | Meta description presence + `length` vs `50-165` | `technical.meta_description.detail` | deterministic |
 | Exactly one H1 | `technical.single_h1.detail.h1_count` | deterministic |
 | Indexable / canonical / viewport | `technical.*` | deterministic |
-| Intent match | SERP + judgement | advisory (needs `dataforseo.serp`) |
+| Intent match | SERP + judgement | advisory (needs `dataforseo.serpGoogle`) |
 | Heading hierarchy (order, skips) | manual source read | advisory |
 | Format the SERP rewards | SERP + judgement | advisory |
 

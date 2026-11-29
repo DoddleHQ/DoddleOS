@@ -30,8 +30,9 @@
     },
     "search-console": {
       "command": "npx",
-      "args": ["-y", "@anthropic/mcp-gsc"],
-      "env": { "GSC_SITE_URL": "YOUR_SITE_URL" }
+      "args": ["-y", "mcp-server-gsc"],
+      "env": { "GOOGLE_APPLICATION_CREDENTIALS": "/absolute/path/to/service-account.json" },
+      "_note": "Official-ish GSC MCP server. Requires a Google Cloud service account with the Search Console API enabled, added as a user on the property. Verified 2026-11."
     },
 
     "_comment_seo": "=== SEO TOOLS ===",
@@ -41,9 +42,10 @@
       "env": { "SEMRUSH_API_KEY": "YOUR_KEY" }
     },
     "ahrefs": {
-      "command": "npx",
-      "args": ["-y", "@anthropic/mcp-ahrefs"],
-      "env": { "AHREFS_API_KEY": "YOUR_KEY" }
+      "type": "http",
+      "url": "https://api.ahrefs.com/mcp/mcp",
+      "env": { "AHREFS_API_KEY": "YOUR_MCP_SCOPED_KEY" },
+      "_note": "Official hosted Ahrefs MCP (verified 2026-11). Lite plan or higher. Use an MCP-scoped key; the generic API key also works with Authorization: Bearer. Terms: supported AI clients only — not custom scripts/bridges."
     },
     "se-ranking": {
       "command": "npx",
@@ -129,21 +131,24 @@
 
     "_comment_comm": "=== COMMUNICATION ===",
     "slack": {
-      "command": "npx",
-      "args": ["-y", "@anthropic/mcp-slack"],
-      "env": { "SLACK_BOT_TOKEN": "YOUR_TOKEN" }
+      "type": "http",
+      "url": "https://mcp.slack.com/mcp",
+      "env": { "SLACK_BOT_TOKEN": "YOUR_BOT_TOKEN" },
+      "_note": "Official hosted Slack MCP (verified 2026-11). Streamable HTTP only — no SSE, no DCR; a workspace admin must approve the client. There is NO official npm package, and @modelcontextprotocol/server-slack is archived with CVE-2025-34072 — do not use it."
     },
     "discord": {
       "command": "npx",
-      "args": ["-y", "@anthropic/mcp-discord"],
-      "env": { "DISCORD_BOT_TOKEN": "YOUR_TOKEN" }
+      "args": ["-y", "github:barryyip0625/mcp-discord"],
+      "env": { "DISCORD_BOT_TOKEN": "YOUR_BOT_TOKEN" },
+      "_note": "Community server (verified 2026-11). Discord publishes NO action MCP — its official MCP (https://docs.discord.com/mcp) only reads docs. Enable the Message Content intent or the Gateway drops with code 4014. npm mcp-discord lags the GitHub build."
     },
 
     "_comment_payments": "=== PAYMENTS ===",
     "stripe": {
-      "command": "npx",
-      "args": ["-y", "@anthropic/mcp-stripe"],
-      "env": { "STRIPE_SECRET_KEY": "YOUR_KEY" }
+      "type": "http",
+      "url": "https://mcp.stripe.com",
+      "env": { "STRIPE_AGENT_API_KEY": "YOUR_AGENT_API_KEY" },
+      "_note": "Official hosted Stripe MCP (verified 2026-11). The local npm packages @stripe/mcp and @stripe/agent-toolkit were deprecated 2026-11-04. From 2027-01-11 Stripe MCP requires an agent API key or OAuth — full-access secret keys stop working."
     }
   }
 }

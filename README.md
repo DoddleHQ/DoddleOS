@@ -180,6 +180,7 @@ cp -r doddleOS-marketing/.claude/workflows/* ~/.claude/workflows/
 
 ```bash
 /seo:audit https://example.com      # measured audit, not prose
+/seo:project-audit https://example.com sc-domain:https://example.com  # GSC + crawl, one plan
 /geo:audit https://example.com      # AI-search readiness
 /seo:keywords "project management software"
 ```

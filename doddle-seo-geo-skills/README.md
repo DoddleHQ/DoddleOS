@@ -108,6 +108,7 @@ Every skill is reachable from the repo-level command directory:
 
 | Command | Skill |
 |---------|-------|
+| `/seo:project-audit` | `seo-audit` + `seo-reporting` + `seo-onpage` (GSC evidence joined with the crawl) |
 | `/seo:audit` | `seo-audit` |
 | `/seo:keywords` | `seo-keyword-research` + `seo-keyword-clustering` |
 | `/seo:optimize` | `seo-onpage` + `seo-technical` + `seo-internal-linking` |
