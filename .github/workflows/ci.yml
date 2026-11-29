@@ -38,6 +38,9 @@ jobs:
         working-directory: wordpress-agent-skills
         run: node shared/scripts/validate-skills.mjs
 
+      - name: Check command ports are not stale
+        run: python3 scripts/port-commands.py --check
+
       - name: Validate plugin.json
         run: |
           if [ -f ".claude-plugin/plugin.json" ]; then

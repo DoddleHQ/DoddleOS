@@ -119,6 +119,26 @@ Gemini CLI transport rules: `command` → stdio, `url` → SSE, `httpUrl` → St
 (precedence `httpUrl` > `url` > `command`). **Do not put underscores in a server alias** — the
 policy parser splits on the first underscore and rules then fail silently.
 
+## 3b. Slash-command ports (generated)
+
+This repo ships the same 16 SEO/GEO commands in three formats:
+
+| Host | Location | Invoked as | Arguments |
+|------|----------|-------------|-----------|
+| Claude Code | `.claude/commands/<group>/<name>.md` | `/seo:audit` | typed after the name |
+| opencode | `.opencode/commands/<group>/<name>.md` | `/seo/audit` | `$ARGUMENTS` |
+| Gemini CLI | `.gemini/commands/<group>/<name>.toml` | `/seo:audit` | `{{args}}` |
+
+Note the naming difference: opencode namespaces with `/`, Gemini CLI and Claude Code with `:`.
+
+The opencode and Gemini files are **generated** from the Claude Code source — never edit them by
+hand:
+
+```bash
+python3 scripts/port-commands.py          # regenerate both ports
+python3 scripts/port-commands.py --check  # fails if the tree is stale (runs in CI)
+```
+
 ## 4. Running the SEO audit in each app
 
 The audit is a **skill**, so it activates on intent in every app:
