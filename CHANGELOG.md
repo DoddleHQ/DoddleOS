@@ -1,3 +1,10 @@
+## [1.19.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.18.2...v1.19.0) (2026-11-29)
+
+
+### 🚀 Features
+
+* **seo:** add Doddle SEO & GEO OS pack (32 skills, 5 agents, dseo toolkit) as 22nd peer pack ([7a02d4a](https://github.com/DoddleHQ/DoddleOS/commit/7a02d4a5d0b7caaf7ac204e11f94d4fdc213283b))
+
 ## [1.18.2](https://github.com/DoddleHQ/DoddleOS/compare/v1.18.1...v1.18.2) (2026-11-26)
 
 
