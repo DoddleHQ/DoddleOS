@@ -29,4 +29,4 @@ opencode mcp add search-console --env GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_AP
 opencode mcp list
 ```
 
-Full guide: [`docs/harness-setup.md`](../../docs/harness-setup.md).
+Full guide: [`docs/harness-setup.md`](../docs/harness-setup.md).

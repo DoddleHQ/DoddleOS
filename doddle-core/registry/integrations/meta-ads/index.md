@@ -214,6 +214,6 @@ Steps:
 
 ## Related Integrations
 
-- **[Google Ads](../google-ads/)** - Cross-platform comparison
+- **Google Ads** - Cross-platform comparison (no MCP server registered; use the Meta Ads MCP server above)
 - **[Google Analytics](../google-analytics/)** - Post-click behavior
 - **[SensorTower](../sensortower/)** - App install campaign analysis

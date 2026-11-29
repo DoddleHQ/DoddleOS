@@ -522,8 +522,8 @@ Control quality/speed trade-off:
 
 ## Support
 
-- **Documentation:** [Getting Started Guide](../../docs/GETTING-STARTED.md)
-- **Examples:** [CF Examples](../../examples/cf/)
+- **Documentation:** [Usage guide](../../docs/usage-guide.md) · [content style guide](../../docs/content-style-guide.md)
+- **Templates and commands:** [`commands/`](commands/) · [`templates/`](templates/)
 - **Issues:** [GitHub Issues](https://github.com/DoddleHQ/DoddleOS/issues)
 - **Community:** [GitHub Discussions](https://github.com/DoddleHQ/DoddleOS/discussions)
 

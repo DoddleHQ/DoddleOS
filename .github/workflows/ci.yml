@@ -41,6 +41,9 @@ jobs:
       - name: Check command ports are not stale
         run: python3 scripts/port-commands.py --check
 
+      - name: Check relative links and anchors
+        run: python3 scripts/check-links.py
+
       - name: Validate plugin.json
         run: |
           if [ -f ".claude-plugin/plugin.json" ]; then
