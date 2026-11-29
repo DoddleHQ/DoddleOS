@@ -33,7 +33,7 @@
 
 ## What's Inside
 
-Works with **Claude Code**, **Cursor**, **GitHub Copilot**, and any AI assistant supporting agents & skills. Install as plugin or copy components manually.
+Works with **Claude Code**, **opencode**, **Gemini CLI**, **Codex**, **Grok Build**, **GitHub Copilot**, **Cursor**, and any AI assistant supporting agents & skills — locally (skills + `dseo`/`drev`/`dgtm` CLIs) or hosted via MCP (Gemini app, ChatGPT, Grok chat, Microsoft 365 Copilot). Install as plugin or copy components manually.
 
 ```
 doddleOS-marketing/
@@ -608,7 +608,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 - [Model Context Protocol](https://modelcontextprotocol.io)
 
 ### Community
-- [Harness setup — Claude Code, opencode, Gemini CLI](docs/harness-setup.md) — where each app reads skills/commands, and the MCP config for Search Console
+- [Harness setup — Claude Code, opencode, Gemini CLI, Codex, Grok, Copilot](docs/harness-setup.md) — where each app reads skills/commands, and the MCP config for Search Console (machine-readable: [harnesses.json](doddle-core/registry/harnesses.json))
 - [GitHub Issues](https://github.com/DoddleHQ/DoddleOS/issues)
 - [GitHub Discussions](https://github.com/DoddleHQ/DoddleOS/discussions)
 

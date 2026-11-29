@@ -1,0 +1,360 @@
+{
+  "version": "1.0.0",
+  "verified": "2026-11",
+  "note": "Machine-readable counterpart to docs/harness-setup.md. Every path and transport here was read from the vendor's own documentation in November 2026. `localSkills` = the host scans a directory for SKILL.md folders. `localShell` = the host can run a local process (so the dseo/drev/dgtm CLIs work). `skillFormat` = how a skill reaches the host: folder (SKILL.md on disk), upload (a zip/SKILL.md handed to the vendor), or none (tools only).",
+  "fields": {
+    "surface": "cli | ide | hosted | api",
+    "localSkills": "host scans the filesystem for SKILL.md folders",
+    "localShell": "host can execute a local process, so dseo/drev/dgtm run unchanged",
+    "mcp.transports": "stdio | http | sse — http = Streamable HTTP",
+    "mcp.config": "file the host reads MCP servers from",
+    "skillFormat": "folder | upload | none"
+  },
+  "harnesses": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".claude/skills/"],
+        "user": ["~/.claude/skills/"]
+      },
+      "commandPaths": {
+        "project": [".claude/commands/**/*.md"],
+        "invocation": "/seo:audit"
+      },
+      "contextFiles": ["CLAUDE.md", "AGENTS.md"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": ".claude/.mcp.json",
+        "cli": "claude mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Native host for this repo — the .claude/skills/, .claude/agents/ and .claude/commands/ trees are already in place."
+    },
+    {
+      "id": "opencode",
+      "name": "opencode",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".opencode/skills/", ".claude/skills/", ".agents/skills/"],
+        "user": ["~/.config/opencode/skills/", "~/.claude/skills/", "~/.agents/skills/"]
+      },
+      "commandPaths": {
+        "project": [".opencode/command/*.md"],
+        "invocation": "/seo/audit"
+      },
+      "contextFiles": ["AGENTS.md"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": "opencode.json (mcp.servers)",
+        "cli": "opencode mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Reads .claude/skills/ directly, so a pack copied the way the README says works unchanged. V2 does not fall back to CLAUDE.md. Tool names are <server>_<tool>."
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".gemini/skills/", ".agents/skills/"],
+        "user": ["~/.gemini/skills/", "~/.agents/skills/"]
+      },
+      "commandPaths": {
+        "project": [".gemini/commands/*.toml"],
+        "invocation": "/seo:audit"
+      },
+      "contextFiles": ["AGENTS.md", "GEMINI.md"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": ".gemini/settings.json",
+        "cli": "gemini mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Does not read .claude/skills/ — copy into .agents/skills/. Transport keys: command -> stdio, url -> SSE, httpUrl -> Streamable HTTP. Underscores in a server alias break policy parsing silently. Tool names are mcp_<server>_<tool>."
+    },
+    {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".agents/skills/"],
+        "user": ["~/.agents/skills/"]
+      },
+      "commandPaths": {
+        "project": [".agents/commands/"],
+        "invocation": "ask in plain language"
+      },
+      "contextFiles": ["AGENTS.md"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": ".gemini/settings.json",
+        "cli": "same shape as gemini mcp add"
+      },
+      "notes": "Google's agentic IDE / CLI successor to Gemini CLI (available to unpaid and Google One accounts since 2026-06-18). Kept in this registry so the same skill tree is listed for both."
+    },
+    {
+      "id": "codex",
+      "name": "Codex (CLI, IDE extension, ChatGPT desktop app)",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".agents/skills/"],
+        "user": ["~/.agents/skills/"]
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "ask in plain language"
+      },
+      "contextFiles": ["AGENTS.md"],
+      "mcp": {
+        "transports": ["stdio", "http"],
+        "config": "~/.codex/config.toml ([mcp_servers.<name>])",
+        "cli": "codex mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Scans .agents/skills/ from the working directory up to the repo root. The CLI, IDE extension and ChatGPT desktop app share one config. Codex sandboxes with network off by default — crawling a site needs network_access = true under [sandbox_workspace_write]. Invoke a skill with $skill-name."
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build (grok CLI)",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".grok/skills/", ".agents/skills/", ".claude/skills/", ".cursor/skills/"],
+        "user": ["~/.grok/skills/", "~/.agents/skills/", "~/.claude/skills/"]
+      },
+      "commandPaths": {
+        "project": [".grok/commands/", ".agents/commands/", ".claude/commands/"],
+        "invocation": "/seo:audit (flat *.md files become slash commands)"
+      },
+      "contextFiles": ["AGENTS.md", "CLAUDE.md", "AGENT.md", "Agents.md"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": "~/.grok/config.toml ([mcp_servers.<name>]) or .grok/config.toml (--scope project)",
+        "cli": "grok mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Reads .claude/skills/ and .agents/skills/ out of the box (Claude/Cursor compat on by default) — this repo needs no copy step. Also merges MCP servers from ~/.claude.json, .cursor/mcp.json and a project .mcp.json below config.toml. Tool names are <server>__<tool>. ${VAR} expands in command/args/env/url/headers. grok inspect shows every loaded server and its origin; grok mcp doctor diagnoses failures."
+    },
+    {
+      "id": "github-copilot-cli",
+      "name": "GitHub Copilot CLI",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".github/skills/", ".agents/skills/", ".claude/skills/"],
+        "user": ["~/.copilot/skills/", "~/.agents/skills/"]
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "/seo-audit (skills are slash commands)"
+      },
+      "contextFiles": ["AGENTS.md", ".github/instructions/"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": "~/.copilot/mcp-config.json (project: .mcp.json or .github/mcp.json)",
+        "cli": "copilot mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Skill priority: .github/skills/ > .agents/skills/ > .claude/skills/, so a .claude/skills/ pack is picked up with no copy. gh skill (GitHub CLI 2.90.0+, public preview) can search/install/publish skills. The GitHub MCP server is built in. Personal skills are not visible to the Copilot cloud agent unless committed to the repo."
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "surface": "ide",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".cursor/skills/", ".agents/skills/"],
+        "user": ["~/.cursor/skills/"]
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "ask in plain language"
+      },
+      "contextFiles": ["AGENTS.md", ".cursor/rules/"],
+      "mcp": {
+        "transports": ["stdio", "http", "sse"],
+        "config": ".cursor/mcp.json",
+        "cli": "cursor mcp add"
+      },
+      "notes": "Paths corroborated through xAI's Cursor-compat layer in the Grok Build docs (which scan .cursor/skills/ and .cursor/mcp.json), not re-read from Cursor's own docs in this pass. Grok Build reads these same paths for compatibility."
+    },
+    {
+      "id": "gemini-app",
+      "name": "Gemini app (gemini.google.com)",
+      "surface": "hosted",
+      "localSkills": false,
+      "localShell": false,
+      "skillFormat": "none",
+      "skillPaths": {
+        "project": [],
+        "user": []
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "not applicable"
+      },
+      "contextFiles": [],
+      "mcp": {
+        "transports": ["http"],
+        "config": "gemini.google.com/devmode (custom MCP app) or Gemini Enterprise admin",
+        "cli": null
+      },
+      "notes": "Remote HTTPS (Streamable HTTP) only — no stdio, no local skills, no local shell. Personal Google accounts only: 18+, US-based, English only, Keep Activity on. Work/school accounts cannot connect MCP servers. Teams use Gemini Enterprise, where an admin adds the server (Streamable HTTP, no auto-registration)."
+    },
+    {
+      "id": "chatgpt-web",
+      "name": "ChatGPT web",
+      "surface": "hosted",
+      "localSkills": false,
+      "localShell": false,
+      "skillFormat": "none",
+      "skillPaths": {
+        "project": [],
+        "user": []
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "not applicable"
+      },
+      "contextFiles": [],
+      "mcp": {
+        "transports": ["http", "sse"],
+        "config": "ChatGPT workspace admin (Business/Enterprise/Edu)",
+        "cli": null
+      },
+      "notes": "Remote only; a local server needs OpenAI's Secure MCP Tunnel. Pro = read/fetch tools only. Business/Enterprise/Edu = write tools, admin publishing and RBAC. Free/Plus are not listed."
+    },
+    {
+      "id": "chatgpt-desktop",
+      "name": "ChatGPT desktop app",
+      "surface": "cli",
+      "localSkills": true,
+      "localShell": true,
+      "skillFormat": "folder",
+      "skillPaths": {
+        "project": [".agents/skills/"],
+        "user": ["~/.agents/skills/"]
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "ask in plain language"
+      },
+      "contextFiles": ["AGENTS.md"],
+      "mcp": {
+        "transports": ["stdio", "http"],
+        "config": "~/.codex/config.toml (shared with Codex)",
+        "cli": "codex mcp add search-console -- npx -y mcp-server-gsc"
+      },
+      "notes": "Shares Codex's MCP configuration and skill locations; a server added to Codex works in the desktop app without a second setup."
+    },
+    {
+      "id": "grok-chat",
+      "name": "Grok chat / Grok Bot",
+      "surface": "hosted",
+      "localSkills": false,
+      "localShell": false,
+      "skillFormat": "none",
+      "skillPaths": {
+        "project": [],
+        "user": []
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "not applicable"
+      },
+      "contextFiles": [],
+      "mcp": {
+        "transports": ["http", "sse"],
+        "config": "grok.com/connectors -> New Connector -> Custom (server URL)",
+        "cli": null
+      },
+      "notes": "Custom MCP connectors need a public URL — a local server needs a tunnel. The Grok Bot desktop app can also add a Command-type connector that runs on the Bot's own computer. Grok Business/Enterprise: an admin provisions connectors at console.x.ai; the team MCP allowlist is Enterprise only. Grok chat has no documented skill-upload path — tools only."
+    },
+    {
+      "id": "m365-copilot-chat",
+      "name": "Microsoft 365 Copilot Chat",
+      "surface": "hosted",
+      "localSkills": false,
+      "localShell": false,
+      "skillFormat": "upload",
+      "skillPaths": {
+        "project": [],
+        "user": ["upload SKILL.md or a zip with SKILL.md at its root"]
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "Agents > More agents > Add > Upload skill"
+      },
+      "contextFiles": [],
+      "mcp": {
+        "transports": ["http"],
+        "config": "Microsoft 365 admin center > Agents > Tools > Registry",
+        "cli": null
+      },
+      "notes": "Supports the agentskills.io SKILL.md format, so our skill folders zip and upload unchanged. Requires a Microsoft Copilot (Premium) licence — Copilot Chat (Basic) has no skills. Unavailable in tenants with Purview Information Barriers. Skills are stored in tenant-scoped SharePoint Embedded containers. MCP servers are governed separately (approve MCP requests, manage individual tools) and must be remote — no local shell."
+    },
+    {
+      "id": "m365-agent-builder",
+      "name": "Microsoft 365 Agent Builder / Copilot Studio",
+      "surface": "hosted",
+      "localSkills": false,
+      "localShell": false,
+      "skillFormat": "upload",
+      "skillPaths": {
+        "project": ["Agent Builder: upload a .zip package containing SKILL.md"],
+        "user": ["Copilot Studio: upload a Markdown skill file or a zip"]
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "attach the skill to a declarative agent"
+      },
+      "contextFiles": [],
+      "mcp": {
+        "transports": ["http"],
+        "config": "Microsoft 365 admin center > Agents > Tools > Registry",
+        "cli": null
+      },
+      "notes": "Limits: 8 skills per agent, package max 50 MB, skill instructions under 20,000 characters, 350 files across all skills, maximum directory depth 3. Agent Builder takes a zip; the Agents Toolkit takes a directory. MCP servers are registered as tools in the admin center and scoped to users or groups."
+    },
+    {
+      "id": "xai-api",
+      "name": "xAI API (programmatic use of Grok)",
+      "surface": "api",
+      "localSkills": false,
+      "localShell": false,
+      "skillFormat": "none",
+      "skillPaths": {
+        "project": [],
+        "user": []
+      },
+      "commandPaths": {
+        "project": [],
+        "invocation": "not applicable"
+      },
+      "contextFiles": [],
+      "mcp": {
+        "transports": ["http", "sse"],
+        "config": "tools: [{ type: \"mcp\", server_url, server_label, allowed_tools }]",
+        "cli": null
+      },
+      "notes": "Remote MCP tools run server-side by xAI; only Streaming HTTP and SSE are supported. allowed_tools is the access-control lever — restrict it to read-only tools. Server-side built-ins: web_search, x_search, code_execution, collections_search, attachment_search. Client-side function calling is how you would call the dseo CLIs: execute them yourself and return the JSON envelope. require_approval and connector_id are not supported in the OpenAI-compatible Responses API."
+    }
+  ]
+}

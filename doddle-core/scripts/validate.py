@@ -11,8 +11,10 @@ Checks (stdlib only, no deps):
 - frontmatter id == blueprint id
 - tool IDs use doddle.tool.v1.<server>.<tool> or doddle.tool.cli.<cli>
 - nodes have id/type/needs
+- doddle-core/registry/harnesses.json is well-formed (ids unique, transports known)
 Exit 1 on errors, 0 on pass (warnings ok unless --strict).
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -132,6 +134,55 @@ def check_skill(d, errors, warnings, known_ids):
         errors.append(f"{bp_path}: outputs never produced: {sorted(missing)}")
 
 
+def check_harness_registry(errors, warnings):
+    """doddle-core/registry/harnesses.json must stay parseable and honest."""
+    path = ROOT / "doddle-core" / "registry" / "harnesses.json"
+    if not path.exists():
+        errors.append(f"{path}: missing harness registry")
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"{path}: invalid JSON ({exc})")
+        return
+    harnesses = data.get("harnesses")
+    if not isinstance(harnesses, list) or not harnesses:
+        errors.append(f"{path}: 'harnesses' must be a non-empty list")
+        return
+    seen = set()
+    for h in harnesses:
+        if not isinstance(h, dict):
+            errors.append(f"{path}: harness entry is not an object")
+            continue
+        hid = h.get("id")
+        if not hid:
+            errors.append(f"{path}: harness entry without id")
+            continue
+        if hid in seen:
+            errors.append(f"{path}: duplicate harness id '{hid}'")
+        seen.add(hid)
+        if h.get("surface") not in {"cli", "ide", "hosted", "api"}:
+            errors.append(f"{path}: harness '{hid}' unknown surface '{h.get('surface')}'")
+        if h.get("skillFormat") not in {"folder", "upload", "none"}:
+            errors.append(f"{path}: harness '{hid}' unknown skillFormat '{h.get('skillFormat')}'")
+        for key in ("localSkills", "localShell"):
+            if not isinstance(h.get(key), bool):
+                errors.append(f"{path}: harness '{hid}' '{key}' must be a boolean")
+        mcp = h.get("mcp")
+        if not isinstance(mcp, dict):
+            errors.append(f"{path}: harness '{hid}' missing 'mcp' block")
+            continue
+        transports = mcp.get("transports")
+        if not isinstance(transports, list) or not transports:
+            errors.append(f"{path}: harness '{hid}' declares no mcp.transports")
+            continue
+        for t in transports:
+            if t not in {"stdio", "http", "sse"}:
+                errors.append(f"{path}: harness '{hid}' unknown transport '{t}'")
+        if h.get("localShell") is False and "stdio" in transports:
+            warnings.append(f"{path}: harness '{hid}' has no local shell but lists the stdio transport")
+
+
 def main():
     strict = "--strict" in sys.argv
     errors, warnings = [], []
@@ -139,6 +190,7 @@ def main():
     for d in SKILL_DIRS:
         if d.is_dir():
             check_skill(d, errors, warnings, known_ids)
+    check_harness_registry(errors, warnings)
     for w in warnings:
         print(f"WARN {w}")
     for e in errors:

@@ -7,7 +7,9 @@ Domain-neutral execution substrate for DoddleOS graph blueprints. No marketing c
 ```
 doddle-core/            Layer 0 — kernel (this pack)
 ├── spec/               Blueprint schema, skill template, tool namespace, harness specs
-├── registry/           Integrations + CLI registry + pack index (22 peer packs)
+├── registry/           Integrations + CLI registry + harness registry + pack index
+│                       (22 peer packs; harnesses.json = every host's skill/command
+│                        paths + MCP transports, verified against vendor docs)
 └── scripts/            Discovery-based validator (no hardcoded packs)
 
 <pack>/                 22 independent OS packs, incl. doddle-marketing-skills/

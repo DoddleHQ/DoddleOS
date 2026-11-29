@@ -41,8 +41,22 @@ Before doing a task in any covered domain:
 
 The skills, references and CLIs are portable; **command files and MCP config are not**. Where each
 app looks for skills, commands and context — plus the exact Search Console MCP config for Claude
-Code, opencode and Gemini CLI — is in [`docs/harness-setup.md`](docs/harness-setup.md). Read it
-before telling a user to run a DoddleOS skill in another harness.
+Code, opencode, Gemini CLI, Codex, Grok Build and GitHub Copilot CLI — is in
+[`docs/harness-setup.md`](docs/harness-setup.md). The same facts are queryable in
+[`doddle-core/registry/harnesses.json`](doddle-core/registry/harnesses.json). Read it before
+telling a user to run a DoddleOS skill in another harness.
+
+The rule that decides everything:
+
+| Host type | What it means |
+|-----------|---------------|
+| **Has a local shell** (Claude Code, opencode, Gemini CLI, Antigravity, Codex, Grok Build, GitHub Copilot CLI, Cursor, ChatGPT desktop) | Copy the skills in and the `drev`/`dgtm`/`dseo` CLIs run unchanged |
+| **No local shell** (Gemini app, ChatGPT web, Grok chat, M365 Copilot, xAI API) | The deterministic toolkit is unavailable — expose it as an MCP server (hosted, or tunnelled), and the model narrates the same envelope |
+
+`.claude/skills/` is read by Claude Code, opencode, Grok Build and GitHub Copilot CLI;
+`.agents/skills/` is read by Codex, Gemini CLI and Antigravity CLI. Microsoft 365 Copilot takes an
+uploaded zip (`SKILL.md` at the root) and caps a skill at 8 per agent and 20,000 characters of
+instructions.
 
 ## Multi-step tasks
 

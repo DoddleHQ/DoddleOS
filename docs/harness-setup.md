@@ -1,40 +1,67 @@
-# Harness Setup — running DoddleOS skills in Claude Code, opencode, and Gemini CLI
+# Harness Setup — running DoddleOS skills in Claude Code, opencode, Gemini CLI, Codex, Grok, Copilot
 
-> Verified against vendor docs, November 2026. The skills are portable (`SKILL.md` + a
+> Verified against vendor docs, November 2026. The skills are portable (`SKILL.md` +
 > `blueprint.yaml`); what differs per app is **where it looks for skills**, **where it looks for
 > commands**, and **how it is told about MCP servers**.
+>
+> Machine-readable companion: [`doddle-core/registry/harnesses.json`](../doddle-core/registry/harnesses.json)
+> — same facts, queryable. Every path and transport below was read from the vendor's own docs.
 
 ## 1. Discovery paths (the part that trips people up)
+
+### 1a. Hosts with a local filesystem
 
 | App | Project skills | User skills | Project commands | Context file |
 |-----|----------------|-------------|------------------|--------------|
 | **Claude Code** | `.claude/skills/` | `~/.claude/skills/` | `.claude/commands/**/*.md` | `CLAUDE.md` (+ `AGENTS.md` if configured) |
 | **opencode** | `.opencode/skills/`, **`.claude/skills/`**, `.agents/skills/` | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `.opencode/command/*.md` (+ MCP prompts become `/<server>:<prompt>`) | `AGENTS.md` only (V2 does **not** fall back to `CLAUDE.md`) |
 | **Gemini CLI** | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/commands/*.toml` (nested → `/dir:cmd`) | `general.context.fileName` — defaults to `["AGENTS.md", "GEMINI.md"]` |
-| Codex (for reference) | `.agents/skills/` | `~/.agents/skills/` | built-in | `AGENTS.md` |
+| **Antigravity CLI** | `.agents/skills/` | `~/.agents/skills/` | `.agents/commands/` | `AGENTS.md` |
+| **Codex** (CLI, IDE extension, ChatGPT desktop app) | `.agents/skills/` (walked from cwd up to the repo root) | `~/.agents/skills/` | built-in | `AGENTS.md` |
+| **Grok Build** (`grok`) | `.grok/skills/`, **`.agents/skills/`**, **`.claude/skills/`**, `.cursor/skills/` | `~/.grok/skills/`, `~/.agents/skills/`, `~/.claude/skills/` | `.grok/commands/`, `.agents/commands/`, `.claude/commands/` (flat `*.md` → slash command) | `AGENTS.md`, `CLAUDE.md`, `AGENT.md`, `Agents.md` |
+| **GitHub Copilot CLI** | **`.github/skills/`**, `.agents/skills/`, **`.claude/skills/`** | `~/.copilot/skills/`, `~/.agents/skills/` | skills *are* slash commands | `AGENTS.md`, `.github/instructions/` |
+| **Cursor** | `.cursor/skills/`, `.agents/skills/` | `~/.cursor/skills/` | — | `AGENTS.md`, `.cursor/rules/` |
 
-Key consequences:
+Skill priority where several are scanned (GitHub Copilot CLI): `.github/skills/` > `.agents/skills/`
+> `.claude/skills/` — first match wins for a duplicate name, so a `.claude/skills/` pack is picked
+> up with no copy step, and a `.github/skills/` copy would shadow it.
 
-- **opencode reads `.claude/skills/` directly.** A pack copied the way our README says works in
-  opencode with no edits.
-- **Gemini CLI does not read `.claude/skills/`.** Copy or link the skills into `.agents/skills/`
-  (it wins over `.gemini/skills/` inside the same scope).
-- **Only Claude Code reads our `.claude/commands/*.md` slash commands.** opencode wants
-  `.opencode/command/*.md`; Gemini CLI wants TOML in `.gemini/commands/`. Everywhere else, ask for
-  the skill by name or by intent — the skill description is what the model matches on.
-- Skill folders must be exactly one level deep with the file named exactly `SKILL.md`.
+### 1b. Hosts with no local filesystem
+
+| App | Skills | Toolkit (`dseo`) | MCP transport |
+|-----|--------|------------------|----------------|
+| **Gemini app** (gemini.google.com) | ✗ — tools only | ✗ | remote HTTPS (Streamable HTTP) |
+| **ChatGPT web** | ✗ — tools only (a plugin may bundle skills) | ✗ | remote (SSE or Streamable HTTP); local needs OpenAI's Secure MCP Tunnel |
+| **Grok chat / Grok Bot** | ✗ — tools only | ✗ (the Bot desktop app *can* run a local "Command" connector) | remote HTTPS custom connector |
+| **Microsoft 365 Copilot Chat** | **upload** a `SKILL.md` or a zip | ✗ | remote, admin-governed |
+| **Microsoft 365 Agent Builder / Copilot Studio** | **upload** a zip package | ✗ | remote, admin-governed |
+| **xAI API** | ✗ — you supply the prompt | ✗ — you execute the CLIs yourself | remote (Streaming HTTP / SSE) |
+
+### 1c. The one-line rule
+
+- Reads `.claude/skills/` → **Claude Code, opencode, Grok Build, GitHub Copilot CLI, Cursor**. Copy once, they all work.
+- Reads `.agents/skills/` → **Codex, Gemini CLI, Antigravity CLI**. Copy there.
+- Takes an upload → **Microsoft 365 Copilot**. Zip the skill folder, `SKILL.md` at the zip root.
+- Has no local shell → **Gemini app, ChatGPT web, Grok chat, M365 Copilot, the xAI API**. The skill prose can be
+  uploaded or re-pasted, but the deterministic toolkit needs an MCP server (see §4b).
+- Skill folders must be exactly one level deep with the file named exactly `SKILL.md`, and the directory name
+  lowercase-with-hyphens. Ours already is.
 
 ## 2. Install a pack
 
 ```bash
-# Claude Code and opencode (both read .claude/skills/)
+# Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor — they all read .claude/skills/
 mkdir -p .claude/skills
 cp -r /path/to/doddle-seo-geo-skills/.claude/skills/* .claude/skills/
 cp -r /path/to/doddle-seo-geo-skills/.claude/agents/*.md .claude/agents/
 
-# Gemini CLI (and Codex) — .agents/skills/ is the interoperable path
+# Codex, Gemini CLI, Antigravity CLI — .agents/skills/ is the interoperable path
 mkdir -p .agents/skills
 cp -r /path/to/doddle-seo-geo-skills/.claude/skills/* .agents/skills/
+
+# Microsoft 365 Copilot — one zip per skill, SKILL.md at the root
+cd doddle-seo-geo-skills/.claude/skills
+for d in */; do (cd "$d" && zip -r "../../../../m365-skills/${d%/}.zip" . -x '*.DS_Store'); done
 ```
 
 Keeping one source copy in `.agents/skills/` and linking into `.claude/skills/` is the standard
@@ -45,10 +72,24 @@ mkdir -p .claude/skills
 ln -s ../../.agents/skills/seo-audit .claude/skills/seo-audit
 ```
 
+### 2a. Microsoft 365 upload limits (measured on this repo)
+
+| Limit | Value | This repo |
+|-------|-------|-----------|
+| Skills per agent | 8 | 32 in the SEO/GEO pack — pick the 8 the agent needs |
+| Package size | 50 MB per zip | fine |
+| Skill instructions | < 20,000 characters | **6 skills exceed this** (`email-sequence` 28.3k, `marketing-ideas` 27.6k, `marketing-psychology` 25.9k, `pricing-strategy` 25.2k, `competitor-alternatives` 21.6k, `referral-program` 20.6k) — split the body or keep those on a local host |
+| Files per package | 350 across all skills | fine |
+| Directory depth | 3 | ours is 2 |
+
+Our frontmatter is `name`, `id`, `version`, `blueprint`, `description`, `compatibility` — the
+`id`/`version`/`blueprint` keys are extras that the agentskills.io format ignores, so the
+`SKILL.md` uploads as-is.
+
 ## 3. MCP servers
 
-The GSC server is the one the SEO audit needs. It is a local stdio server, so every app runs it
-the same way — only the config file differs.
+The GSC server is the one the SEO audit needs. It is a local stdio server, so every app with a
+shell runs it the same way — only the config file differs.
 
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS="/absolute/path/to/service-account.json"
@@ -119,6 +160,76 @@ Gemini CLI transport rules: `command` → stdio, `url` → SSE, `httpUrl` → St
 (precedence `httpUrl` > `url` > `command`). **Do not put underscores in a server alias** — the
 policy parser splits on the first underscore and rules then fail silently.
 
+### Codex — `~/.codex/config.toml` (`[mcp_servers.<name>]`)
+
+```bash
+codex mcp add search-console --env GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_APPLICATION_CREDENTIALS" -- npx -y mcp-server-gsc
+codex mcp list
+```
+
+```toml
+[mcp_servers.search-console]
+command = "npx"
+args = ["-y", "mcp-server-gsc"]
+env_vars = ["GOOGLE_APPLICATION_CREDENTIALS"]
+startup_timeout_sec = 30
+```
+
+The Codex CLI, the IDE extension and the ChatGPT desktop app share this one file. A project may
+carry its own `.codex/config.toml`, but Codex only reads it in a **trusted** project.
+
+> **Sandbox:** Codex sandboxes with the network off by default, so a crawl finds nothing. Set
+> `network_access = true` under `[sandbox_workspace_write]` in `~/.codex/config.toml`.
+
+### Grok Build — `~/.grok/config.toml` (`[mcp_servers.<name>]`)
+
+```bash
+grok mcp add search-console -- npx -y mcp-server-gsc
+grok mcp add --scope project search-console -- npx -y mcp-server-gsc   # writes .grok/config.toml
+grok mcp list
+grok mcp doctor search-console     # diagnose a server that starts but won't connect
+grok inspect                        # every loaded server and where it came from
+```
+
+```toml
+[mcp_servers.search-console]
+command = "npx"
+args = ["-y", "mcp-server-gsc"]
+env = { GOOGLE_APPLICATION_CREDENTIALS = "${GOOGLE_APPLICATION_CREDENTIALS}" }
+startup_timeout_sec = 30   # cold `npx` start-ups need more than the default
+```
+
+`${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`, `url` and `headers`, so the
+credential stays in the environment. Grok also merges MCP servers from `~/.claude.json`,
+`.cursor/mcp.json` and a project `.mcp.json` — below `config.toml` in priority — so a root
+`.mcp.json` serves Grok Build, GitHub Copilot CLI and Claude Code at once. Tools are namespaced
+`<server>__<tool>`.
+
+### GitHub Copilot CLI — `~/.copilot/mcp-config.json` (project: `.mcp.json` or `.github/mcp.json`)
+
+```bash
+copilot mcp add search-console --env GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_APPLICATION_CREDENTIALS" -- npx -y mcp-server-gsc
+copilot mcp list
+```
+
+```json
+{
+  "mcpServers": {
+    "search-console": {
+      "type": "local",
+      "command": "npx",
+      "args": ["-y", "mcp-server-gsc"],
+      "env": { "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}" },
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+`$VAR`, `${VAR}` and `${VAR:-default}` expand in `env` and `headers`. The GitHub MCP server is
+built in — no configuration needed. Project-level `.mcp.json` / `.github/mcp.json` win over the
+user file when names clash, and load only once you trust the folder.
+
 ## 3b. Slash-command ports (generated)
 
 This repo ships the same 16 SEO/GEO commands in three formats:
@@ -139,6 +250,11 @@ python3 scripts/port-commands.py          # regenerate both ports
 python3 scripts/port-commands.py --check  # fails if the tree is stale (runs in CI)
 ```
 
+Grok Build reads `.claude/commands/` natively: a flat `*.md` file becomes a slash command named
+after the file. Our commands live in `.claude/commands/seo/audit.md` (a subdirectory), so Grok
+Build will not pick them up as `/seo/audit` — ask for the skill by name, or copy the command
+files flat into `.grok/commands/`.
+
 ## 4. Running the SEO audit in each app
 
 The audit is a **skill**, so it activates on intent in every app:
@@ -150,14 +266,18 @@ The audit is a **skill**, so it activates on intent in every app:
 | Claude Code | `/seo:project-audit https://example.com sc-domain:https://example.com` | Full flow + the slash-command workflow |
 | opencode | Ask in plain language, or `@seo-audit` (skills are forced with `@skill-id`) | The skill body + MCP tools; no `/seo:*` command (those are Claude Code files) |
 | Gemini CLI | Ask in plain language (Gemini activates skills via `activate_skill` and asks you to approve) | Same skill body + MCP tools; `/seo:*` needs TOML conversion |
+| Codex | Ask in plain language, or `$seo-audit` | Skill body + MCP tools; no command files |
+| Grok Build | Ask in plain language, or `/seo-audit` | Skill body + MCP tools; `/skills` lists what was discovered |
+| GitHub Copilot CLI | Ask in plain language, or `/seo-audit` | Skill body + MCP tools; `/skills list`, `/skills info <name>` |
+| Cursor | Ask in plain language | Skill body + MCP tools |
 
 opencode names MCP tools `<server>_<tool>` (so `search-console_get_search_analytics`); Gemini
-CLI uses `mcp_<server>_<tool>`. Our skills reference **logical** tool IDs
-(`doddle.tool.v1.gsc.getSearchAnalytics`) in the blueprint, and the agent maps them to whatever
-the host exposes — that mapping is the agent's job, and the fallback is
+CLI uses `mcp_<server>_<tool>`; Grok Build uses `<server>__<tool>`. Our skills reference
+**logical** tool IDs (`doddle.tool.v1.gsc.getSearchAnalytics`) in the blueprint, and the agent maps
+them to whatever the host exposes — that mapping is the agent's job, and the fallback is
 `⚠️ NOT AVAILABLE — configure Search Console`.
 
-## 4b. Hosted apps — Gemini app, ChatGPT web (no local shell)
+## 4b. Hosted apps — Gemini app, ChatGPT web, Grok chat, M365 Copilot (no local shell)
 
 Some hosts have **no local shell and no local skills folder**. Verified November 2026:
 
@@ -166,24 +286,42 @@ Some hosts have **no local shell and no local skills folder**. Verified November
 | **Gemini app** (gemini.google.com) | ✗ | ✗ | **remote HTTPS only** (Streamable HTTP) | Personal Google account, **18+, US-based, English only, Keep Activity on**. Work/school accounts cannot. Teams use Gemini Enterprise (admin adds the server, Streamable HTTP, no auto-registration) |
 | **ChatGPT web** | ✗ | ✗ | **remote only** (SSE or Streamable HTTP); local servers need OpenAI's **Secure MCP Tunnel** | Pro = read/fetch only; **Business/Enterprise/Edu = write tools + admin publishing + RBAC**; Free/Plus not listed |
 | **ChatGPT desktop** | ✓ (Codex settings) | ✓ | remote + **local stdio** | — |
+| **Grok chat / Grok Bot** | ✗ | ✗ | remote HTTPS custom connector (`grok.com/connectors` → New Connector → Custom); the Bot desktop app can add a **Command** connector that runs on the Bot's computer | Grok Business/Enterprise: an admin provisions connectors at `console.x.ai`; the team MCP allowlist is Enterprise only |
+| **Microsoft 365 Copilot Chat** | upload only | ✗ | remote, registered in the M365 admin center | Copilot (Premium) licence; tenants with Purview Information Barriers excluded |
 | **Codex CLI / IDE** | ✓ `.agents/skills` | ✓ | stdio + remote | — |
 
 Two consequences:
 
-1. **The skills do not travel to Gemini app or ChatGPT web on their own.** They are folders on
-   your machine. Either package them (ChatGPT plugins can bundle skills) or expose the
-   capability as an MCP server — which is what those hosts can actually call.
+1. **The skills do not travel to these hosts on their own.** They are folders on your machine.
+   Either package them (a chat skill upload, a ChatGPT plugin) or expose the capability as an MCP
+   server — which is what those hosts can actually call.
 2. **The deterministic toolkit is the blocker, not the prose.** `dseo` needs Python 3.9+ and
    network egress; a hosted chat has neither. Two ways around it:
    - **Tunnel your local server.** Run the toolkit as a local MCP server and expose it through
-     OpenAI's Secure MCP Tunnel (ChatGPT) or your own public HTTPS endpoint (Gemini). The
-     arithmetic stays on your machine; only the tool calls travel.
+     OpenAI's Secure MCP Tunnel (ChatGPT), your own public HTTPS endpoint (Gemini, Grok chat), or
+     the Grok Bot desktop app's Command connector. The arithmetic stays on your machine; only the
+     tool calls travel.
    - **Deploy the toolkit as a hosted MCP server.** Same `dseo` code, served over Streamable
-     HTTP. This is the supported path for the Gemini app and for teams on Gemini Enterprise.
+     HTTP. This is the supported path for the Gemini app, ChatGPT, Grok chat and M365 Copilot.
 
 Either way, the audit output is the same envelope — the host model still narrates, the toolkit
 still computes. Add `readOnlyHint` annotations on every tool: Gemini shows safety badges from
-them, and Gemini and ChatGPT both ask the user to confirm write actions.
+them, Gemini and ChatGPT both ask the user to confirm write actions, and the xAI API lets you
+restrict a remote MCP server with `allowed_tools` (use it to expose read-only tools only).
+
+### 4c. M365 Copilot specifics
+
+- Skills are uploaded, not discovered: **Agents → More agents → Add → Upload skill** (a standalone
+  `SKILL.md` or a zip with `SKILL.md` at the root).
+- Copilot Chat supports the **agentskills.io** `SKILL.md` format, so our skill folders upload
+  unchanged.
+- An M365 admin can distribute a skill to the organisation through **Agents → Tools → Registry**:
+  upload the manifest, scope it to users or groups, install.
+- **MCP governance is separate from plugin/skill governance.** An admin approves MCP requests and
+  can enable or disable individual tools inside a server. Skills and MCP servers are installed
+  independently.
+- Eight skills per agent, 50 MB per package, 20,000 characters of instructions — see the measured
+  table in §2a.
 
 ## 5. The toolkit needs shell access, not MCP
 
@@ -195,7 +333,7 @@ them, and Gemini and ChatGPT both ask the user to confirm write actions.
 
 In a sandboxed host (Gemini's docker sandbox, a CI container), confirm the site is reachable
 from inside the sandbox before trusting a crawl result, and use the private/local mode the skill
-documents for staging hosts.
+documents for staging hosts. Codex sandboxes with the network off by default (§3, Codex).
 
 ## 6. What stays portable
 
