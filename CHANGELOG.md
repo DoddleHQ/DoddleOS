@@ -1,3 +1,10 @@
+## [1.22.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.21.0...v1.22.0) (2026-11-29)
+
+
+### 🚀 Features
+
+* **seo:** add dseo gsc-import so a Search Console export can drive the search layer without MCP ([6bfd8ea](https://github.com/DoddleHQ/DoddleOS/commit/6bfd8ea6e12e276ad0e3f6f4bde5baf81adca3f4))
+
 ## [1.21.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.20.1...v1.21.0) (2026-11-29)
 
 
