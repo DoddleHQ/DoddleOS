@@ -1,3 +1,10 @@
+## [1.20.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.19.0...v1.20.0) (2026-11-29)
+
+
+### 🚀 Features
+
+* **seo:** wire /seo:* and /geo:* commands to the deterministic pack and bind dseo into marketing SEO skills ([f3f353c](https://github.com/DoddleHQ/DoddleOS/commit/f3f353c5f96bd627b1000a6ee00986558473983e))
+
 ## [1.19.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.18.2...v1.19.0) (2026-11-29)
 
 
