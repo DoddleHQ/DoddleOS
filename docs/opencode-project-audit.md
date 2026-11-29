@@ -14,6 +14,11 @@ The audit has two halves, and only one of them needs credentials:
 | **Measured crawl** — indexability, schema, citability, technical | `dseo` (local Python, deterministic) | nothing — it always works with a shell |
 | **Search layer** — clicks, impressions, CTR, position, winners/losers | Search Console (live MCP) or a GSC export | the audit is crawl-only and says so in its headline |
 
+> **zsh note.** zsh has `interactive_comments` **off** by default, so a `#` line in an
+> interactive shell is executed as a command (`zsh: command not found: #`). Every block in this
+> guide is therefore comment-free — paste them exactly as written. If you want `#` comments back
+> in your shell: `setopt interactive_comments` in `~/.zshrc`.
+
 ---
 
 ## Step 0 — Open Terminal in your project

@@ -49,17 +49,22 @@ Skill priority where several are scanned (GitHub Copilot CLI): `.github/skills/`
 
 ## 2. Install a pack
 
+Run from a checkout of this repo, so `doddle-seo-geo-skills/` is a real relative path:
+
 ```bash
-# Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor — they all read .claude/skills/
-mkdir -p .claude/skills
-cp -r /path/to/doddle-seo-geo-skills/.claude/skills/* .claude/skills/
-cp -r /path/to/doddle-seo-geo-skills/.claude/agents/*.md .claude/agents/
+mkdir -p .claude/skills .agents/skills
+cp -r doddle-seo-geo-skills/.claude/skills/* .claude/skills/
+cp -r doddle-seo-geo-skills/.claude/agents/*.md .claude/agents/
+cp -r doddle-seo-geo-skills/.claude/skills/* .agents/skills/
+```
 
-# Codex, Gemini CLI, Antigravity CLI — .agents/skills/ is the interoperable path
-mkdir -p .agents/skills
-cp -r /path/to/doddle-seo-geo-skills/.claude/skills/* .agents/skills/
+- `.claude/skills/` serves **Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor**.
+- `.agents/skills/` serves **Codex, Gemini CLI, Antigravity CLI**.
 
-# Microsoft 365 Copilot — one zip per skill, SKILL.md at the root
+**Microsoft 365 Copilot** takes an upload instead — one zip per skill, `SKILL.md` at the root:
+
+```bash
+mkdir -p m365-skills
 cd doddle-seo-geo-skills/.claude/skills
 for d in */; do (cd "$d" && zip -r "../../../../m365-skills/${d%/}.zip" . -x '*.DS_Store'); done
 ```
