@@ -403,6 +403,13 @@ applies unchanged**. Three things differ.
 tabs, shows diffs, and has a **built-in terminal tab beside the session** — so the one-time file
 copy can be done inside the app instead of a separate Terminal window.
 
+**Point the app at the folder.** Menu **Open Project** (command palette → Project → *Open
+project*) → choose the folder, then run **Reload configuration** — it reloads agents, commands,
+**skills**, MCP servers and plugins from your config — and start a new session. Skills and
+commands are discovered **per project directory**: a folder the app has never opened as a project
+shows nothing, even when every file is in place on disk. Check it by typing `/` in the composer:
+the project's slash commands should be listed.
+
 **2. A Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`.** Environment variables
 exported in your shell profile are invisible to it:
 

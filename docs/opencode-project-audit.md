@@ -30,8 +30,20 @@ The audit has two halves, and only one of them needs credentials:
 
 ## Step 1 — Open your project in the app
 
-Launch the app and open your project folder. It appears under **Projects**; sessions run in tabs
-beside it.
+Launch the app → menu **Open Project** (or the command palette → Project → *Open project*) →
+choose your project folder. It appears under **Projects**; sessions run in tabs beside it.
+
+Then, in the app's command palette, run **Reload configuration** — it reloads agents, commands,
+**skills**, MCP servers and plugins from your config. Start a **new session** in the project
+afterwards.
+
+> **Skills and commands are discovered per project directory.** A folder the app has never opened
+> as a project shows nothing, even when every file is in place on disk. Copying the pack in
+> Terminal is only half the job — the app has to be pointed at the folder.
+
+**Verify in one second:** type `/` in the composer. You should see `seo/project-audit`,
+`seo/audit`, `seo/reporting`, `seo/keywords` and the rest. If you see them, the skills and
+commands are live.
 
 This is worth knowing once: the desktop app is **a client of the same OpenCode server** the
 terminal talks to. It owns nothing extra — your project config (`opencode.json`), your
@@ -173,7 +185,8 @@ printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore
 ### 6.3 · Add the MCP server
 
 **In the app** — **Extensions → MCP servers → Add** — a local (stdio) server with the same three
-values the CLI takes:
+values the CLI takes. The panel also tells you the current state: an empty list means no server
+has been added yet, and a red/errored entry means it failed to start.
 
 | Field | Value |
 |-------|-------|
@@ -232,7 +245,9 @@ Anything unavailable is printed as `⚠️ NOT AVAILABLE — <reason>`. Nothing 
 |---------|-------|-----|
 | `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into a PATH directory |
 | `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the Step 2 rsync line |
-| `/seo` shows nothing | the command ports are not in the project | re-run the `.opencode/commands/seo/` rsync line, then reopen the session |
+| `/seo` shows nothing | the app has not opened this folder as a project | menu **Open Project** → pick the folder → **Reload configuration** → new session |
+| `/seo` shows nothing even after that | the command ports are not in the project | re-run the `.opencode/commands/seo/` rsync line, then **Reload configuration** again |
+| Extensions → MCP servers is empty | no MCP server has been added | add `search-console` (Step 6.3) |
 | Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | Extensions → MCP servers → check the state; confirm the key path exists |
 | MCP connects, every call 403s | the service account email is not a user on the GSC property | Search Console → Settings → Users and permissions → add it |
 | The server will not start (`npx` not found) | the app's PATH lacks your Node install | put the absolute path to `npx` in the command field |
