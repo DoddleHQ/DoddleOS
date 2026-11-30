@@ -293,7 +293,7 @@ The MCP server from step 6.3 is global — you add it once and it is available i
 | `/` shows no `seo/*` commands | the app has not opened this folder as a project, or has not re-read it | **Open Project** → pick the folder → **Reload configuration** → new session |
 | `/` shows no `seo/*` commands even after that | the command ports are not in the project | re-run the `.opencode/commands/seo/` rsync line, then **Reload configuration** again |
 | The agent does not call the GSC tool | it cannot map the logical id | ask for `search-console_get_search_analytics` explicitly; confirm the server name |
-| `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into a PATH directory |
+| `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or add the wrapper from [harness-setup.md §3c](harness-setup.md#3c-configure-your-shell-zsh--bash) |
 | `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the step-2 rsync line |
 | Extensions → MCP servers is empty | no MCP server has been added | add `search-console` (step 6.3) |
 | Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | Extensions → MCP servers → check the state; confirm the key path exists |

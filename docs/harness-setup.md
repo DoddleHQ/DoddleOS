@@ -361,12 +361,40 @@ Add to `~/.zshrc` (zsh) or `~/.bashrc` (bash):
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Then link the launcher, once per project:
+Then add a **wrapper**, not a symlink — a symlink points at one project's copy, so `dseo` breaks
+the moment you work somewhere else:
 
 ```bash
 mkdir -p ~/.local/bin
-ln -sf "$PWD/scripts/dseo" ~/.local/bin/dseo
+cat > ~/.local/bin/dseo <<'SH'
+#!/bin/sh
+dir=$(pwd)
+while [ "$dir" != "/" ]; do
+  if [ -f "$dir/scripts/dseo" ]; then
+    exec python3 "$dir/scripts/dseo" "$@"
+  fi
+  dir=$(dirname "$dir")
+done
+echo "dseo: no scripts/dseo found in this project or any parent directory" >&2
+exit 127
+SH
+chmod +x ~/.local/bin/dseo
 ```
+
+It finds the nearest `scripts/dseo` from your working directory upwards, so it works in the
+project root and in any subdirectory, and exits 127 with a clear message outside a project.
+
+### Give a GUI-launched app a PATH (macOS)
+
+Dock-launched apps get their PATH from `/etc/paths` and `/etc/paths.d/*` — not from your shell
+profile. If an app cannot find a binary that lives somewhere else, hand it the PATH directly:
+
+```bash
+launchctl setenv PATH "$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+```
+
+Quit and reopen the app afterwards. This is session-scoped; re-run it after a reboot, or set it
+in a launch agent if you want it permanent.
 
 ### zsh: make `#` comments work again
 
