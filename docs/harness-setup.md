@@ -7,6 +7,11 @@
 > Machine-readable companion: [`doddle-core/registry/harnesses.json`](../doddle-core/registry/harnesses.json)
 > — same facts, queryable. Every path and transport below was read from the vendor's own docs.
 
+**Quick links:** [§2 install a pack](#2-install-a-pack) · [§3 MCP servers](#3-mcp-servers) ·
+[§3c configure your shell](#3c-configure-your-shell-zsh--bash) ·
+[§3d the opencode desktop app](#3d-the-opencode-desktop-app) ·
+[step-by-step audit guide](opencode-project-audit.md)
+
 ## 1. Discovery paths (the part that trips people up)
 
 ### 1a. Hosts with a local filesystem
