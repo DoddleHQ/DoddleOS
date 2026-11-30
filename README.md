@@ -609,6 +609,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ### Community
 - [Harness setup — Claude Code, opencode, Gemini CLI, Codex, Grok, Copilot](docs/harness-setup.md) — where each app reads skills/commands, and the MCP config for Search Console (machine-readable: [harnesses.json](doddle-core/registry/harnesses.json))
+- [SEO project audit in opencode — step by step](docs/opencode-project-audit.md) — install the SEO/GEO pack into any project, wire Search Console, run the audit
 - [GitHub Issues](https://github.com/DoddleHQ/DoddleOS/issues)
 - [GitHub Discussions](https://github.com/DoddleHQ/DoddleOS/discussions)
 

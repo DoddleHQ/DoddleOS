@@ -1,9 +1,8 @@
 # Full SEO project audit in opencode — step by step
 
-> **Desktop-first.** The opencode desktop app is the primary surface here. The only Terminal
-> work is a one-time file copy — and the app has its own **built-in terminal tab** if you would
-> rather stay inside it. Verified November 2026 against opencode's desktop, MCP and commands
-> docs.
+> **Desktop-first.** The opencode desktop app is the primary surface here. The only Terminal work
+> is a file copy — and the app has its own **built-in terminal tab** if you would rather stay
+> inside it. Verified November 2026 against opencode's desktop, MCP, skills and commands docs.
 >
 > Every shell block here is **paste-ready and comment-free**. (zsh runs a `#` line as a command,
 > because `interactive_comments` is off by default — see
@@ -18,54 +17,64 @@ The audit has two halves, and only one of them needs credentials:
 
 ---
 
-## What you need first
+## The whole thing in six steps
 
-- [ ] The **opencode desktop app** — [opencode.ai/download](https://opencode.ai/download) (macOS `.dmg`, Windows `.exe`, Linux `.deb`/`.rpm`/`.AppImage`) or `brew install --cask opencode-desktop`
-- [ ] A model provider — connect it inside the app
-- [ ] **Python 3.9+** and **Node 18+** (for `npx`) on the machine
-- [ ] Your site publicly crawlable
-- [ ] *(optional, Step 6)* a Google Search Console property
+| # | Where | What |
+|---|-------|------|
+| 1 | **App** | **Open Project** → pick your project folder |
+| 2 | **Terminal** (in that folder) | copy the pack in — two paste-ready blocks |
+| 3 | **App** | **Reload configuration** → new session → type `/` and look for `seo/project-audit` |
+| 4 | **App** | connect a model provider |
+| 5 | **App** | run `/seo/project-audit <url> <property> <window>` |
+| 6 | **App** | *(optional)* add the Search Console MCP server |
+
+Steps 1–3 are the ones people get wrong, and they are two different things:
+
+- **Step 1 + 2 are the filesystem.** Copying files into a folder does nothing until the app is
+  pointed at that folder.
+- **Step 3 is the app.** opencode discovers skills and commands **per project directory**. The
+  app has to be told to re-read them after they change.
 
 ---
 
-## Step 1 — Open your project in the app
+## What you need first
+
+- [ ] The **opencode desktop app** — [opencode.ai/download](https://opencode.ai/download) (macOS `.dmg`, Windows `.exe`, Linux `.deb`/`.rpm`/`.AppImage`) or `brew install --cask opencode-desktop`
+- [ ] **Python 3.9+** and **Node 18+** (for `npx`) on the machine
+- [ ] Your site publicly crawlable
+- [ ] A model provider (connected in the app, step 4)
+- [ ] *(optional, step 6)* a Google Search Console property
+
+---
+
+## Step 1 — Point the app at your project
 
 Launch the app → menu **Open Project** (or the command palette → Project → *Open project*) →
 choose your project folder. It appears under **Projects**; sessions run in tabs beside it.
 
-Then, in the app's command palette, run **Reload configuration** — it reloads agents, commands,
-**skills**, MCP servers and plugins from your config. Start a **new session** in the project
-afterwards.
-
-> **Skills and commands are discovered per project directory.** A folder the app has never opened
-> as a project shows nothing, even when every file is in place on disk. Copying the pack in
-> Terminal is only half the job — the app has to be pointed at the folder.
-
-**Verify in one second:** type `/` in the composer. You should see `seo/project-audit`,
-`seo/audit`, `seo/reporting`, `seo/keywords` and the rest. If you see them, the skills and
-commands are live.
-
-This is worth knowing once: the desktop app is **a client of the same OpenCode server** the
-terminal talks to. It owns nothing extra — your project config (`opencode.json`), your
-`.opencode/commands/`, your `.claude/skills/`, your MCP servers and your provider are the *same
-files*. So anything you set up in the app is visible in the terminal, and the other way round.
+That is all this step does. The desktop app is **a client of the same OpenCode server** the
+terminal talks to — it owns nothing extra. Your project config (`opencode.json`),
+`.opencode/commands/`, `.claude/skills/`, MCP servers and provider are the *same files* either
+way.
 
 ---
 
-## Step 2 — Install the SEO pack into the project (one-time copy)
+## Step 2 — Copy the pack into the project
 
-Open the **terminal tab beside your session** in the app (or Terminal.app), make sure you are in
-your project folder, and paste this block:
+Open the **terminal tab beside your session** in the app (or Terminal.app). Make sure you are in
+your project folder:
 
 ```bash
 pwd
 ```
 
-`pwd` must print your project directory. Then:
+`pwd` must print your project directory. Then clone DoddleOS once per machine:
 
 ```bash
 test -d "$HOME/.doddleos/.git" || git clone --depth 1 https://github.com/DoddleHQ/DoddleOS.git "$HOME/.doddleos"
 ```
+
+And copy the pack in:
 
 ```bash
 mkdir -p .claude/skills .claude/agents .opencode/commands/seo scripts
@@ -86,28 +95,23 @@ What each line does:
 | `.opencode/commands/seo/` | the slash-command ports, including `project-audit.md` |
 
 **`--ignore-existing` means nothing you already have is overwritten.** To take a newer version of
-a file, delete it and re-run the line.
+a file, delete it and re-run that line.
 
 > No `rsync`? The equivalent is `cp -Rn <source>/. <destination>/`. macOS's `cp` exits 1 when it
 > skips an existing file — harmless, but noisy.
 
----
-
-## Step 3 — Smoke test
+### Check the files landed
 
 ```bash
 test -f .opencode/commands/seo/project-audit.md && echo "command port: ok" || echo "command port: MISSING"
 python3 scripts/dseo doctor >/dev/null && echo "toolkit: ok" || echo "toolkit: FAILED"
 ```
 
-Two checks, and they are the only two that matter:
+Both must say `ok`. These prove the **files** are in place — not that the app has seen them yet,
+which is the next step.
 
-- **the command port exists** — the `/seo/project-audit` workflow is in place;
-- **`dseo doctor` exits 0** — the toolkit imports, the interpreter is new enough, and the scripts
-  landed where the skills expect them.
-
-A skill *count* proves nothing: a project that already has its own skills has a different number
-every time, and the count says nothing about whether the audit can run.
+A skill *count* proves nothing here: a project that already has its own skills has a different
+number every time, and the count says nothing about whether the audit can run.
 
 To see the full toolkit report:
 
@@ -117,10 +121,37 @@ python3 scripts/dseo doctor
 
 ---
 
+## Step 3 — Make the app pick them up
+
+Back in the app:
+
+1. Command palette → **Reload configuration** — *"Reload agents, commands, skills, MCP servers and
+   plugins from your config"*.
+2. Start a **new session** in the project.
+3. Type `/` in the composer.
+
+You should now see `seo/project-audit`, `seo/audit`, `seo/reporting`, `seo/keywords`,
+`seo/schema` and the rest. **That is the real proof the install worked** — the shell check in
+step 2 only proves the files exist.
+
+> **The most common failure looks like a broken install.** If the files are in place but `/` shows
+> nothing, the app has not been pointed at the folder (step 1) or has not re-read it (this step).
+> Skills and commands are discovered **per project directory** — a folder the app has never opened
+> as a project shows nothing, no matter what is on disk.
+>
+> **The first look can be empty.** The server scans a directory's sources the first time that
+> directory is opened, and that first read can come back before the scan finishes — a `/` that
+> shows nothing right after *Open Project* is not necessarily broken. Run **Reload configuration**
+> once more, or re-check a second later.
+
+You can also force a skill without waiting for the model to match it: type `@seo-audit`.
+
+---
+
 ## Step 4 — Connect a model provider
 
-Inside the app, connect your provider and pick a model (the app's model picker, or `/connect`).
-Then run your **first audit, crawl-only**, in the session:
+Inside the app, connect your provider and pick a model (the app's model picker, or `/connect` in
+the terminal). Then run your **first audit, crawl-only**, in the session:
 
 ```text
 Run a crawl-only SEO audit of https://your-site.com/ using `python3 scripts/dseo`. Prioritize the fixes and mark Search Console data as unavailable.
@@ -132,10 +163,7 @@ wait for Google Cloud access to get started.**
 
 ---
 
-## Step 5 — Read the slash command instead of the prompt
-
-The pack ships the audit as a command. In the app's composer, type `/seo` and you should see
-`project-audit`, `audit`, `reporting`, `keywords`, `schema` and the rest.
+## Step 5 — Run it as a command
 
 ```text
 /seo/project-audit https://your-site.com/ sc-domain:https://your-site.com/ "last 28 days" "previous 28 days"
@@ -185,8 +213,7 @@ printf '%s\n' "$HOME/gsc-service-account.json" >> .gitignore
 ### 6.3 · Add the MCP server
 
 **In the app** — **Extensions → MCP servers → Add** — a local (stdio) server with the same three
-values the CLI takes. The panel also tells you the current state: an empty list means no server
-has been added yet, and a red/errored entry means it failed to start.
+values the CLI takes:
 
 | Field | Value |
 |-------|-------|
@@ -194,6 +221,9 @@ has been added yet, and a red/errored entry means it failed to start.
 | Type | local / stdio |
 | Command | `npx -y mcp-server-gsc` |
 | Environment | `GOOGLE_APPLICATION_CREDENTIALS=/Users/you/gsc-service-account.json` |
+
+The panel also tells you the current state: an empty list means no server has been added yet, and
+an errored entry means it failed to start.
 
 **Or from the shell** (writes the same config file):
 
@@ -207,9 +237,13 @@ opencode mcp list
 > read. Do not replace it with `{env:GOOGLE_APPLICATION_CREDENTIALS}`: that reintroduces the
 > dependency on a shell that a Dock launch does not have.
 >
-> If `npx` is not found, the app's PATH does not include your Node install — macOS builds the
-> GUI PATH from `/etc/paths` and `/etc/paths.d/*`. Use the absolute path to `npx` in the command
-> field instead.
+> If `npx` is not found, the app's PATH does not include your Node install — macOS builds the GUI
+> PATH from `/etc/paths` and `/etc/paths.d/*`. Use the absolute path to `npx` in the command field
+> instead.
+>
+> If the desktop app and your terminal's `opencode` are different major versions, prefer the app's
+> Extensions panel, or call the app's own binary:
+> `/Applications/OpenCode.app/Contents/Resources/opencode-cli mcp add …`.
 
 ### 6.4 · Verify and run
 
@@ -221,7 +255,7 @@ In the app's **Extensions → MCP servers** panel the server should read **conne
 
 ---
 
-## Step 7 — What comes back
+## What comes back
 
 Per the pack's response contract, in this order:
 
@@ -239,21 +273,34 @@ Anything unavailable is printed as `⚠️ NOT AVAILABLE — <reason>`. Nothing 
 
 ---
 
+## Installing into another project
+
+The clone is once per machine; **the copy is once per project**. For each new project:
+
+1. **App** → **Open Project** → pick the new folder.
+2. **Terminal in that folder** → run the step-2 copy block again (the clone line is a no-op if
+   `~/.doddleos` already exists, so you can paste the same two blocks every time).
+3. **App** → **Reload configuration** → new session → type `/` and look for `seo/project-audit`.
+
+The MCP server from step 6.3 is global — you add it once and it is available in every project.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
+| `/` shows no `seo/*` commands | the app has not opened this folder as a project, or has not re-read it | **Open Project** → pick the folder → **Reload configuration** → new session |
+| `/` shows no `seo/*` commands even after that | the command ports are not in the project | re-run the `.opencode/commands/seo/` rsync line, then **Reload configuration** again |
+| The agent does not call the GSC tool | it cannot map the logical id | ask for `search-console_get_search_analytics` explicitly; confirm the server name |
 | `dseo: command not found` | the toolkit is not on PATH | call `python3 scripts/dseo …` from the project root, or symlink `scripts/dseo` into a PATH directory |
-| `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the Step 2 rsync line |
-| `/seo` shows nothing | the app has not opened this folder as a project | menu **Open Project** → pick the folder → **Reload configuration** → new session |
-| `/seo` shows nothing even after that | the command ports are not in the project | re-run the `.opencode/commands/seo/` rsync line, then **Reload configuration** again |
-| Extensions → MCP servers is empty | no MCP server has been added | add `search-console` (Step 6.3) |
+| `scripts/scripts` appeared | the pack was copied with `cp -r` into an existing `scripts/` | delete `scripts/scripts`, re-run the step-2 rsync line |
+| Extensions → MCP servers is empty | no MCP server has been added | add `search-console` (step 6.3) |
 | Audit says `⚠️ NOT AVAILABLE — configure Search Console` | the MCP server is not connected | Extensions → MCP servers → check the state; confirm the key path exists |
 | MCP connects, every call 403s | the service account email is not a user on the GSC property | Search Console → Settings → Users and permissions → add it |
 | The server will not start (`npx` not found) | the app's PATH lacks your Node install | put the absolute path to `npx` in the command field |
 | `cannibalisation NOT AVAILABLE` | the export carries queries but no pages | export the Bulk file (both dimensions) or use the live MCP path |
 | The crawl returns 0 pages | the site blocks the bot, or it is not public | check `robots.txt`; for staging add `--allow-private` |
-| The agent never calls the GSC tool | it cannot map the logical id | ask for `search-console_get_search_analytics` explicitly; confirm the server name |
 | Scores changed between two runs | the site changed, or the evidence is stale | the envelope carries `evidence.stamp` — the headline must say so when it is not `CURRENT` |
 
 ---

@@ -58,6 +58,9 @@ The rule that decides everything:
 uploaded zip (`SKILL.md` at the root) and caps a skill at 8 per agent and 20,000 characters of
 instructions.
 
+A working end-to-end install (copy the pack into any project, wire Search Console, run the
+audit) is in [`docs/opencode-project-audit.md`](docs/opencode-project-audit.md).
+
 ## Multi-step tasks
 
 - Check `.claude/workflows/` for an existing workflow covering the task (marketing, sales, CRM) before improvising.

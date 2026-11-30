@@ -403,12 +403,20 @@ applies unchanged**. Three things differ.
 tabs, shows diffs, and has a **built-in terminal tab beside the session** — so the one-time file
 copy can be done inside the app instead of a separate Terminal window.
 
-**Point the app at the folder.** Menu **Open Project** (command palette → Project → *Open
-project*) → choose the folder, then run **Reload configuration** — it reloads agents, commands,
-**skills**, MCP servers and plugins from your config — and start a new session. Skills and
-commands are discovered **per project directory**: a folder the app has never opened as a project
-shows nothing, even when every file is in place on disk. Check it by typing `/` in the composer:
-the project's slash commands should be listed.
+**Point the app at the folder, in this order.**
+
+1. **Before you copy anything** — menu **Open Project** (command palette → Project → *Open
+   project*) → choose the folder. The app has to know the directory before its contents matter.
+2. **After you copy the pack in** — run **Reload configuration** in the command palette: it
+   reloads agents, commands, **skills**, MCP servers and plugins from your config. Then start a
+   new session.
+
+Skills and commands are discovered **per project directory**: a folder the app has never opened as
+a project shows nothing, even when every file is in place on disk. The proof it worked is typing
+`/` in the composer — the project's slash commands should be listed. A file copy alone is not
+enough, and an "Open Project" alone is not enough either; you need both halves. Note that the
+server scans a directory's sources the first time it is opened, so the very first read can come
+back empty — reload once more before concluding the install failed.
 
 **2. A Dock-launched app reads neither `~/.zshrc` nor `~/.zprofile`.** Environment variables
 exported in your shell profile are invisible to it:
