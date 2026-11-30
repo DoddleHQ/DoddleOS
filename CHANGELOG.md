@@ -1,3 +1,14 @@
+## [1.22.2](https://github.com/DoddleHQ/DoddleOS/compare/v1.22.1...v1.22.2) (2026-11-30)
+
+
+### 📚 Documentation
+
+* **core:** document Open Project + Reload configuration for the desktop app ([a9ec363](https://github.com/DoddleHQ/DoddleOS/commit/a9ec363c8fd0779393e534487217a1c3ce96ec91))
+* **core:** fix the generic pack install — absolute source, agents destination, and the two copy bugs ([4dc7704](https://github.com/DoddleHQ/DoddleOS/commit/4dc7704732d5e4525ecdcc03cb521399a35706cd))
+* **core:** fix the install flow order and document per-project installs ([87ffa19](https://github.com/DoddleHQ/DoddleOS/commit/87ffa19a30051bbdc588ed1b1f14a99962cc633d))
+* **core:** replace the dseo symlink with a project-aware wrapper and document GUI PATH ([b932ce9](https://github.com/DoddleHQ/DoddleOS/commit/b932ce99af90a5cbef60253b562358b3db73c770))
+* **README:** add a run-it-in-your-project quick start and unify the pack install copy ([700fea9](https://github.com/DoddleHQ/DoddleOS/commit/700fea90e3d805a953ad6247c838a87935b674d1))
+
 ## [1.22.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.22.0...v1.22.1) (2026-11-29)
 
 
