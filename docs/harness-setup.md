@@ -50,36 +50,47 @@ Skill priority where several are scanned (GitHub Copilot CLI): `.github/skills/`
 
 ## 2. Install a pack
 
-Run from a checkout of this repo, so `doddle-seo-geo-skills/` is a real relative path:
+A pack install is two separate moves, and confusing them is the usual mistake:
+
+- **get the repo** — once per machine;
+- **copy the pack out of it** — once per project.
+
+### 2a. Get the repo — once per machine
 
 ```bash
-mkdir -p .claude/skills .agents/skills
-cp -r doddle-seo-geo-skills/.claude/skills/* .claude/skills/
-cp -r doddle-seo-geo-skills/.claude/agents/*.md .claude/agents/
-cp -r doddle-seo-geo-skills/.claude/skills/* .agents/skills/
+test -d "$HOME/.doddleos/.git" || git clone --depth 1 https://github.com/DoddleHQ/DoddleOS.git "$HOME/.doddleos"
 ```
+
+Re-running it is harmless — the clone is skipped when it already exists. The clone root **is**
+the pack layout: `doddle-seo-geo-skills/`, `wordpress-agent-skills/`, `.opencode/`, `docs/` and
+the rest sit directly inside it, with no extra level.
+
+### 2b. Copy a pack into your project — once per project
+
+Run this **from your project folder**. The source is the clone, the destinations are relative to
+where you stand:
+
+```bash
+PACK="$HOME/.doddleos/doddle-seo-geo-skills"
+mkdir -p .claude/skills .claude/agents .agents/skills
+cp -r "$PACK"/.claude/skills/. .claude/skills/
+cp -r "$PACK"/.claude/agents/. .claude/agents/
+cp -r "$PACK"/.claude/skills/. .agents/skills/
+```
+
+The trailing `/.` on each source copies the **contents** of that folder rather than the folder
+itself — so the files land in `.claude/skills/<skill>/`, not `.claude/skills/skills/`. Every pack
+ships both skills and agents, so all three lines apply to all of them.
 
 - `.claude/skills/` serves **Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor**.
 - `.agents/skills/` serves **Codex, Gemini CLI, Antigravity CLI**.
 
-Packs that ship a toolkit need it too — the skills call it from the project root. The SEO/GEO
-pack's `dseo` goes in `scripts/`:
+Swap the pack name in `$PACK` for another one — `wordpress-agent-skills`, `doddle-gtm-skills`,
+`doddle-marketing-skills` — and the same three lines install it.
 
-```bash
-mkdir -p scripts
-cp -r doddle-seo-geo-skills/scripts/. scripts/
-```
-
-A full, non-clobbering, paste-ready version of this install (with `rsync --ignore-existing` and a
-smoke test) is in [`docs/opencode-project-audit.md`](opencode-project-audit.md).
-
-**Microsoft 365 Copilot** takes an upload instead — one zip per skill, `SKILL.md` at the root:
-
-```bash
-mkdir -p m365-skills
-cd doddle-seo-geo-skills/.claude/skills
-for d in */; do (cd "$d" && zip -r "../../../../m365-skills/${d%/}.zip" . -x '*.DS_Store'); done
-```
+This form overwrites files that already exist. The **non-clobbering** version of the same layout
+(`rsync --ignore-existing`, plus a smoke test) is in
+[`docs/opencode-project-audit.md`](opencode-project-audit.md).
 
 Keeping one source copy in `.agents/skills/` and linking into `.claude/skills/` is the standard
 way to serve both without drift:
@@ -89,7 +100,28 @@ mkdir -p .claude/skills
 ln -s ../../.agents/skills/seo-audit .claude/skills/seo-audit
 ```
 
-### 2a. Microsoft 365 upload limits (measured on this repo)
+### 2c. Packs that ship a toolkit
+
+The skills call the toolkit from the project root, so it goes in `scripts/`:
+
+```bash
+mkdir -p scripts
+cp -r "$HOME/.doddleos/doddle-seo-geo-skills/scripts/." scripts/
+```
+
+The SEO/GEO pack's toolkit is `dseo`; GTM's is `dgtm`; RevOps' is `drev`.
+
+### 2d. Microsoft 365 Copilot takes an upload instead
+
+One zip per skill, `SKILL.md` at the root:
+
+```bash
+mkdir -p m365-skills
+cd "$HOME/.doddleos/doddle-seo-geo-skills/.claude/skills"
+for d in */; do (cd "$d" && zip -r "../../../../m365-skills/${d%/}.zip" . -x '*.DS_Store'); done
+```
+
+### 2e. Microsoft 365 upload limits (measured on this repo)
 
 | Limit | Value | This repo |
 |-------|-------|-----------|
