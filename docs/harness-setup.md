@@ -73,13 +73,14 @@ where you stand:
 ```bash
 PACK="$HOME/.doddleos/doddle-seo-geo-skills"
 mkdir -p .claude/skills .claude/agents .agents/skills
-cp -r "$PACK"/.claude/skills/. .claude/skills/
-cp -r "$PACK"/.claude/agents/. .claude/agents/
-cp -r "$PACK"/.claude/skills/. .agents/skills/
+rsync -a --ignore-existing "$PACK/.claude/skills/" .claude/skills/
+rsync -a --ignore-existing "$PACK/.claude/agents/" .claude/agents/
+rsync -a --ignore-existing "$PACK/.claude/skills/" .agents/skills/
 ```
 
-The trailing `/.` on each source copies the **contents** of that folder rather than the folder
-itself — so the files land in `.claude/skills/<skill>/`, not `.claude/skills/skills/`. Every pack
+`--ignore-existing` means **nothing you already have is overwritten** — to take a newer version of
+a file, delete it and re-run that line. The trailing `/` on each source copies the *contents* of
+that folder, so files land in `.claude/skills/<skill>/`, not `.claude/skills/skills/`. Every pack
 ships both skills and agents, so all three lines apply to all of them.
 
 - `.claude/skills/` serves **Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor**.
@@ -88,9 +89,8 @@ ships both skills and agents, so all three lines apply to all of them.
 Swap the pack name in `$PACK` for another one — `wordpress-agent-skills`, `doddle-gtm-skills`,
 `doddle-marketing-skills` — and the same three lines install it.
 
-This form overwrites files that already exist. The **non-clobbering** version of the same layout
-(`rsync --ignore-existing`, plus a smoke test) is in
-[`docs/opencode-project-audit.md`](opencode-project-audit.md).
+> No `rsync`? The equivalent is `cp -Rn "$PACK"/.claude/skills/. .claude/skills/` (and the same
+> for `agents/`). macOS's `cp` exits 1 when it skips an existing file — harmless, but noisy.
 
 Keeping one source copy in `.agents/skills/` and linking into `.claude/skills/` is the standard
 way to serve both without drift:

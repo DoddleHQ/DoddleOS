@@ -35,6 +35,38 @@
 
 Works with **Claude Code**, **opencode**, **Gemini CLI**, **Codex**, **Grok Build**, **GitHub Copilot**, **Cursor**, and any AI assistant supporting agents & skills — locally (skills + `dseo`/`drev`/`dgtm` CLIs) or hosted via MCP (Gemini app, ChatGPT, Grok chat, Microsoft 365 Copilot). Install as plugin or copy components manually.
 
+---
+
+## Run it in your project
+
+Skills are folders you copy into your project; the host app is the runtime. Fetch the repo once
+per machine:
+
+```bash
+test -d "$HOME/.doddleos/.git" || git clone --depth 1 https://github.com/DoddleHQ/DoddleOS.git "$HOME/.doddleos"
+```
+
+Then copy a pack in — run this **from your project folder**, once per project:
+
+```bash
+PACK="$HOME/.doddleos/doddle-seo-geo-skills"
+mkdir -p .claude/skills .claude/agents .agents/skills
+rsync -a --ignore-existing "$PACK/.claude/skills/" .claude/skills/
+rsync -a --ignore-existing "$PACK/.claude/agents/" .claude/agents/
+rsync -a --ignore-existing "$PACK/.claude/skills/" .agents/skills/
+```
+
+Swap the pack name in `$PACK` for any of the 22. Nothing you already have is overwritten.
+
+- `.claude/skills/` is read by **Claude Code, opencode, GitHub Copilot CLI, Grok Build, Cursor**.
+- `.agents/skills/` is read by **Codex, Gemini CLI, Antigravity CLI**.
+
+Then ask for the work — *"Audit https://example.com using Search Console"* — or run the command
+your host exposes: `/seo:project-audit` in Claude Code, `/seo/project-audit` in opencode.
+
+Guides: **[harness setup](docs/harness-setup.md)** — every app, skill paths, MCP config ·
+**[SEO project audit in opencode](docs/opencode-project-audit.md)** — desktop-first, step by step.
+
 ```
 doddleOS-marketing/
 |-- .claude-plugin/      # Plugin and marketplace manifests
