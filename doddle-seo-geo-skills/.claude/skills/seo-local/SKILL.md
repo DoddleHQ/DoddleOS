@@ -51,18 +51,65 @@ other input (user, `dseo schema`, or a manually checked page).
    take address and geo from the user.
 3. **List `schema.errors` and `schema.warnings`** grouped by type. An error is required (fix it);
    a warning is recommended (worth adding).
-4. **Advisory: Google Business Profile.** Claim/verify, correct primary category, complete hours,
-   services, photos, posts, and Q&A. These are manual actions; record each with a status.
-5. **Advisory: NAP consistency.** Name, address and phone should be byte-identical across the site
-   footer/contact page, GBP, and major directories. List the sources to check; do not assert
-   consistency you have not verified.
-6. **Advisory: service-area pages.** One genuinely useful page per service × location, unique
-   content, local `LocalBusiness`/`Service` markup, internal links. Warn against doorway pages
-   (near-duplicate pages that only swap the place name).
-7. **Advisory: reviews.** Ask real customers and respond to reviews; never buy or fabricate them.
-   Reviews are earned and cannot be created to order.
-8. **Recommend one next command.** Usually `dseo schema <url>` after the markup edits, or
+4. **Advisory: GBP operating standard.** Work through all **11 rules below** — categories,
+   individual profiles, services/booking, service pages, payment/coverage, photos, citations/NAP,
+   reviews, local links, posts and metrics. The rules apply to every profile, whatever the
+   industry. These are manual actions: record a status for each (`done` / `not done` /
+   `not checked` / `NOT AVAILABLE`) and name the source. Never claim a step you have not verified.
+5. **Recommend one next command.** Usually `dseo schema <url>` after the markup edits, or
    `seo-onpage` for the location-page copy.
+
+## GBP operating standard (every business)
+
+These are **advisory** rules — the only deterministic input in this skill is `dseo schema`.
+Nothing here can be executed through the registry today: the Google Business Profile integration
+is a **stub** (`doddle.tool.v1.gbp.*` — planned, not live). Record a status for each item and name
+who or what supplied the information. Do not invent prices, coverage, photos, or metrics.
+
+1. **Categories.** Set the primary category to the business's core offering. Add secondary
+   categories **only for services genuinely offered** — never for keywords. Verify the live
+   setting; do not assume it from the website.
+2. **Individual practitioner profiles.** Where a professional is publicly booked under their own
+   name and the platform permits it, a separate listing may be legitimate — its name must be the
+   person's name only. This is **not** a licence to create duplicate listings for the same
+   business: multiple listings for one location, or keyword-stuffed names, are a violation.
+   Distinguish "eligible individual" from "duplicate location" before recommending one.
+3. **Services and booking.** Enumerate every genuinely offered service. Add **"from" prices** only
+   where the business actually publishes them; never invent a starting price. Enable the booking
+   or appointment link when the business supports booking. State time-sensitive availability
+   (e.g. urgent/after-hours service) plainly in hours and description when it applies.
+4. **Service pages.** One dedicated website page per major service, with real price ranges where
+   published, payment/financing options, proof (before/after, portfolio, case studies) and the
+   named person who performs the work. Unique content per page — location-swapped templates are
+   doorway pages.
+5. **Payment and coverage page.** A dedicated page listing every accepted payment method,
+   financing option and third-party coverage scheme (insurer, voucher, trade or membership
+   programme) with what is covered. Only state coverage the business confirms.
+6. **Photos.** Real photographs of the **actual** premises: exterior/street view, parking and
+   access, reception/entry, the working or service areas, and the team. No stock imagery passed
+   off as the business.
+7. **Citations and NAP.** Claim and optimise Bing Places, Apple Business Connect and every
+   relevant industry directory, association listing and "find a provider" directory. Name,
+   address and phone — **including suite/unit** — must be byte-identical across the site, the
+   profile and every directory. List the sources checked and mark each `consistent` / `mismatch`
+   / `not checked`.
+8. **Reviews.** A repeatable ask at the point of service and a steady weekly cadence, not a one-off
+   burst. Reply to **every** review using generic, privacy-safe language — never confirm that the
+   person is a customer, what they bought, or any personal detail. Never buy, incentivise, write
+   or fabricate reviews.
+9. **Local links and mentions.** Earn them through community sponsorship, local events, charity
+   work and useful stories pitched to local press. The asset must be genuinely useful; a mention
+   is not a link swap.
+10. **Posts.** Publish useful updates regularly — offers, events, news, Q&A — at a cadence the
+    business can sustain. `createPost` is a **planned** tool, so publishing is manual today.
+11. **Metrics.** Track calls, booking clicks and direction requests from profile insights. Use a
+    geo-grid rank tracker for performance by area, and periodically check what AI tools answer for
+    "best [category] in [area]". Profile insights are **planned** in the registry; local-pack and
+    map-grid positions are `⚠️ NOT AVAILABLE — no local-rank tool configured`. AI visibility can be
+    measured by `geo-visibility` / `geo-monitor` from a **recorded** prompt/answer set, not a live
+    query. Never estimate a position.
+
+Details and "what done looks like" for each item are in `references/local-checklist.md`.
 
 ## Response Contract
 
@@ -102,7 +149,14 @@ Hard rules:
 ## Related Skills
 
 - `seo-schema` — deeper structured-data validation and authoring
-- `seo-onpage` — location-page titles, headings and content
+- `seo-onpage` — service/location page titles, headings and content
+- `doddle.local.gbp` (`local-gbp`) — deeper Google Business Profile workflow
+- `doddle.local.reviews` (`local-reviews`) — review velocity and response templates
+- `doddle.local.pages` (`local-pages`) — service-area and location pages
+- `doddle.local.booking` (`local-booking`) — booking funnel and call tracking
+- `seo-digital-pr` — earned links and local press outreach
+- `geo-visibility` / `geo-monitor` — AI-answer visibility from recorded prompts
+- `healthcare-reputation` — privacy-safe wording where the vertical requires it
 - `geo-brand-entity` — the entity/`sameAs` side of the business identity
 
 ## Inputs
