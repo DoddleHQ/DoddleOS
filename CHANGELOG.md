@@ -1,3 +1,10 @@
+## [1.24.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.23.0...v1.24.0) (2026-12-04)
+
+
+### 🚀 Features
+
+* **seo:** report LocalBusiness recommended properties as deterministic warnings in dseo schema ([ef4d61a](https://github.com/DoddleHQ/DoddleOS/commit/ef4d61a65530b65312e03d5bbfbfec1568aafbaf))
+
 ## [1.23.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.22.2...v1.23.0) (2026-12-04)
 
 
