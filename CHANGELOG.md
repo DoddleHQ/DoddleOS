@@ -1,3 +1,15 @@
+## [1.23.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.22.2...v1.23.0) (2026-12-04)
+
+
+### 🚀 Features
+
+* **seo:** make seo-local a universal GBP operating standard for every business ([9594aa4](https://github.com/DoddleHQ/DoddleOS/commit/9594aa4404175c02a9f96c5124cd39ee64c714c1))
+
+
+### 📚 Documentation
+
+* **core:** add quick links to the harness setup guide ([e6f36ad](https://github.com/DoddleHQ/DoddleOS/commit/e6f36adf70fef6a586d1f9cf15b7bcc2fd1dcd41))
+
 ## [1.22.2](https://github.com/DoddleHQ/DoddleOS/compare/v1.22.1...v1.22.2) (2026-11-30)
 
 
