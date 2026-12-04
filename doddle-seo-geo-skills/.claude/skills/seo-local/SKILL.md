@@ -25,14 +25,16 @@ Read the `schema` object:
 - `schema.types[]` — look for `LocalBusiness` and its subtypes (`Restaurant`, `Store`,
   `ProfessionalService`, `Dentist`, …).
 - `schema.errors[]` — missing **required** properties. The checker validates a minimal subset:
-  `LocalBusiness` requires `name` and `address`.
-- `schema.warnings[]` — missing **recommended** properties.
+  `LocalBusiness` (and its common subtypes) requires `name` and `address`.
+- `schema.warnings[]` — missing **recommended** properties. For local businesses these are
+  `telephone`, `geo`, `openingHoursSpecification`, `priceRange`, `sameAs` and `areaServed` — one
+  warning per absent property, and no duplicates when a node declares several types.
 
-The checker validates only a minimal required subset and reads JSON-LD only. It does **not**
-verify `geo`, `openingHours`, `telephone`, `areaServed`, `priceRange`, or `sameAs`, and it cannot
-see whether the markup matches the visible page. Confirm those properties in the raw JSON-LD and
-the rendered page, and treat them as `advisory`. `null`/absent is not measured, never zero. Read
-`references/local-checklist.md` for the property and directory checklist.
+The checker confirms **presence only** and reads JSON-LD only. It does **not** validate the values
+of those properties, and it cannot see whether the markup matches the visible page. Confirm the
+values in the raw JSON-LD and on the rendered page, and treat them as `advisory`. `null`/absent is
+not measured, never zero. Read `references/local-checklist.md` for the full property and directory
+checklist.
 
 ## Advisory inputs (no local-rank tool)
 
@@ -139,7 +141,7 @@ Hard rules:
 
 | Mistake | Why It's Wrong | Do This Instead |
 |---------|----------------|-----------------|
-| Reporting `geo`/`openingHours` as validated | The envelope does not check them | Confirm in raw JSON-LD/rendered page; tag `advisory` |
+| Reporting `geo`/`openingHours` as validated | The envelope checks presence only, not values | Confirm the values in raw JSON-LD/rendered page; tag `advisory` |
 | Quoting a local-pack or map-grid ranking | No local-rank tool is configured | Mark NOT AVAILABLE; never estimate |
 | Buying or fabricating reviews | Violates platform policy and ethics | Earn reviews from real customers |
 | Doorway service-area pages | Near-duplicate pages swap only the place name | Build one genuinely useful page per area |

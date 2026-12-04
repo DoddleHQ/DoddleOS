@@ -11,23 +11,24 @@ firm. Adapt the evidence to the business, not the other way round.
 
 Author the node so the visible page and the markup agree:
 
-| Property | Required by checker | Note |
-|----------|---------------------|------|
-| `name` | yes | Exactly the name used on GBP |
-| `address` (`PostalAddress`) | yes | `streetAddress` (incl. suite/unit), `addressLocality`, `addressRegion`, `postalCode`, `addressCountry` |
-| `telephone` | no | Match the NAP phone exactly |
-| `url` | no | The location/service page URL |
-| `geo` (`GeoCoordinates`) | no | `latitude`, `longitude` |
-| `openingHoursSpecification` | no | Days, opens, closes |
-| `priceRange` | no | A tier symbol — not a market claim |
-| `sameAs` | no | GBP, social, directory profiles |
-| `areaServed` | no | For service-area businesses |
+| Property | Checker status | Note |
+|----------|----------------|------|
+| `name` | required → error | Exactly the name used on GBP |
+| `address` (`PostalAddress`) | required → error | `streetAddress` (incl. suite/unit), `addressLocality`, `addressRegion`, `postalCode`, `addressCountry` |
+| `telephone` | recommended → warning | Match the NAP phone exactly |
+| `url` | not checked | The location/service page URL |
+| `geo` (`GeoCoordinates`) | recommended → warning | `latitude`, `longitude` |
+| `openingHoursSpecification` | recommended → warning | Days, opens, closes |
+| `priceRange` | recommended → warning | A tier symbol — not a market claim |
+| `sameAs` | recommended → warning | GBP, social, directory profiles |
+| `areaServed` | recommended → warning | For service-area businesses |
 | `@type` | — | Use the most specific subtype that actually fits; else `LocalBusiness` |
 
-Choice on `@type`: a specific subtype says more than the generic `LocalBusiness`. Do not choose a
-subtype for keyword value. The checker does **not** verify `geo`, `openingHours`, `telephone`,
-`areaServed`, `priceRange` or `sameAs`, and cannot see whether markup matches the rendered page —
-treat those as `advisory`.
+The six recommended properties are checked for **presence only** — an empty string or `null` counts
+as present as far as the checker is concerned. Values, and whether markup matches the rendered
+page, must be confirmed by hand and tagged `advisory`. Subtypes (`Dentist`, `Restaurant`,
+`ProfessionalService`, …) inherit both the required and the recommended checks without the
+inferred base type being reported as markup.
 
 ## GBP operating standard (every business)
 

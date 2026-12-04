@@ -36,7 +36,39 @@ RECOMMENDED = {
     "Organization": ["logo", "sameAs", "description"],
     "Product": ["aggregateRating", "review", "image"],
     "Article": ["dateModified", "image", "publisher"],
+    "LocalBusiness": [
+        "telephone", "geo", "openingHoursSpecification",
+        "priceRange", "sameAs", "areaServed",
+    ],
 }
+
+# Schema.org LocalBusiness subtypes. A subtype must inherit the LocalBusiness checks:
+# a node typed only "Dentist" or "Restaurant" is still a local business.
+# This is a curated subset, not a full schema.org hierarchy.
+LOCAL_BUSINESS_SUBTYPES = frozenset({
+    "Accountant", "AutoRental", "AutoRepair", "AutoWash", "BarOrPub", "BeautySalon",
+    "BedAndBreakfast", "BikeStore", "BookStore", "CarDealer", "CafeOrCoffeeShop",
+    "Childcare", "ClothingStore", "ComputerStore", "ConvenienceStore", "Dentist",
+    "DepartmentStore", "DryCleaningOrLaundry", "Electrician", "ElectronicsStore",
+    "EmploymentAgency", "EventRental", "FastFoodRestaurant", "FinancialService",
+    "Florist", "FurnitureStore", "GardenStore", "GeneralContractor", "GroceryStore",
+    "HairSalon", "HardwareStore", "HealthClub", "HomeAndConstructionBusiness",
+    "HomeGoodsStore", "Hospital", "HousePainter", "HVACBusiness", "IceCreamShop",
+    "InsuranceAgency", "LegalService", "Locksmith", "LodgingBusiness",
+    "MedicalBusiness", "MedicalClinic", "MovingCompany", "NailSalon", "NewsAgent",
+    "Notary", "Optician", "PetStore", "Pharmacy", "PhotoStudio", "Plumber",
+    "ProfessionalService", "RealEstateAgent", "Restaurant", "RoofingContractor",
+    "ShoeStore", "ShoppingCenter", "SportingGoodsStore", "SportsActivityLocation",
+    "Store", "TattooParlor", "TravelAgency", "VeterinaryCare",
+})
+
+
+def _types_for_checks(type_list: List[str]) -> List[str]:
+    """Expand LocalBusiness subtypes, de-duplicated, without reporting the inferred type."""
+    types = list(dict.fromkeys(type_list))
+    if "LocalBusiness" not in types and any(t in LOCAL_BUSINESS_SUBTYPES for t in types):
+        types.append("LocalBusiness")
+    return types
 
 
 @dataclass
@@ -88,6 +120,7 @@ def analyze(jsonld_blocks: List[str]) -> SchemaReport:
             for t in type_list:
                 if t not in report.types:
                     report.types.append(t)
+            for t in _types_for_checks(type_list):
                 for prop in REQUIRED.get(t, []):
                     if prop not in node:
                         report.errors.append({"node": t, "message": f"missing required property: {prop}"})
