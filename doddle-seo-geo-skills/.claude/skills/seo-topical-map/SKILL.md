@@ -26,6 +26,7 @@ but the map itself is `advisory`. Every input is named:
 | Existing URLs | user, sitemap, or `dseo audit <url> --json` | Note "structure not inventoried" and treat all clusters as coverage to create |
 | Seed keywords / head terms | user, or `doddle.tool.v1.semrush.domainOverview` | Ask for head terms; never invent them |
 | Sub-intents / questions | user, or `doddle.tool.v1.dataforseo.serpGoogle` PAAs | Use the user's list; label unverified spokes `advisory` |
+| Sellable inventory (products/services) | catalog export, sitemap, or the client's list | Note "offering not inventoried"; the map then covers topics only and says so |
 
 Clustering, hub selection, and cannibalisation calls are `advisory`. Say so, and state the
 assumptions they rest on.
@@ -39,6 +40,9 @@ assumptions they rest on.
    crawled paths. Do not claim a structure you did not fetch.
 3. **Cluster around head terms.** Each cluster gets one head/hub intent with sub-intents as
    spokes that answer the sub-questions. Keep one intent per page; split when intents diverge.
+   Every item in the sellable inventory must appear in some node as `exists`, `create`,
+   `optimise` or `consolidate` - search volume orders the nodes, it never drops one. Check it
+   with `dseo coverage <inventory> <ledger>`.
 4. **Assign URLs per cluster.** Mark each node `exists`, `create`, `optimise`, or `consolidate`.
 5. **Design the linking shape.** Hub links to every spoke; every spoke links back to the hub;
    spokes cross-link only where genuinely related. Hand the link plan to `seo-internal-linking`.

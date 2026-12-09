@@ -63,6 +63,7 @@ python3 scripts/dseo version
 | `dseo cluster <file> [--threshold 0.4]` | SERP-overlap keyword clusters with mixed-intent flags |
 | `dseo cannibalize <file>` | GSC queries split across pages, impressions at risk, contested splits |
 | `dseo gsc-import <export>` | Import a Search Console Performance export (CSV/XLSX): totals, CTR anomalies, striking distance, winners/losers |
+| `dseo coverage <inventory> <ledger>` | Every sold product/service maps to a page: unaccounted, pending and orphan rows |
 | `dseo html <envelope.json> [--out FILE] [--title T]` | Self-contained HTML deliverable rendered from any envelope |
 | `dseo doctor` | Environment check |
 

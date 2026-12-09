@@ -69,6 +69,30 @@ Content pillars are the main themes your content revolves around.
 | Product Updates | Awareness | Release notes, feature deep-dives |
 | Company Culture | Employer brand | Behind-scenes, team stories |
 
+### Coverage Before Prioritisation
+
+Search volume decides the **order**, never the **inclusion**. Every product or service the
+business sells gets handled somewhere, even when it has no search volume at all.
+
+1. **Inventory everything sold** - from the catalog (`/products.json`, sitemap, Admin export) or
+   the client's service list. If you cannot enumerate it, say so; do not plan from a guess.
+2. **Write a coverage ledger** - one row per item: `name,status,target,reason,priority`.
+   `status` is `dedicated` (its own page) or `merged` (a section on a named page).
+   There is no "excluded": if it is still sold, it maps to a page. To retire an item, remove it
+   from the inventory.
+3. **Verify deterministically**:
+
+   ```bash
+   dseo coverage <inventory.csv> <ledger.csv>
+   ```
+
+   It reports `unaccounted`, `pending` and orphan rows, and exits non-zero until every item maps.
+4. **Only then calendar.** Priority (P1..P3) orders the work; it never removes a row. A `merged`
+   item still needs a section, an internal link and schema on its target page.
+
+A service with no volume data is still a row with a page - it may rank for nothing and still be
+the link sales sends to a prospect.
+
 ### Content by Funnel Stage
 
 | Stage | Goal | Content Type | Format | CTA |

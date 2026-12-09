@@ -17,6 +17,7 @@ Commands::
     dseo cluster  <file>      [--json] [--threshold 0.4]
     dseo cannibalize <file>   [--json]
     dseo gsc-import <export> [--window W] [--compare FILE] [--compare-window W] [--out FILE]
+    dseo coverage <inventory> <ledger>   # every sold item maps to a page
     dseo html  <envelope.json> [--out FILE] [--title T]
     dseo doctor
 """
@@ -36,6 +37,7 @@ from . import robots as robots_mod
 from . import schema as schema_mod
 from .audit import audit_site
 from .clustering import cluster_envelope, cannibalize_envelope
+from .coverage import coverage_envelope
 from .envelope import CURRENT, make_envelope, tier_for, utc_now
 from .fetch import fetch
 from .gsc import gsc_import_envelope
@@ -293,6 +295,14 @@ def cmd_cannibalize(args: argparse.Namespace) -> int:
     return 0 if env["ok"] else 1
 
 
+def cmd_coverage(args: argparse.Namespace) -> int:
+    env = coverage_envelope(args.target, args.ledger)
+    _emit(env, _wants_json(args))
+    if not env["ok"]:
+        return 1
+    return 0 if env.get("gate", {}).get("passed", True) else 1
+
+
 def cmd_gsc_import(args: argparse.Namespace) -> int:
     env = gsc_import_envelope(
         args.target,
@@ -422,6 +432,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out", help="write canonical rows JSON (feed to `dseo cannibalize`)")
     sp.add_argument("--json", action="store_true", help="force JSON output")
     sp.set_defaults(func=cmd_gsc_import)
+
+    sp = sub.add_parser("coverage",
+                        help="reconcile an offering inventory with a coverage ledger (every item must map to a page)")
+    sp.add_argument("target", metavar="inventory", help="CSV/JSON list of products or services sold")
+    sp.add_argument("ledger", help="CSV ledger: name,status,target")
+    sp.add_argument("--json", action="store_true", help="force JSON output")
+    sp.set_defaults(func=cmd_coverage)
 
     sp = sub.add_parser("html", parents=[common],
                         help="render a saved dseo envelope as self-contained HTML")
