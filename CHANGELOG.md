@@ -1,3 +1,10 @@
+## [1.25.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.24.0...v1.25.0) (2026-12-09)
+
+
+### 🚀 Features
+
+* **seo:** add dseo coverage and require full offering coverage before content prioritisation ([bac02e3](https://github.com/DoddleHQ/DoddleOS/commit/bac02e34def238bf2f15429543948b50f8411c06))
+
 ## [1.24.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.23.0...v1.24.0) (2026-12-04)
 
 
