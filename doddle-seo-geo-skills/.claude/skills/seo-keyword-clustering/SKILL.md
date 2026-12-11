@@ -15,7 +15,7 @@ cluster by keyword string and never size a split by eye.
 
 ## Deterministic Toolkit
 
-Run the bundled CLI. Prefer `dseo` on PATH; otherwise call it from `scripts/dseo`.
+Run the bundled CLI. Prefer `dseo` on PATH; otherwise call it from the pack root at `../../../scripts/dseo` (relative to this skill directory).
 
 ```bash
 dseo cluster <serp.json> --json                     # SERP-overlap clusters (threshold 0.4)
@@ -44,7 +44,7 @@ Envelope `scoring_version` is `cluster-1`. Read the cannibalize envelope:
 `cannibal-1` rule), `warnings[]`. A `null` share/total is **not measured**, never 0: report
 which splits lack recorded impressions.
 
-If the CLI is missing, say: "Install/run the bundled toolkit with `python3 scripts/dseo …`",
+If the CLI is missing, say: "Install/run the bundled toolkit with `python3 ../../../scripts/dseo …` (or `python3 doddle-seo-geo-skills/scripts/dseo …` from repo root)",
 and do not fall back to clustering or sizing in prose.
 
 ## Workflow

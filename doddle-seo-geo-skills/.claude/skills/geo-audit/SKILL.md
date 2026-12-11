@@ -3,7 +3,7 @@ name: geo-audit
 id: doddle.seo.geo-audit
 version: 0.3.0
 blueprint: ./blueprint.yaml
-description: "When the user wants a full GEO / AI-search audit of a site: crawl it, score citability, technical and schema across every page, and rank the fixes by what each recovers. Also use when the user mentions 'GEO audit', 'AI visibility audit', 'why doesn't ChatGPT cite us', 'Perplexity visibility', 'AI Overviews score', or gives a URL and asks how it performs in AI search."
+description: "When the user wants a full GEO / AI-search audit of a site: crawl it, score citability, technical and schema across every page, and rank the fixes by what each recovers. Also use when the user mentions 'GEO audit', 'AI visibility audit', 'why doesn't ChatGPT cite us', 'Perplexity visibility', 'AI Overviews score', or gives a URL and asks how it performs in AI search. Do NOT use when auditing classic Google SEO only (use seo-audit), checking a single page's quotability (use geo-citability), or fixing only robots.txt or structured data (use geo-crawlers or geo-schema)."
 ---
 
 # GEO Audit
@@ -14,7 +14,7 @@ the two or three changes worth making this quarter.
 
 ## Deterministic Toolkit
 
-Run the bundled CLI. Prefer `dseo` on PATH; otherwise call it from `scripts/dseo`.
+Run the bundled CLI. Prefer `dseo` on PATH; otherwise call it from the pack root at `../../../scripts/dseo` (relative to this skill directory).
 
 ```bash
 dseo audit <url> --json          # crawl + score, JSON envelope
@@ -33,7 +33,7 @@ ranked; `priority: 1` is first). A `null` value is **not measured**, never zero.
 `skipped_reason` starting with `not applicable` means the signal does not apply to what was
 audited — say so, it is not a gap.
 
-If the CLI is missing, say: "Install/run the bundled toolkit with `python3 scripts/dseo …`",
+If the CLI is missing, say: "Install/run the bundled toolkit with `python3 ../../../scripts/dseo …` (or `python3 doddle-seo-geo-skills/scripts/dseo …` from repo root)",
 and do not fall back to guessing numbers with WebFetch.
 
 ## Workflow
@@ -50,12 +50,11 @@ and do not fall back to guessing numbers with WebFetch.
    are dated. Machine-readable authorship is the first job on a publisher and close to last on
    a syntax reference. Work out the kind, state your conclusion so the reader can correct you,
    and let it order the advice — never around a blocker.
-6. **Second-pass review before you write.** Trace every recommendation back to a `findings[]`
-   or `signals[]` field and drop any that cannot be traced. Give a one-line reason for each
-   finding you chose not to emphasise, and name the runner-up — the fix ranked second — and
-   why it lost. If a second agent is available, hand it the envelope and the draft with one
-   question: *which of these numbers is not in the envelope?* Resolve its findings before the
-   report ships.
+6. **Second-pass review before you write.** Before outputting, complete this 3-point check:
+   - Trace every number and recommendation to a `scores`, `signals[]`, or `findings[]` field; drop anything untraceable.
+   - Confirm no `null` signal was reported as `0`.
+   - Give a one-line reason for each deprioritized finding and name the runner-up fix and why it lost.
+   *(If your harness supports subagents, optionally pass the envelope and draft to a second agent to verify no number is outside the envelope; otherwise run the 3-point check inline.)*
 7. **Recommend the next command.** One only: usually `dseo report <url>` or a drill-down
    (`dseo citability <page>`).
 

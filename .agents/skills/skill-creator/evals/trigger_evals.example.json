@@ -1,0 +1,70 @@
+{
+  "skill_name": "skill-creator",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Create a new DoddleOS skill for technical SEO crawl audits that works on DeepSeek and Qwen.",
+      "should_trigger": true,
+      "notes": "Core DoddleOS pack skill creation"
+    },
+    {
+      "id": "pos-02",
+      "query": "Port this Claude SKILL.md so it runs reliably in Pi and OpenCode without subagents.",
+      "should_trigger": true,
+      "notes": "Porting Claude skill to OS models"
+    },
+    {
+      "id": "pos-03",
+      "query": "My skill under .agents/skills/invoice-parser never triggers on Qwen3 — audit and fix its description.",
+      "should_trigger": true,
+      "notes": "Fixing trigger accuracy"
+    },
+    {
+      "id": "pos-04",
+      "query": "Validate my new SKILL.md and blueprint.yaml before I commit it to doddle-marketing-skills.",
+      "should_trigger": true,
+      "notes": "Auditing existing skill bundle"
+    },
+    {
+      "id": "pos-05",
+      "query": "Scaffold a portable Agent Skill for generating Playwright smoke tests across OpenCode and DeepSeek Harness.",
+      "should_trigger": true,
+      "notes": "Standalone portable skill creation"
+    },
+    {
+      "id": "neg-01",
+      "query": "Run the agency-shopify-project-audit skill on example-store.myshopify.com.",
+      "should_trigger": false,
+      "notes": "Executing an existing domain skill, not creating one"
+    },
+    {
+      "id": "neg-02",
+      "query": "Update the repo README.md to add installation instructions for Node 22.",
+      "should_trigger": false,
+      "notes": "General project documentation edit"
+    },
+    {
+      "id": "neg-03",
+      "query": "Fix the TypeScript type error in src/server/routes.ts.",
+      "should_trigger": false,
+      "notes": "Standard coding task unrelated to skills"
+    },
+    {
+      "id": "neg-04",
+      "query": "Summarize the changelog entries from last month in CHANGELOG.md.",
+      "should_trigger": false,
+      "notes": "General repo summary task"
+    },
+    {
+      "id": "neg-05",
+      "query": "Write a LinkedIn post announcing our new AI Visibility Audit service.",
+      "should_trigger": false,
+      "notes": "Marketing content task, not skill authoring"
+    }
+  ]
+}

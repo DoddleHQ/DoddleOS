@@ -15,7 +15,7 @@ read the envelope, and turn rates into the few moves worth making.
 
 ## Deterministic Toolkit
 
-Run the bundled CLI. Prefer `dseo` on PATH; otherwise call it from `scripts/dseo`.
+Run the bundled CLI. Prefer `dseo` on PATH; otherwise call it from the pack root at `../../../scripts/dseo` (relative to this skill directory).
 
 ```bash
 dseo visibility <answers.json> --json       # rates, gaps, per-engine breakdown
@@ -53,7 +53,7 @@ when the newest `collected_at` is older than 30 days — say so in the headline.
 - `status` other than an answer (`no_answer`, `error`) never enters a denominator.
 - Missing booleans are *not recorded*, not `false`. Leave the key out; do not guess.
 
-If the CLI is missing, say: "Install/run the bundled toolkit with `python3 scripts/dseo …`",
+If the CLI is missing, say: "Install/run the bundled toolkit with `python3 ../../../scripts/dseo …` (or `python3 doddle-seo-geo-skills/scripts/dseo …` from repo root)",
 and do not fall back to estimating rates in prose.
 
 ## Workflow

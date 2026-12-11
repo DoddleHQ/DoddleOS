@@ -185,7 +185,7 @@ If tool unavailable (GBP stub pending), show ⚠️ NOT AVAILABLE per data-relia
 
 - `local-reviews` - Rating velocity + responses
 - `local-pages` - Location pages + LocalBusiness schema
-- `seo-mastery` - SEO fundamentals (+ `references/local-seo.md`)
+- `seo-mastery` - SEO fundamentals (peer pack: `doddle-marketing-skills/.claude/skills/seo-mastery/references/local-seo.md`)
 
 ---
 

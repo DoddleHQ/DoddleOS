@@ -54,7 +54,7 @@ user asks how a cluster or intent was decided.
 
 Before broad discovery, harvest the cheapest wins from the site's own first-party data.
 Standing definition for this bucket: average position **8–20** with **≥50 impressions** in
-the current window (same position band as `references/reporting-methodology.md` and
+the current window (same position band as `../seo-reporting/references/reporting-methodology.md` and
 `seo-reporting`; state both numbers whenever you name the bucket).
 
 1. Pull `doddle.tool.v1.gsc.getSearchAnalytics`: queries grouped by query, filtered to the band above,
