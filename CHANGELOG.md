@@ -1,3 +1,10 @@
+## [1.27.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.26.1...v1.27.0) (2026-12-11)
+
+
+### 🚀 Features
+
+* **core:** add install-skills.sh and document how to enforce a skill ([003a4a0](https://github.com/DoddleHQ/DoddleOS/commit/003a4a0236ecb5e4241a710154ac8dc5a9165ebd))
+
 ## [1.26.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.26.0...v1.26.1) (2026-12-11)
 
 
