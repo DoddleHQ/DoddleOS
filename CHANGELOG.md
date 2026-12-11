@@ -1,3 +1,16 @@
+## [1.26.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.25.0...v1.26.0) (2026-12-11)
+
+
+### 🚀 Features
+
+* **skills:** add 2027 content-humanizer and upgrade geo-citability to v1.0 ([a5cab90](https://github.com/DoddleHQ/DoddleOS/commit/a5cab90c5d98a9516c7785807dbf48da8f14425a))
+* **skills:** add OS-LLM skill-creator and fix broken skill paths ([e70dc27](https://github.com/DoddleHQ/DoddleOS/commit/e70dc27ed306c5f093e331dded3c78bd4bca5d48))
+
+
+### 🐞 Bug Fixes
+
+* **marketing:** register content-humanizer in the catalogs and attribute the lint report to the baseline lint step ([cf7c2dc](https://github.com/DoddleHQ/DoddleOS/commit/cf7c2dc8fa0aa22e76c869394b6dee51e3324b42))
+
 ## [1.25.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.24.0...v1.25.0) (2026-12-09)
 
 
