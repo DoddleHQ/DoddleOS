@@ -13,6 +13,7 @@ outputs:
 tools: []
 integrations: []
 nodes:
-  - {id: voice_audit, type: agent, ref: brand-voice-guardian, needs: [inputs], produces: [lint_report]}
+  - {id: baseline_lint, type: agent, ref: technical-auditor, needs: [inputs], produces: [lint_report]}
+  - {id: voice_audit, type: agent, ref: brand-voice-guardian, needs: [baseline_lint], produces: [voice_rules]}
   - {id: rewrite, type: agent, ref: copywriter, needs: [voice_audit], produces: [humanized_draft]}
 on_fail: {retry: 1, fallback: manual_review}

@@ -56,6 +56,7 @@ MCP Tools: hubspot, mailchimp (if available)
 content-strategy
 ├── copywriting (content creation)
 ├── copy-editing (content refinement)
+├── content-humanizer (AI-draft humanizing + slop lint)
 ├── seo-mastery (content optimization)
 ├── social-media (content distribution)
 └── email-sequence (content delivery)

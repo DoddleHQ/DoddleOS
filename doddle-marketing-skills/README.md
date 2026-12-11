@@ -1,6 +1,6 @@
 # Doddle Marketing OS
 
-> Independent marketing OS pack: 70 skills covering the campaign pipeline, CRO, copy, SEO, growth, content, analytics, social platform execution, and more.
+> Independent marketing OS pack: 71 skills covering the campaign pipeline, CRO, copy, SEO, growth, content, analytics, social platform execution, and more.
 
 ## Overview
 
