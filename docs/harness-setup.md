@@ -97,6 +97,17 @@ Swap the pack name in `$PACK` for another one — `wordpress-agent-skills`, `dod
 > No `rsync`? The equivalent is `cp -Rn "$PACK"/.claude/skills/. .claude/skills/` (and the same
 > for `agents/`). macOS's `cp` exits 1 when it skips an existing file — harmless, but noisy.
 
+Or use the bundled helper, which resolves a skill by name across all packs:
+
+```bash
+scripts/install-skills.sh <project-dir> <skill> [<skill> ...]
+scripts/install-skills.sh <project-dir> --list
+scripts/install-skills.sh <project-dir> seo-reporting --toolkit
+```
+
+It never overwrites an existing file, brings the pack's `common/` references when the skill uses
+them, and `--toolkit` copies the pack's CLI into `<project>/scripts/`.
+
 Keeping one source copy in `.agents/skills/` and linking into `.claude/skills/` is the standard
 way to serve both without drift:
 
@@ -571,6 +582,73 @@ restrict a remote MCP server with `allowed_tools` (use it to expose read-only to
   independently.
 - Eight skills per agent, 50 MB per package, 20,000 characters of instructions — see the measured
   table in §2a.
+
+## 4c. Enforcing a skill
+
+Installing a skill makes it **discoverable**; it does not make the agent use it. There are three
+levels, and only the last one is a guarantee:
+
+| Level | What you control | How |
+|-------|------------------|-----|
+| **Install** | The skill is on disk where the host looks | Copy it in (§1, §2) — `scripts/install-skills.sh <project> <skill> ...` |
+| **Invoke** | The skill is selected for this turn | Automatic from `description`, or explicit: `@skill-id` (opencode), `/skill-id` (Claude Code, Copilot, Grok), `$skill-id` (Codex) |
+| **Enforce** | The skill is actually applied | Instructions, permissions, and deterministic checks — below |
+
+### Instruct (the default-behaviour lever)
+
+The host reads the project's context file at the start of every session. Put the rule there —
+`AGENTS.md` (opencode, Codex, Grok Build, Copilot CLI) or `CLAUDE.md` (Claude Code):
+
+```markdown
+## Working rules
+- Run every draft through `content-humanizer` before returning it.
+- Score a page with `geo-citability` before claiming it is AI-citeable.
+```
+
+This is advisory: the model follows it most of the time, not always.
+
+### Permissions (opencode)
+
+`opencode.json` can allow, ask or deny a skill by id before it loads:
+
+```json
+{
+  "permissions": [
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "skill-creator", "effect": "ask" }
+  ]
+}
+```
+
+`allow` loads without prompting, `ask` prompts, `deny` hides it from the model and rejects loading.
+The same rules under `agents.<id>.permissions` apply to one agent only.
+
+### Hide a skill from auto-selection
+
+The opposite lever: keep a skill installed but out of the model's list, so it only loads when you
+ask for it by id. In its frontmatter:
+
+```yaml
+metadata:
+  opencode/autoinvoke: false
+```
+
+`disable-model-invocation: true` has the same effect in hosts that read it. In opencode,
+`opencode/autoinvoke` wins when both are set.
+
+### Deterministic enforcement (the only real guarantee)
+
+The model cannot be forced, but the skill's **scripts** can be. Run them in a pre-commit hook or
+CI so a bad artifact fails the build:
+
+```bash
+python3 .claude/skills/content-humanizer/scripts/slop_lint.py draft.md --json
+python3 .claude/skills/skill-creator/scripts/validate_skill.py .claude/skills/my-skill --strict
+python3 scripts/dseo citability page.html --json
+```
+
+A check that exits non-zero on `slop_score > 15`, a validator error or a missing citability signal
+is enforcement; the instruction in `AGENTS.md` only makes the agent likely to comply.
 
 ## 5. The toolkit needs shell access, not MCP
 
