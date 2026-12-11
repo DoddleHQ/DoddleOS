@@ -1,0 +1,70 @@
+{
+  "skill_name": "content-humanizer",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Humanize this AI-generated blog post so it doesn't sound like ChatGPT slop, but keep all the stats intact.",
+      "should_trigger": true,
+      "notes": "Core AI-draft humanization"
+    },
+    {
+      "id": "pos-02",
+      "query": "Strip the AI clichés, em-dash spam, and robotic rhythm from our LinkedIn newsletter draft.",
+      "should_trigger": true,
+      "notes": "Structural slop + cadence fix"
+    },
+    {
+      "id": "pos-03",
+      "query": "Rewrite this landing page draft using our Voice Card so it reads like a real operator wrote it.",
+      "should_trigger": true,
+      "notes": "Voice Card application"
+    },
+    {
+      "id": "pos-04",
+      "query": "Check this article for AI tells and low sentence burstiness, then polish it without dropping citations.",
+      "should_trigger": true,
+      "notes": "Slop linting + citability-safe polish"
+    },
+    {
+      "id": "pos-05",
+      "query": "Make this draft sound more human for 2027 search quality and mark where we need real first-hand proof.",
+      "should_trigger": true,
+      "notes": "Experience-slot + humanization"
+    },
+    {
+      "id": "neg-01",
+      "query": "Write a brand-new SaaS pricing page from scratch for our analytics tool.",
+      "should_trigger": false,
+      "notes": "Net-new copywriting, not humanizing a draft"
+    },
+    {
+      "id": "neg-02",
+      "query": "Score https://example.com/guide for AI search citability and extractability.",
+      "should_trigger": false,
+      "notes": "Single-page URL citability (geo-citability)"
+    },
+    {
+      "id": "neg-03",
+      "query": "Fix the typos and subject-verb agreement errors in this press release without changing the wording.",
+      "should_trigger": false,
+      "notes": "Grammar-only proofreading (copy-editing)"
+    },
+    {
+      "id": "neg-04",
+      "query": "Run a full GEO audit across all pages on example.com.",
+      "should_trigger": false,
+      "notes": "Site-wide audit (geo-audit)"
+    },
+    {
+      "id": "neg-05",
+      "query": "Generate JSON-LD Article schema for this blog post.",
+      "should_trigger": false,
+      "notes": "Schema generation (geo-schema)"
+    }
+  ]
+}

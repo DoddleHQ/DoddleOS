@@ -1,0 +1,18 @@
+id: doddle.marketing.content-humanizer
+version: 1.0.0
+kind: skill
+engine: doddle-os>=1.0
+description: "Humanize AI-assisted drafts for 2027 search and reader quality by stripping structural AI slop, varying cadence, and preserving citability facts. Use when polishing AI drafts; do NOT use for net-new copywriting or single-page URL citability scoring."
+inputs:
+  - {name: draft, type: string, required: true, description: "Draft text or file path to humanize"}
+  - {name: voice_card, type: string, required: false, description: "Optional brand Voice Card or writing samples"}
+  - {name: target_audience, type: string, required: false, description: "Target reader and publishing channel"}
+outputs:
+  - {name: humanized_draft, type: markdown, description: "Citability-safe, slop-free rewritten draft"}
+  - {name: lint_report, type: json, description: "Before/after slop_lint.py metrics and fact-preservation check"}
+tools: []
+integrations: []
+nodes:
+  - {id: voice_audit, type: agent, ref: brand-voice-guardian, needs: [inputs], produces: [lint_report]}
+  - {id: rewrite, type: agent, ref: copywriter, needs: [voice_audit], produces: [humanized_draft]}
+on_fail: {retry: 1, fallback: manual_review}

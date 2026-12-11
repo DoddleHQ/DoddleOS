@@ -1,17 +1,20 @@
 id: doddle.seo.geo-citability
-version: 0.3.0
+version: 1.0.0
 kind: skill
 engine: doddle-os>=1.0
-description: "Score a single page for AI citability and rank the fixes that recover the most"
+description: "Score a single URL or local draft for 2027 AI citability, rewrite weak passages into self-contained 40-60 word blocks, and re-score deterministically. Use for single-page quotability; do NOT use for whole-site audits (geo-audit) or prompt-log mention rates (geo-visibility)."
 inputs:
-  - {name: url, type: string, required: true, description: "Single page to score"}
+  - {name: url, type: string, required: true, description: "Single URL or local HTML/Markdown file path to score"}
+  - {name: target_query, type: string, required: false, description: "Optional primary query for fan-out coverage check"}
+  - {name: entity, type: string, required: false, description: "Optional primary entity name for RAG-chunk anchoring check"}
 outputs:
-  - {name: report, type: markdown, description: "Score, drivers, ranked fixes"}
-  - {name: envelope, type: json, description: "The dseo score envelope"}
+  - {name: report, type: markdown, description: "Score, drivers, ranked fixes, and before/after passage rewrites"}
+  - {name: envelope, type: json, description: "The dseo score/citability envelope"}
+  - {name: rewrites, type: markdown, description: "Self-contained 40-60 word replacement blocks for weakest passages"}
 tools:
   - {id: doddle.tool.cli.dseo, required: true, fallback: manual_review}
 integrations: []
 nodes:
-  - {id: score, type: tool, ref: doddle.tool.cli.dseo, needs: [inputs], produces: [envelope]}
-  - {id: narrate, type: agent, ref: geo-specialist, needs: [score], produces: [report]}
+  - {id: score, type: tool, ref: doddle.tool.cli.dseo, args: ["score", "$url", "--json"], needs: [inputs], produces: [envelope]}
+  - {id: narrate, type: agent, ref: geo-specialist, needs: [score], produces: [report, rewrites]}
 on_fail: {retry: 1, fallback: manual_review}

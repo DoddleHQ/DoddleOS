@@ -1,0 +1,70 @@
+{
+  "skill_name": "geo-citability",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Score https://example.com/pricing for AI search citability and rewrite the weakest passages.",
+      "should_trigger": true,
+      "notes": "Single-page URL citability + rewrite"
+    },
+    {
+      "id": "pos-02",
+      "query": "Why isn't Perplexity or ChatGPT quoting our guide at https://example.com/blog/geo-guide?",
+      "should_trigger": true,
+      "notes": "Single URL quotability diagnosis"
+    },
+    {
+      "id": "pos-03",
+      "query": "Check this local draft page (draft.md) for passage self-containment and RAG chunk anchoring before we publish.",
+      "should_trigger": true,
+      "notes": "Pre-publish local draft citability check"
+    },
+    {
+      "id": "pos-04",
+      "query": "Improve the answer-first structure and evidence density on our /compare-tools page so AI Overviews cite it.",
+      "should_trigger": true,
+      "notes": "Passage-level citability optimization"
+    },
+    {
+      "id": "pos-05",
+      "query": "Run a single-page citability audit on https://example.com/faq and give me 40-60 word citable rewrites.",
+      "should_trigger": true,
+      "notes": "Direct citability + 40-60w rewrite request"
+    },
+    {
+      "id": "neg-01",
+      "query": "Crawl our entire domain example.com and run a full site-wide GEO audit.",
+      "should_trigger": false,
+      "notes": "Whole-site audit (geo-audit)"
+    },
+    {
+      "id": "neg-02",
+      "query": "Calculate our brand mention rate and competitor share across these 50 recorded ChatGPT prompts.",
+      "should_trigger": false,
+      "notes": "Prompt-log visibility measurement (geo-visibility)"
+    },
+    {
+      "id": "neg-03",
+      "query": "Humanize this AI-generated LinkedIn post and strip out em-dashes and corporate buzzwords.",
+      "should_trigger": false,
+      "notes": "AI-slop removal without URL citability (content-humanizer)"
+    },
+    {
+      "id": "neg-04",
+      "query": "Optimize the title tag, H1, and keyword density of this page for Google classic search.",
+      "should_trigger": false,
+      "notes": "Classic on-page SEO (seo-onpage)"
+    },
+    {
+      "id": "neg-05",
+      "query": "Check our robots.txt to see if OAI-SearchBot and ClaudeBot are blocked site-wide.",
+      "should_trigger": false,
+      "notes": "Crawler access check (geo-crawlers)"
+    }
+  ]
+}
