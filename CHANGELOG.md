@@ -1,3 +1,10 @@
+## [1.26.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.26.0...v1.26.1) (2026-12-11)
+
+
+### ♻️ Code Refactoring
+
+* **core:** move skill-creator into the core pack with a validated blueprint ([fa7e29b](https://github.com/DoddleHQ/DoddleOS/commit/fa7e29b4da498a6728357f8b4d581d57f977386f))
+
 ## [1.26.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.25.0...v1.26.0) (2026-12-11)
 
 
