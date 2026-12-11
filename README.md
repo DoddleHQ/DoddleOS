@@ -11,7 +11,7 @@
   <br>
   <img src="https://img.shields.io/badge/Agents-127-green" alt="Agents">
   <img src="https://img.shields.io/badge/Commands-259-orange" alt="Commands">
-  <img src="https://img.shields.io/badge/Skills-283-blue" alt="Skills">
+  <img src="https://img.shields.io/badge/Skills-284-blue" alt="Skills">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Validated graph blueprints (SKILL.md + blueprint.yaml) executed as agent/tool DAGs: 283 skills across 22 independent peer packs — marketing, agency, GTM, travel, devops, WordPress, RevOps, SEO & GEO, affiliate, ecom, local, SaaS, health, legal, finance, and more. Each pack installs and runs standalone; cross-pack binding via blueprint call nodes. The harness spec in <code>doddle-core/spec/</code> is draft — no runner ships in this repo; execution lives in the host assistant or a future runtime.
+  Validated graph blueprints (SKILL.md + blueprint.yaml) executed as agent/tool DAGs: 284 skills across 22 independent peer packs — marketing, agency, GTM, travel, devops, WordPress, RevOps, SEO & GEO, affiliate, ecom, local, SaaS, health, legal, finance, and more. Each pack installs and runs standalone; cross-pack binding via blueprint call nodes. The harness spec in <code>doddle-core/spec/</code> is draft — no runner ships in this repo; execution lives in the host assistant or a future runtime.
 </p>
 
 <p align="center">

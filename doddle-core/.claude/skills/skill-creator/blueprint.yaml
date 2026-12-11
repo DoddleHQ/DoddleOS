@@ -1,0 +1,22 @@
+id: doddle.core.skill-creator
+version: 1.0.0
+kind: skill
+engine: doddle-os>=1.0
+description: "Create, validate and evaluate Agent Skills for DoddleOS packs and standalone host installs"
+inputs:
+  - {name: goal, type: string, required: true, description: "What the new skill should do"}
+  - {name: target_host, type: string, required: false, description: "opencode, pi or dsh (default: all)"}
+  - {name: domain_context, type: string, required: false, description: "Business domain and example tasks"}
+outputs:
+  - {name: skill_md, type: markdown, description: "SKILL.md with trigger-ready frontmatter"}
+  - {name: validation_report, type: json, description: "validate_skill.py envelope"}
+  - {name: eval_report, type: json, description: "Trigger/quality eval results"}
+tools: []
+integrations: []
+nodes:
+  - {id: scope, type: agent, ref: researcher, needs: [inputs], produces: [scope]}
+  - {id: design, type: agent, ref: content-producer, needs: [scope], produces: [trigger_contract]}
+  - {id: draft, type: agent, ref: copywriter, needs: [design], produces: [skill_md]}
+  - {id: validate, type: agent, ref: technical-auditor, needs: [draft], produces: [validation_report]}
+  - {id: evaluate, type: agent, ref: technical-auditor, needs: [validate], produces: [eval_report]}
+on_fail: {retry: 1, fallback: manual_review}

@@ -1,5 +1,8 @@
 ---
 name: skill-creator
+id: doddle.core.skill-creator
+version: 1.0.0
+blueprint: ./blueprint.yaml
 description: Create, refactor, validate, and evaluate Agent Skills for open-source LLMs across OpenCode, Pi, and DeepSeek Harness, supporting both DoddleOS pack skills (SKILL.md + blueprint.yaml) and standalone portable skills. Use when building a new skill from scratch, porting a Claude skill to OS models, fixing skill triggering issues, or auditing an existing SKILL.md. Do NOT use when executing an existing domain skill to complete a user task or editing general project docs.
 ---
 
@@ -77,7 +80,7 @@ Create the directory and files for the chosen mode:
 Run the bundled validator from the skill directory or repo root:
 
 ```bash
-python3 .agents/skills/skill-creator/scripts/validate_skill.py <path-to-skill-dir>
+python3 scripts/validate_skill.py <path-to-skill-dir>
 ```
 
 If creating a **DoddleOS Pack Skill**, also run the repo validator:
