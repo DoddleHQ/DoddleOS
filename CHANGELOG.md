@@ -1,3 +1,10 @@
+## [1.28.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.27.0...v1.28.0) (2026-12-17)
+
+
+### 🚀 Features
+
+* **marketing:** expand content-humanizer into a universal content review and optimization skill ([511f8c3](https://github.com/DoddleHQ/DoddleOS/commit/511f8c3c732b3324050b1c1fe1ff1dcb399c5a57))
+
 ## [1.27.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.26.1...v1.27.0) (2026-12-11)
 
 
