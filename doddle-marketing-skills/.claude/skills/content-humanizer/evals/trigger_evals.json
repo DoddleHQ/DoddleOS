@@ -37,6 +37,36 @@
       "notes": "Experience-slot + humanization"
     },
     {
+      "id": "pos-06",
+      "query": "Review and optimize this landing page draft: sharpen the offer, add proof where we have it, fix the CTA friction, and remove the AI slop without changing our numbers.",
+      "should_trigger": true,
+      "notes": "Universal landing-page review + optimization"
+    },
+    {
+      "id": "pos-07",
+      "query": "Audit this product page copy for clarity, missing proof, vague claims, and robotic phrasing, then rewrite it. Keep the price and specs exactly as they are.",
+      "should_trigger": true,
+      "notes": "Product profile module"
+    },
+    {
+      "id": "pos-08",
+      "query": "Optimize this local service page for nearby customers: make the service and booking step clearer, keep our phone and address exactly as supplied, and remove the generic filler.",
+      "should_trigger": true,
+      "notes": "Service/local profile module"
+    },
+    {
+      "id": "pos-09",
+      "query": "Review my launch email draft end to end — subject, clarity, proof, one clear CTA — and rewrite it without dropping the unsubscribe line.",
+      "should_trigger": true,
+      "notes": "Email profile module with protected text"
+    },
+    {
+      "id": "pos-10",
+      "query": "Take this guide draft, review it for intent, structure, evidence and AI-slop, rewrite the weak sections, and re-check citability if you can.",
+      "should_trigger": true,
+      "notes": "Combined editorial + optional web/GEO verification"
+    },
+    {
       "id": "neg-01",
       "query": "Write a brand-new SaaS pricing page from scratch for our analytics tool.",
       "should_trigger": false,
@@ -65,6 +95,18 @@
       "query": "Generate JSON-LD Article schema for this blog post.",
       "should_trigger": false,
       "notes": "Schema generation (geo-schema)"
+    },
+    {
+      "id": "neg-06",
+      "query": "Audit every page on example.com and rank the content gaps by traffic.",
+      "should_trigger": false,
+      "notes": "Whole-site content audit, not a single draft/page review"
+    },
+    {
+      "id": "neg-07",
+      "query": "Write product descriptions from scratch using these specs and photos.",
+      "should_trigger": false,
+      "notes": "Net-new product copywriting, not review of an existing draft"
     }
   ]
 }

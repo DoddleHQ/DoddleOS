@@ -1,19 +1,30 @@
 id: doddle.marketing.content-humanizer
-version: 1.0.0
+version: 1.1.0
 kind: skill
 engine: doddle-os>=1.0
-description: "Humanize AI-assisted drafts for 2027 search and reader quality by stripping structural AI slop, varying cadence, and preserving citability facts. Use when polishing AI drafts; do NOT use for net-new copywriting or single-page URL citability scoring."
+description: "Review and optimize existing content for any channel with universal editorial sweeps, slop/fact gates, profile modules, and optional SEO/GEO verification. Use when polishing or optimizing a draft or page; do NOT use for net-new copywriting, score-only citability, grammar-only proofreading, or whole-site audits."
 inputs:
-  - {name: draft, type: string, required: true, description: "Draft text or file path to humanize"}
+  - {name: draft, type: string, required: false, description: "Draft text or file path to review and optimize; required unless url is supplied"}
+  - {name: url, type: string, required: false, description: "Live page URL to review; required unless draft is supplied"}
+  - {name: profile, type: string, required: false, description: "article, landing, product, service/local, email/newsletter, or social; inferred and labelled when omitted"}
+  - {name: goal, type: string, required: false, description: "Business/reader outcome and desired action"}
   - {name: voice_card, type: string, required: false, description: "Optional brand Voice Card or writing samples"}
   - {name: target_audience, type: string, required: false, description: "Target reader and publishing channel"}
+  - {name: target_query, type: string, required: false, description: "Primary query for the optional web/SEO/GEO module"}
+  - {name: entity, type: string, required: false, description: "Primary brand/topic/entity name for RAG-chunk anchoring"}
 outputs:
-  - {name: humanized_draft, type: markdown, description: "Citability-safe, slop-free rewritten draft"}
+  - {name: humanized_draft, type: markdown, description: "Optimized, citability-safe, slop-free rewritten draft"}
   - {name: lint_report, type: json, description: "Before/after slop_lint.py metrics and fact-preservation check"}
-tools: []
+  - {name: review_report, type: markdown, description: "Profile, findings by sweep/module with severity and evidence class, assumptions, and missing sources"}
+  - {name: change_log, type: markdown, description: "Material edits grouped by sweep/profile module, with before/after where useful"}
+tools:
+  - {id: doddle.tool.cli.dseo, required: false, fallback: manual_review}
 integrations: []
 nodes:
   - {id: baseline_lint, type: agent, ref: technical-auditor, needs: [inputs], produces: [lint_report]}
-  - {id: voice_audit, type: agent, ref: brand-voice-guardian, needs: [baseline_lint], produces: [voice_rules]}
-  - {id: rewrite, type: agent, ref: copywriter, needs: [voice_audit], produces: [humanized_draft]}
+  - {id: profile_review, type: agent, ref: planner, needs: [baseline_lint], produces: [review_report]}
+  - {id: voice_audit, type: agent, ref: brand-voice-guardian, needs: [profile_review], produces: [voice_rules]}
+  - {id: web_review, type: agent, ref: seo-strategist, needs: [profile_review], produces: [geo_evidence]}
+  - {id: rewrite, type: agent, ref: copywriter, needs: [voice_audit, web_review], produces: [humanized_draft, change_log]}
+  - {id: verify, type: agent, ref: technical-auditor, needs: [rewrite], produces: [lint_report, review_report]}
 on_fail: {retry: 1, fallback: manual_review}
