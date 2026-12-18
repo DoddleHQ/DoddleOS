@@ -1,3 +1,10 @@
+## [1.28.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.28.0...v1.28.1) (2026-12-18)
+
+
+### 🐞 Bug Fixes
+
+* **marketing:** bundle rag_window_check and add task evals to content-humanizer ([168f8e6](https://github.com/DoddleHQ/DoddleOS/commit/168f8e67f80f2721bdb469d0b3d3a92f507d00c2))
+
 ## [1.28.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.27.0...v1.28.0) (2026-12-17)
 
 
