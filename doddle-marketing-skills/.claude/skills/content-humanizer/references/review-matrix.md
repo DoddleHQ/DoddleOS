@@ -82,7 +82,7 @@ Run before rewriting when possible, and again on the rewritten local file:
 ```bash
 dseo citability <url-or-file> --json
 dseo score <url> --json
-python3 scripts/rag_window_check.py <file> --entity "<subject>" --json   # geo-citability skill script, if installed
+python3 scripts/rag_window_check.py <file> --entity "<subject>" --json   # bundled RAG-chunk check
 ```
 
 Then apply the `seo-onpage` checks from the toolkit envelope: indexability first, then title

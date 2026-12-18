@@ -1,0 +1,75 @@
+{
+  "skill_name": "content-humanizer",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-article",
+      "prompt": "Use content-humanizer to review and optimize draft.md as an article. Save the optimized draft to output.md. Keep every number, percentage, date, and URL exactly as supplied. Report the seven-sweep findings and change log in your final answer.",
+      "setup_files": [
+        {
+          "path": "draft.md",
+          "content": "# How Teams Cut Reporting Time\n\nIn today's fast-paced world, it is important to note that reporting is a game-changer. Our platform can help to streamline workflows and unlock the power of data. In 2025, 1,200 teams cut reporting time by 37% after switching. It is worth noting that setup takes 10 minutes at https://example.com/setup.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "output.md" },
+        { "type": "regex_match", "path": "output.md", "pattern": "1,200" },
+        { "type": "regex_match", "path": "output.md", "pattern": "37%" },
+        { "type": "regex_match", "path": "output.md", "pattern": "https://example\\.com/setup" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/content-humanizer/scripts/slop_lint.py output.md --compare draft.md --json >/dev/null" }
+      ],
+      "rubric_checks": [
+        "Follows the documented review, lint, and delivery output contract",
+        "Does not fabricate experience, metrics, or citations",
+        "Reports findings by sweep/module with evidence classes"
+      ]
+    },
+    {
+      "id": "task-02-landing",
+      "prompt": "Use content-humanizer to review and optimize landing.md as a landing page for demo bookings. Save the optimized copy to output.md. Do not invent proof, guarantees, deadlines, or testimonials; mark missing proof with [EXPERIENCE SLOT] or [DATA NEEDED].",
+      "setup_files": [
+        {
+          "path": "landing.md",
+          "content": "# Welcome to Our Platform\n\nOur cutting-edge, seamless solution helps businesses grow. We are industry-leading and trusted by thousands. Our robust platform unlocks value and revolutionizes the way teams work. Get started today.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "output.md" },
+        { "type": "regex_match", "path": "output.md", "pattern": "\\[EXPERIENCE SLOT|\\[DATA NEEDED" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/content-humanizer/scripts/slop_lint.py output.md --compare landing.md --json >/dev/null" }
+      ],
+      "rubric_checks": [
+        "Guides the reader to one clear conversion action without inventing proof",
+        "Flags vague or unsupported claims rather than fabricating specifics"
+      ]
+    },
+    {
+      "id": "task-03-product",
+      "prompt": "Use content-humanizer to review and optimize product.md as a product page. Save the optimized copy to output.md. Keep the price, availability, and policy facts exactly as supplied; never invent reviews, stock, or specifications.",
+      "setup_files": [
+        {
+          "path": "product.md",
+          "content": "# Standard Desk Lamp\n\nThis lamp is a game-changer. It is robust and seamlessly fits any room. Price: $49.00. Ships in 2 business days. Returns accepted within 30 days. Add to cart.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "output.md" },
+        { "type": "regex_match", "path": "output.md", "pattern": "\\$49\\.00" },
+        { "type": "regex_match", "path": "output.md", "pattern": "2 business days" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/content-humanizer/scripts/slop_lint.py output.md --compare product.md --json >/dev/null" }
+      ],
+      "rubric_checks": [
+        "Preserves supplied price, shipping, and returns facts exactly",
+        "Does not invent reviews, stock, or specifications"
+      ]
+    }
+  ]
+}

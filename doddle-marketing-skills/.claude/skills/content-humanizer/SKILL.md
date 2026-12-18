@@ -1,7 +1,7 @@
 ---
 name: content-humanizer
 id: doddle.marketing.content-humanizer
-version: 1.1.0
+version: 1.1.1
 blueprint: ./blueprint.yaml
 description: "Review and optimize existing content for any channel — articles, landing pages, product and service pages, emails, newsletters, and social posts — by running universal editorial sweeps (clarity, voice, benefit, proof, specificity, emotion, and risk/CTA), stripping AI slop, preserving every factual token, and optionally verifying SEO/GEO citability with dseo. Use when asked to review, optimize, rewrite, humanize, or polish a draft or page. Do NOT use when writing net-new copy from scratch (use copywriting), scoring a URL without rewriting it (use geo-citability), doing grammar-only proofreading (use copy-editing), or auditing a whole site (use seo-audit or geo-audit)."
 ---
