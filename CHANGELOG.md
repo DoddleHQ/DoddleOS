@@ -1,3 +1,10 @@
+## [1.29.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.28.1...v1.29.0) (2026-12-19)
+
+
+### 🚀 Features
+
+* **agency:** expand agency-reporting into a multi-deliverable reporting skill with a deterministic renderer ([2ab40ee](https://github.com/DoddleHQ/DoddleOS/commit/2ab40eef0ef6983657c3117a076bfcdb6d7e50c9))
+
 ## [1.28.1](https://github.com/DoddleHQ/DoddleOS/compare/v1.28.0...v1.28.1) (2026-12-18)
 
 
