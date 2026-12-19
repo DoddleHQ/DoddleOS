@@ -1,0 +1,112 @@
+{
+  "skill_name": "agency-reporting",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Build our monthly SEO client report from this GSC export and the dseo audit envelope, with a KPI scoreboard against targets.",
+      "should_trigger": true,
+      "notes": "Monthly SEO deliverable from evidence envelopes"
+    },
+    {
+      "id": "pos-02",
+      "query": "Turn this technical SEO audit into a client-ready HTML report we can print to PDF for the account team.",
+      "should_trigger": true,
+      "notes": "Technical audit deliverable rendering"
+    },
+    {
+      "id": "pos-03",
+      "query": "Package our GEO citability audit and AI-crawler findings into an executive AI visibility report.",
+      "should_trigger": true,
+      "notes": "GEO/AI visibility profile"
+    },
+    {
+      "id": "pos-04",
+      "query": "Make a local GBP monthly report: calls, directions, bookings, reviews, and gaps where insights are missing.",
+      "should_trigger": true,
+      "notes": "Local/GBP profile with gaps"
+    },
+    {
+      "id": "pos-05",
+      "query": "Combine Meta Ads and landing-page CRO results into one paid media and CRO report with next experiments.",
+      "should_trigger": true,
+      "notes": "Paid + CRO profile"
+    },
+    {
+      "id": "pos-06",
+      "query": "Report on content coverage and social performance this month for the client QBR deck appendix.",
+      "should_trigger": true,
+      "notes": "Content/social profile"
+    },
+    {
+      "id": "pos-07",
+      "query": "Prepare the quarterly business review: roll up SEO, paid, and content KPIs versus targets with a next-quarter plan.",
+      "should_trigger": true,
+      "notes": "Executive QBR rollup"
+    },
+    {
+      "id": "pos-08",
+      "query": "Render these report bundles into HTML, Markdown, and a CSV KPI rollup, and show what changed since last month.",
+      "should_trigger": true,
+      "notes": "Deterministic rendering + bundle diff"
+    },
+    {
+      "id": "pos-09",
+      "query": "Our retainer renewal is next month — build the client report that proves outcomes versus the SOW targets.",
+      "should_trigger": true,
+      "notes": "Retention/renewal reporting"
+    },
+    {
+      "id": "pos-10",
+      "query": "We have GSC and GA4 exports but no GBP insights. Make the monthly report with honest NOT AVAILABLE gaps.",
+      "should_trigger": true,
+      "notes": "Partial evidence with explicit gaps"
+    },
+    {
+      "id": "neg-01",
+      "query": "Run a full technical crawl of example.com and score every page.",
+      "should_trigger": false,
+      "notes": "Running the audit itself (seo-audit), not packaging a report"
+    },
+    {
+      "id": "neg-02",
+      "query": "Write brand-new homepage copy for our SaaS pricing page.",
+      "should_trigger": false,
+      "notes": "Net-new copywriting, not reporting"
+    },
+    {
+      "id": "neg-03",
+      "query": "Score this one URL for AI citability and rewrite its weakest passage.",
+      "should_trigger": false,
+      "notes": "Single-page scoring (geo-citability), not a client deliverable"
+    },
+    {
+      "id": "neg-04",
+      "query": "Forecast organic traffic for next quarter from this GSC data.",
+      "should_trigger": false,
+      "notes": "Forecasting analysis (seo-reporting), not report rendering"
+    },
+    {
+      "id": "neg-05",
+      "query": "Create a new service-area page for our plumbers in Austin.",
+      "should_trigger": false,
+      "notes": "Net-new local page creation (local-pages), not reporting"
+    },
+    {
+      "id": "neg-06",
+      "query": "Humanize this AI-written blog draft and remove the slop.",
+      "should_trigger": false,
+      "notes": "Draft rewrite (content-humanizer), not reporting"
+    },
+    {
+      "id": "neg-07",
+      "query": "Set up GA4 events and conversion tracking for the new site.",
+      "should_trigger": false,
+      "notes": "Measurement implementation, not report production"
+    }
+  ]
+}

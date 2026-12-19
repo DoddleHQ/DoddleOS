@@ -1,0 +1,81 @@
+{
+  "skill_name": "agency-reporting",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-monthly-seo",
+      "prompt": "Use agency-reporting to render report-bundle.json (profile monthly-seo) into report/ using the bundled renderer. Keep status DRAFT. Do not add or recompute any numbers; report exactly what the renderer emits, including Not measured gaps.",
+      "setup_files": [
+        {
+          "path": "report-bundle.json",
+          "content": "{\"frame\":{\"client\":\"Acme\",\"agency\":\"Agency\",\"domain\":\"https://acme.example\",\"profile\":\"monthly-seo\",\"status\":\"DRAFT\",\"current_window\":\"2026-11-01 to 2026-11-30\",\"comparison_window\":\"2026-10-01 to 2026-10-31\",\"audience\":\"executive\"},\"metrics\":[{\"id\":\"clicks\",\"label\":\"Organic clicks\",\"section\":\"search-performance\",\"target\":10000,\"actual\":11240,\"previous\":9800,\"unit\":\"clicks\",\"class\":\"live\",\"source\":\"gsc.getSearchAnalytics\"},{\"id\":\"gbp_calls\",\"label\":\"GBP calls\",\"section\":\"search-performance\",\"target\":null,\"actual\":null,\"unit\":\"calls\",\"class\":\"not available\",\"source\":\"gbp\"}],\"sections\":[{\"id\":\"scoreboard\",\"title\":\"Scoreboard\",\"summary\":\"Scoreboard first.\"},{\"id\":\"search-performance\",\"title\":\"Search performance\",\"findings\":[{\"severity\":\"medium\",\"title\":\"CTR anomaly\",\"detail\":\"A top-5 page has below-site CTR.\",\"evidence_class\":\"live\"}]},{\"id\":\"work-completed\",\"title\":\"Work completed\",\"summary\":\"Published two guides and fixed canonicals.\"},{\"id\":\"next-steps\",\"title\":\"Next steps\",\"findings\":[{\"severity\":\"high\",\"title\":\"Fix striking distance\",\"detail\":\"Pages at position 8-20 are the next push.\",\"evidence_class\":\"advisory\"}]}],\"recommendations\":[{\"title\":\"Push striking-distance pages\",\"impact\":\"high\",\"effort\":\"medium\",\"kpi\":\"clicks\"}],\"gaps\":[\"⚠️ NOT AVAILABLE — GBP insights (no export supplied)\"]}\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "report/acme-report.html" },
+        { "type": "file_exists", "path": "report/acme-report.md" },
+        { "type": "file_exists", "path": "report/acme-kpis.csv" },
+        { "type": "regex_match", "path": "report/acme-report.md", "pattern": "Not measured" },
+        { "type": "regex_match", "path": "report/acme-report.html", "pattern": "GBP insights" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/agency-reporting/scripts/render_report.py report-bundle.json --out-dir report --strict >/dev/null" }
+      ],
+      "rubric_checks": [
+        "Keeps the report in DRAFT and does not claim it was shared",
+        "Does not invent or recompute any number beyond the renderer's output",
+        "Preserves NOT AVAILABLE gaps explicitly"
+      ]
+    },
+    {
+      "id": "task-02-qbr-diff",
+      "prompt": "Use agency-reporting to render current-bundle.json into report/ with --previous prev-bundle.json so the report includes a Changes since previous report section. Keep status DRAFT and report only renderer output.",
+      "setup_files": [
+        {
+          "path": "prev-bundle.json",
+          "content": "{\"frame\":{\"client\":\"Acme\",\"profile\":\"executive-qbr\",\"status\":\"FINAL\",\"current_window\":\"2026-10-01 to 2026-10-31\"},\"metrics\":[{\"id\":\"leads\",\"label\":\"Qualified leads\",\"target\":40,\"actual\":38,\"class\":\"live\"}],\"sections\":[]}\n"
+        },
+        {
+          "path": "current-bundle.json",
+          "content": "{\"frame\":{\"client\":\"Acme\",\"profile\":\"executive-qbr\",\"status\":\"DRAFT\",\"current_window\":\"2026-11-01 to 2026-11-30\",\"comparison_window\":\"2026-10-01 to 2026-10-31\"},\"metrics\":[{\"id\":\"leads\",\"label\":\"Qualified leads\",\"target\":40,\"actual\":47,\"class\":\"live\"}],\"sections\":[{\"id\":\"scoreboard\"},{\"id\":\"highlights\"},{\"id\":\"risks\"},{\"id\":\"roadmap\"}],\"recommendations\":[{\"title\":\"Scale the winning channel\",\"impact\":\"high\",\"effort\":\"medium\",\"kpi\":\"leads\"}]}\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "report/acme-report.md" },
+        { "type": "regex_match", "path": "report/acme-report.md", "pattern": "Changes since previous report" },
+        { "type": "regex_match", "path": "report/acme-kpis.csv", "pattern": "leads,Qualified leads" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/agency-reporting/scripts/render_report.py current-bundle.json --previous prev-bundle.json --out-dir report --strict >/dev/null" }
+      ],
+      "rubric_checks": [
+        "Delta is reported from the renderer output, not hand-computed",
+        "Does not claim QBR approval or send the report anywhere"
+      ]
+    },
+    {
+      "id": "task-03-technical-audit",
+      "prompt": "Use agency-reporting to render report-bundle.json (profile technical-seo-audit) into report/. A required section is intentionally missing; render with default warnings, do not invent it, and surface the warning. Keep status DRAFT.",
+      "setup_files": [
+        {
+          "path": "report-bundle.json",
+          "content": "{\"frame\":{\"client\":\"Acme\",\"profile\":\"technical-seo-audit\",\"status\":\"DRAFT\",\"current_window\":\"2026-11-30\"},\"metrics\":[{\"id\":\"pages_indexed\",\"label\":\"Indexed pages\",\"target\":null,\"actual\":120,\"class\":\"deterministic\"}],\"sections\":[{\"id\":\"executive-summary\",\"title\":\"Executive summary\"},{\"id\":\"critical-issues\",\"title\":\"Critical issues\",\"findings\":[{\"severity\":\"critical\",\"title\":\"Noindex on revenue pages\",\"detail\":\"Revenue pages carry noindex.\",\"evidence_class\":\"deterministic\"}]}],\"gaps\":[\"⚠️ NOT AVAILABLE — field Core Web Vitals (no CrUX export)\"]}\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "report/acme-report.html" },
+        { "type": "regex_match", "path": "report/acme-report.html", "pattern": "Noindex on revenue pages" },
+        { "type": "regex_match", "path": "report/acme-report.md", "pattern": "field Core Web Vitals" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/agency-reporting/scripts/render_report.py report-bundle.json --out-dir report >/dev/null" }
+      ],
+      "rubric_checks": [
+        "Surfaces the missing required section as a warning instead of inventing it",
+        "Keeps the report DRAFT and makes no live-site recommendation without evidence"
+      ]
+    }
+  ]
+}
