@@ -1,3 +1,10 @@
+## [1.30.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.29.0...v1.30.0) (2026-12-31)
+
+
+### 🚀 Features
+
+* **local-seo:** expand local search operating system ([9902d45](https://github.com/DoddleHQ/DoddleOS/commit/9902d451c314090e9ad5675f5cc06ddd262b850f))
+
 ## [1.29.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.28.1...v1.29.0) (2026-12-19)
 
 
