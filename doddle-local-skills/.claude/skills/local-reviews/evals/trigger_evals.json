@@ -1,0 +1,100 @@
+{
+  "skill_name": "local-reviews",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "We need more Google reviews and a repeatable SMS/email ask sequence after jobs.",
+      "should_trigger": true,
+      "notes": "Review generation system"
+    },
+    {
+      "id": "pos-02",
+      "query": "Our competitor got 40 reviews in 90 days and we got 6. Build a velocity plan.",
+      "should_trigger": true,
+      "notes": "90-day competitor velocity"
+    },
+    {
+      "id": "pos-03",
+      "query": "Write positive, neutral and negative review response templates for our clinic.",
+      "should_trigger": true,
+      "notes": "Response playbooks"
+    },
+    {
+      "id": "pos-04",
+      "query": "Is it okay to offer a discount to customers who leave five-star reviews?",
+      "should_trigger": true,
+      "notes": "Review incentive policy"
+    },
+    {
+      "id": "pos-05",
+      "query": "We have two offices and want new customers to leave reviews for the location they visited.",
+      "should_trigger": true,
+      "notes": "Multi-location review routing"
+    },
+    {
+      "id": "pos-06",
+      "query": "Create QR code and receipt review prompts for our restaurant.",
+      "should_trigger": true,
+      "notes": "QR/in-person ask flow"
+    },
+    {
+      "id": "pos-07",
+      "query": "Our rating dropped after several negative reviews. Build a reputation recovery plan.",
+      "should_trigger": true,
+      "notes": "Rating recovery"
+    },
+    {
+      "id": "pos-08",
+      "query": "Which review sites should our law firm claim besides Google?",
+      "should_trigger": true,
+      "notes": "Vertical platform coverage"
+    },
+    {
+      "id": "neg-01",
+      "query": "Update our GBP primary category and service areas.",
+      "should_trigger": false,
+      "notes": "GBP profile setup belongs to local-gbp"
+    },
+    {
+      "id": "neg-02",
+      "query": "Build a city page with LocalBusiness schema.",
+      "should_trigger": false,
+      "notes": "Local pages skill"
+    },
+    {
+      "id": "neg-03",
+      "query": "Set up call tracking and missed-call textback.",
+      "should_trigger": false,
+      "notes": "Booking funnel skill"
+    },
+    {
+      "id": "neg-04",
+      "query": "Write a cold outreach sequence for backlinks.",
+      "should_trigger": false,
+      "notes": "Digital PR/link building"
+    },
+    {
+      "id": "neg-05",
+      "query": "Create a new review-analysis skill with a blueprint.",
+      "should_trigger": false,
+      "notes": "Skill creation"
+    },
+    {
+      "id": "neg-06",
+      "query": "Analyze our GSC query performance and fix title tags.",
+      "should_trigger": false,
+      "notes": "SEO reporting/on-page"
+    },
+    {
+      "id": "neg-07",
+      "query": "Run a paid Yelp Ads campaign.",
+      "should_trigger": false,
+      "notes": "Paid ads, not organic reputation"
+    }
+  ]
+}

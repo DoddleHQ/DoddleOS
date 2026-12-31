@@ -1,8 +1,8 @@
 id: doddle.local.pages
-version: 1.0.0
+version: 1.1.0
 kind: skill
 engine: doddle-os>=1.0
-description: Build location and service-area pages that rank locally and convert calls and bookings
+description: Build evidence-based town/service pages, local schema, internal links and town-level tracking that convert calls and bookings
 inputs:
   - {name: business_name, type: string, required: true, description: "Business name as listed"}
   - {name: locations, type: string, required: true, description: "Target cities / service areas, comma-separated"}

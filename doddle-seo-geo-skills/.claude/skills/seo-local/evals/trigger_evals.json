@@ -1,0 +1,106 @@
+{
+  "skill_name": "seo-local",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Run a local SEO baseline and tell me why our Google Maps pack visibility is stuck outside the top 3.",
+      "should_trigger": true,
+      "notes": "Core local SEO baseline and map-pack diagnosis"
+    },
+    {
+      "id": "pos-02",
+      "query": "Build a 90-day local SEO plan for our law firm with three offices, including GBP, reviews, citations and town pages.",
+      "should_trigger": true,
+      "notes": "Integrated 90-day local plan"
+    },
+    {
+      "id": "pos-03",
+      "query": "Do a citation gap check and clean up our NAP across Google, Bing, Apple, Yelp and legal directories.",
+      "should_trigger": true,
+      "notes": "Citations and NAP consistency"
+    },
+    {
+      "id": "pos-04",
+      "query": "We need a service-by-town page strategy for our plumbing company in the suburbs around Austin.",
+      "should_trigger": true,
+      "notes": "Local keyword and town-page strategy"
+    },
+    {
+      "id": "pos-05",
+      "query": "How should we track monthly grid scan results, GBP calls, direction requests and review velocity?",
+      "should_trigger": true,
+      "notes": "Local measurement and grid exports"
+    },
+    {
+      "id": "pos-06",
+      "query": "Audit our Google Business Profile categories, service areas, hours, photos and posts for a med spa.",
+      "should_trigger": true,
+      "notes": "GBP operating standard inside local SEO"
+    },
+    {
+      "id": "pos-07",
+      "query": "Check how our dermatology clinic appears in ChatGPT, Gemini and Ask Maps for best dermatologist near me.",
+      "should_trigger": true,
+      "notes": "Local AI-answer visibility"
+    },
+    {
+      "id": "pos-08",
+      "query": "We sell peptides online and have no storefront. What national product and authority SEO should we do?",
+      "should_trigger": true,
+      "notes": "Online-only branch"
+    },
+    {
+      "id": "neg-01",
+      "query": "Write and personalize replies to these 20 negative Google reviews.",
+      "should_trigger": false,
+      "notes": "Standalone review-response work belongs to local-reviews"
+    },
+    {
+      "id": "neg-02",
+      "query": "Validate the Product and Offer JSON-LD on our ecommerce product page.",
+      "should_trigger": false,
+      "notes": "Ecommerce/schema skill, not local entity audit"
+    },
+    {
+      "id": "neg-03",
+      "query": "Fix the Core Web Vitals, JavaScript rendering and crawl errors on example.com.",
+      "should_trigger": false,
+      "notes": "Technical SEO skill"
+    },
+    {
+      "id": "neg-04",
+      "query": "Do national keyword volume and difficulty clustering for our SaaS blog.",
+      "should_trigger": false,
+      "notes": "Generic keyword research skill"
+    },
+    {
+      "id": "neg-05",
+      "query": "Create a new Agent Skill for local citation audits and add a blueprint.",
+      "should_trigger": false,
+      "notes": "Skill creation belongs to skill-creator"
+    },
+    {
+      "id": "neg-06",
+      "query": "Set up missed-call textback, lead routing and quote-form follow-up in our CRM.",
+      "should_trigger": false,
+      "notes": "Booking funnel and speed-to-lead belong to local-booking"
+    },
+    {
+      "id": "neg-07",
+      "query": "Build a Facebook ad campaign and landing page for our spring sale.",
+      "should_trigger": false,
+      "notes": "Paid social, not local organic SEO"
+    },
+    {
+      "id": "neg-08",
+      "query": "Write a 12-email nurture sequence for new SaaS trial signups.",
+      "should_trigger": false,
+      "notes": "Email marketing, not local search"
+    }
+  ]
+}

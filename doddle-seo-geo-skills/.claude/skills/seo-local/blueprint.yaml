@@ -1,14 +1,17 @@
 id: doddle.seo.seo-local
-version: 0.3.0
+version: 0.4.0
 kind: skill
 engine: doddle-os>=1.0
-description: "Improve local search: LocalBusiness markup plus a GBP, NAP, service-area and reviews plan"
+description: "Improve local search with LocalBusiness markup, baseline tracking, GBP/NAP/reviews, town pages, local AI visibility and a 90-day plan"
 inputs:
   - {name: url, type: string, required: true, description: "Business site or location page"}
   - {name: business_name, type: string, required: false, description: "Canonical business name for NAP checks"}
   - {name: locations, type: list, required: false, description: "Locations or service areas to cover"}
+  - {name: services, type: list, required: false, description: "Core services, case types, treatments or products"}
+  - {name: competitors, type: list, required: false, description: "Map-pack or organic competitors to benchmark"}
+  - {name: market, type: string, required: false, description: "City/region/country and language for local searches"}
 outputs:
-  - {name: report, type: markdown, description: "Markup fixes plus GBP/NAP/service-area/review plan"}
+  - {name: report, type: markdown, description: "Baseline, markup fixes, GBP/NAP/review/page/AI plan and 90-day sequence"}
   - {name: envelope, type: json, description: "The dseo schema envelope"}
 tools:
   - {id: doddle.tool.cli.dseo, required: true, fallback: manual_review}

@@ -37,7 +37,7 @@
 | `seo-competitor` | `dseo audit` + live tools | seo-strategist | Gap analysis and comparison pages |
 | `seo-backlinks` | live `ahrefs.backlinks` | seo-strategist | Profile health and prospecting |
 | `seo-digital-pr` | advisory | seo-strategist | Linkable assets and earned coverage |
-| `seo-local` | `dseo schema` + advisory | seo-strategist | GBP, NAP, local intent |
+| `seo-local` | `dseo schema` + advisory/user exports | seo-strategist | Local baseline, GBP/NAP/reviews, town pages, local AI visibility, 90-day plan |
 | `seo-ecommerce` | `dseo schema`, `dseo audit` | seo-strategist | Category/PDP, facets, variants |
 | `seo-strategy` | advisory + notion/hubspot | seo-strategist | Roadmap and prioritisation |
 | `seo-reporting` | live `gsc.getSearchAnalytics`, `ga4.getReport`, or `dseo gsc-import` on a user export | seo-strategist | Deltas, winners/losers, forecasts |

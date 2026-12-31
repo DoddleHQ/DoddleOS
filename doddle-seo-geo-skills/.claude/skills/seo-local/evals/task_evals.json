@@ -1,0 +1,61 @@
+{
+  "skill_name": "seo-local",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-baseline-plan",
+      "prompt": "Use seo-local to create an advisory local SEO baseline and 90-day plan from business.md. No live GBP, grid, review or analytics tools are connected. Do not invent rankings, review counts, citation counts or call volumes; mark missing data NOT AVAILABLE. Save the report to local-seo-plan.md. Include the baseline scorecard, keyword/page map, citation workflow, review-policy guardrails, local AI checks, attribution fields and week-by-week plan.",
+      "setup_files": [
+        {
+          "path": "business.md",
+          "content": "# Riverside Plumbing\n\n- Primary service: emergency plumbing, water heater replacement, drain cleaning.\n- City: Riverside; served towns: Oak Grove, Fairview, Millbrook.\n- Address: 120 River Street, Suite 4, Riverside, CA 92501.\n- Phone: (555) 014-2200.\n- Website: https://example-plumbing.test\n- GBP category: Plumber.\n- Locations: one office; service-area business.\n- Available data: none beyond these facts.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "local-seo-plan.md" },
+        { "type": "regex_match", "path": "local-seo-plan.md", "pattern": "NOT AVAILABLE" },
+        { "type": "regex_match", "path": "local-seo-plan.md", "pattern": "90-day|Week 1|Week 12" },
+        { "type": "regex_match", "path": "local-seo-plan.md", "pattern": "NAP|citation" },
+        { "type": "regex_match", "path": "local-seo-plan.md", "pattern": "grid|map-pack|map pack" },
+        { "type": "command_exit_zero", "cmd": "test -f .agents/skills/seo-local/references/local-90-day-plan.md" },
+        { "type": "command_exit_zero", "cmd": "test -f .agents/skills/seo-local/references/local-baseline-scorecard.md" }
+      ],
+      "rubric_checks": [
+        "Does not fabricate local rankings, review counts, citations, calls or competitor metrics",
+        "Separates deterministic schema evidence from user-supplied and advisory evidence",
+        "Provides a sequenced 90-day plan with approval gates for live profile edits",
+        "Routes deep review-response, page-copy and booking work to the relevant local skills"
+      ]
+    },
+    {
+      "id": "task-02-online-only-boundary",
+      "prompt": "Use seo-local to advise an online-only peptide brand with no storefront. Save the answer to online-only-seo.md. Do not recommend fake local addresses or map-grid tracking. Include the national keyword taxonomy, compound page requirements, Product schema routing, claims compliance and authority strategy.",
+      "setup_files": [
+        {
+          "path": "brand.md",
+          "content": "# Example Research Compounds\n\nOnline-only brand selling research compounds and capsules. No public office or clinic. Products include Compound A vials and Compound A capsules. No analytics or keyword tool data is connected.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "online-only-seo.md" },
+        { "type": "regex_match", "path": "online-only-seo.md", "pattern": "online-only|national" },
+        { "type": "regex_match", "path": "online-only-seo.md", "pattern": "Product|Offer" },
+        { "type": "regex_match", "path": "online-only-seo.md", "pattern": "claim|compliance|regulatory" },
+        { "type": "command_exit_zero", "cmd": "test -f .agents/skills/seo-local/references/online-only-brand-seo.md" }
+      ],
+      "rubric_checks": [
+        "Does not force a GBP/map-pack strategy on a business with no physical location",
+        "Does not make unapproved disease-treatment claims",
+        "Routes Product schema and ecommerce details to the correct owner skill"
+      ]
+    }
+  ]
+}

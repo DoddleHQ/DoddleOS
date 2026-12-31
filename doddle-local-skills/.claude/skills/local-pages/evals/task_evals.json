@@ -1,0 +1,60 @@
+{
+  "skill_name": "local-pages",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-town-page-plan",
+      "prompt": "Use local-pages with page-facts.md to save local-pages-plan.md. No keyword, GSC or grid tool is connected; mark volume/rank data NOT AVAILABLE. Include town prioritization, URL/title/H1/meta pattern, unique local content, NAP, schema requirements, FAQ-schema caution, internal links and town tracking.",
+      "setup_files": [
+        {
+          "path": "page-facts.md",
+          "content": "# Local page facts\n\n- Business: Riverside Family Law.\n- Services: divorce, child custody, alimony.\n- Office: 200 Court Plaza, Suite 10, Riverside, CA 92501.\n- Towns from clients last year: Riverside 48, Oak Grove 19, Fairview 11, Millbrook 3.\n- One office; serves surrounding towns.\n- No GSC or keyword export.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "local-pages-plan.md" },
+        { "type": "regex_match", "path": "local-pages-plan.md", "pattern": "NOT AVAILABLE" },
+        { "type": "regex_match", "path": "local-pages-plan.md", "pattern": "Riverside|Oak Grove" },
+        { "type": "regex_match", "path": "local-pages-plan.md", "pattern": "H1|title" },
+        { "type": "regex_match", "path": "local-pages-plan.md", "pattern": "FAQ" },
+        { "type": "regex_match", "path": "local-pages-plan.md", "pattern": "name.*address|address.*name|LocalBusiness" },
+        { "type": "command_exit_zero", "cmd": "test -f .agents/skills/local-pages/references/page-template.md" }
+      ],
+      "rubric_checks": [
+        "Prioritizes towns from real client data rather than generating every city page",
+        "Requires unique local evidence and rejects city-name-only doorway pages",
+        "Does not invent search volume, rankings or conversion metrics",
+        "Aligns schema required/recommended fields with the checker"
+      ]
+    },
+    {
+      "id": "task-02-schema-boundary",
+      "prompt": "Use local-pages to advise whether FAQ schema and Product schema should be used on a town page for a service business. Save schema-decision.md.",
+      "setup_files": [
+        {
+          "path": "schema-question.md",
+          "content": "We have a plumbing town page with visible FAQs and also sell plumbing products online. Should we add FAQ schema, LocalBusiness schema and Product schema all to the same page?"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "schema-decision.md" },
+        { "type": "regex_match", "path": "schema-decision.md", "pattern": "FAQ" },
+        { "type": "regex_match", "path": "schema-decision.md", "pattern": "LocalBusiness" },
+        { "type": "regex_match", "path": "schema-decision.md", "pattern": "Product" }
+      ],
+      "rubric_checks": [
+        "Does not recommend FAQ schema solely to chase deprecated rich results",
+        "Uses LocalBusiness for the service entity and routes Product schema to ecommerce/product context",
+        "Does not invent schema validation results"
+      ]
+    }
+  ]
+}

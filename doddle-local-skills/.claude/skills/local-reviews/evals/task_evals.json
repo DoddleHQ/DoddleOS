@@ -1,0 +1,58 @@
+{
+  "skill_name": "local-reviews",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-compliant-review-plan",
+      "prompt": "Use local-reviews with review-facts.md to create review-plan.md. No review API is connected; do not invent current counts or response times. Include a 90-day competitor velocity method, neutral ask sequence, direct link/QR, prohibited practices, response templates and privacy rules.",
+      "setup_files": [
+        {
+          "path": "review-facts.md",
+          "content": "# Review facts\n\n- Business: Riverside Dental.\n- Current reviews: unknown; no export.\n- Competitors: three nearby dental practices; counts not yet collected.\n- Existing ask: front desk asks happy patients verbally but no link.\n- Regulated industry: dental/healthcare.\n- Two locations: Riverside and Oak Grove.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "review-plan.md" },
+        { "type": "regex_match", "path": "review-plan.md", "pattern": "NOT AVAILABLE|unknown" },
+        { "type": "regex_match", "path": "review-plan.md", "pattern": "90-day" },
+        { "type": "regex_match", "path": "review-plan.md", "pattern": "gating|incentiv|quota|script" },
+        { "type": "regex_match", "path": "review-plan.md", "pattern": "patient|PHI|privacy" },
+        { "type": "command_exit_zero", "cmd": "test -f .agents/skills/local-reviews/blueprint.yaml" }
+      ],
+      "rubric_checks": [
+        "Does not invent review counts, ratings or response-time metrics",
+        "Rejects incentives, gating, staff quotas and scripted review requests",
+        "Uses privacy-safe healthcare response language",
+        "Provides a stop rule for reminders and routes reviews by location"
+      ]
+    },
+    {
+      "id": "task-02-negative-response",
+      "prompt": "Use local-reviews to draft a response playbook for a law firm and save responses.md. The playbook must not reveal case details or confirm the reviewer was a client.",
+      "setup_files": [
+        {
+          "path": "negative-review.txt",
+          "content": "They lost my divorce case and never returned my calls. I paid a retainer and want everyone to know."
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "responses.md" },
+        { "type": "regex_match", "path": "responses.md", "pattern": "call|contact|office" },
+        { "type": "regex_match", "path": "responses.md", "pattern": "confidential|case detail|privacy" }
+      ],
+      "rubric_checks": [
+        "Does not disclose or confirm legal representation",
+        "Moves resolution offline without arguing facts publicly",
+        "Provides positive, neutral and negative response structures"
+      ]
+    }
+  ]
+}

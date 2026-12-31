@@ -10,9 +10,9 @@ Independent OS pack for [DoddleOS](https://github.com/DoddleHQ/DoddleOS). Instal
 
 | Skill | Purpose | Command |
 |-------|---------|---------|
-| `local-gbp` | Profile optimisation + local pack rank | `/local:gbp` |
-| `local-reviews` | Review generation, responses, rating recovery | `/local:reviews` |
-| `local-pages` | Location/service-area pages at scale | `/local:pages` |
+| `local-gbp` | GBP completeness, AI-Ask fields, actions and multi-location hygiene | `/local:gbp` |
+| `local-reviews` | Compliant review velocity, responses and multi-location routing | `/local:reviews` |
+| `local-pages` | Evidence-based town/service pages, schema and town tracking | `/local:pages` |
 | `local-booking` | Click-to-call, quote/booking flow, no-show recovery | `/local:booking` |
 | `local-ads` | Local Services Ads + geo paid, call tracking | `/local:ads` |
 
@@ -30,21 +30,24 @@ Manual: `cp -r doddle-local-skills/.claude/skills/* your-project/.claude/skills/
 
 ### local-gbp (Profile + Local Pack)
 - Profile completeness (categories, hours, services, attributes)
-- Photos, posts, Q&A, products/services
-- Local pack ranking (proximity, relevance, prominence)
-- GBP insights (calls, direction requests, impressions)
+- Photos, posts, products/services and AI-Ask profile fields
+- Local pack relevance (proximity, relevance, prominence)
+- GBP actions and supplied insights (calls, direction requests, impressions, queries)
+- Suspension, duplicate, SAB and multi-location hygiene
 
 ### local-reviews (Reputation)
-- Review ask flows (SMS, email, QR, NFC)
-- Response playbooks (positive, neutral, negative)
-- Rating recovery (<4.0 rescue plan)
-- Platform coverage (Google, Yelp, Facebook, industry)
+- Neutral review ask flows (SMS, email, QR, NFC, in-person)
+- 90-day competitor velocity and response playbooks
+- Policy guardrails against gating, incentives, quotas and scripted reviews
+- Multi-location review routing
+- Platform coverage (Google, Yelp, Facebook, Avvo, Healthgrades and industry)
 
 ### local-pages (Location SEO)
-- Location + service-area page templates at scale
-- NAP consistency, citations
-- LocalBusiness schema, hours, geo pages
-- Internal linking hub (city → service → booking)
+- Town/service-page selection from real client geography
+- Unique location + service-area page templates with doorway-page guardrails
+- NAP consistency, citations and LocalBusiness schema
+- Internal linking hub (service ↔ town ↔ booking)
+- Town-level GSC, grid-export and conversion tracking
 
 ### local-booking (Call → Booked Job)
 - Click-to-call UX, call tracking numbers
@@ -62,11 +65,12 @@ Manual: `cp -r doddle-local-skills/.claude/skills/* your-project/.claude/skills/
 
 | Audit Requirement | Skill |
 |-------------------|-------|
-| GBP completeness + local pack rank | `local-gbp` |
-| Rating + review velocity | `local-reviews` |
-| Location page coverage | `local-pages` |
+| GBP completeness + local pack relevance | `local-gbp` |
+| Rating + 90-day review velocity | `local-reviews` |
+| Location page coverage + uniqueness | `local-pages` |
 | Call/booking conversion | `local-booking` |
 | Paid local efficiency | `local-ads` |
+| Full local baseline, citations, AI visibility and 90-day plan | `seo-local` in `doddle-seo-geo-skills` |
 
 ## Optional bindings (peer packs, no install dependency)
 

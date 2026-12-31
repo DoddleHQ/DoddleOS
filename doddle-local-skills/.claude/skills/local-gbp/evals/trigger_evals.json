@@ -1,0 +1,100 @@
+{
+  "skill_name": "local-gbp",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Audit our Google Business Profile categories, services, hours and description before we request reviews.",
+      "should_trigger": true,
+      "notes": "Core GBP completeness audit"
+    },
+    {
+      "id": "pos-02",
+      "query": "Our GBP listing is suspended after we changed the address and category. What do we fix?",
+      "should_trigger": true,
+      "notes": "Suspension and verification hygiene"
+    },
+    {
+      "id": "pos-03",
+      "query": "We have duplicate Google listings for two offices and a practitioner profile. Sort out the duplicates.",
+      "should_trigger": true,
+      "notes": "Duplicate and multi-location hygiene"
+    },
+    {
+      "id": "pos-04",
+      "query": "Create a 30-day GBP post and photo plan for our med spa.",
+      "should_trigger": true,
+      "notes": "Posts and photos"
+    },
+    {
+      "id": "pos-05",
+      "query": "What service areas should a mobile plumber put in Google Business Profile?",
+      "should_trigger": true,
+      "notes": "SAB service-area configuration"
+    },
+    {
+      "id": "pos-06",
+      "query": "Our GBP calls and direction requests are down even though profile views are flat. Diagnose the profile.",
+      "should_trigger": true,
+      "notes": "GBP actions and conversion diagnosis"
+    },
+    {
+      "id": "pos-07",
+      "query": "The old Q&A section is gone and Google now shows an Ask button on our profile. What should we optimize?",
+      "should_trigger": true,
+      "notes": "AI Ask/profile fields"
+    },
+    {
+      "id": "pos-08",
+      "query": "Add booking and website tracking links to our Google Business Profile and prepare the edit list for owner approval.",
+      "should_trigger": true,
+      "notes": "GBP links and approval gate"
+    },
+    {
+      "id": "neg-01",
+      "query": "Write polite responses to these one-star Google reviews.",
+      "should_trigger": false,
+      "notes": "Review responses belong to local-reviews"
+    },
+    {
+      "id": "neg-02",
+      "query": "Write the city-specific service page copy for our Dallas location.",
+      "should_trigger": false,
+      "notes": "Location pages belong to local-pages"
+    },
+    {
+      "id": "neg-03",
+      "query": "Set up missed-call textback and quote follow-up automations.",
+      "should_trigger": false,
+      "notes": "Booking funnel belongs to local-booking"
+    },
+    {
+      "id": "neg-04",
+      "query": "Fix the crawl errors and canonical tags on our website.",
+      "should_trigger": false,
+      "notes": "Technical SEO"
+    },
+    {
+      "id": "neg-05",
+      "query": "Create a new skill for Google Business Profile audits.",
+      "should_trigger": false,
+      "notes": "Skill creation belongs to skill-creator"
+    },
+    {
+      "id": "neg-06",
+      "query": "Run Google Ads Local Services Ads keyword targeting.",
+      "should_trigger": false,
+      "notes": "Paid local ads, not organic GBP"
+    },
+    {
+      "id": "neg-07",
+      "query": "Write a national Product schema snippet for our ecommerce SKU.",
+      "should_trigger": false,
+      "notes": "Ecommerce schema"
+    }
+  ]
+}

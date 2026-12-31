@@ -1,55 +1,65 @@
 # Local search checklist
 
 Reference for `seo-local`. The `dseo schema` envelope validates only the required properties
-(`LocalBusiness` → `name`, `address`). Everything below is **advisory**: confirm each item by hand
-and record a status. Never assert a check you have not made.
+(`LocalBusiness` → `name`, `address`). Everything below is **advisory**: confirm each item by hand,
+from a connected tool, or from a user-supplied export, and record a status. Never assert a check
+you have not made.
 
-These rules apply to **any** Google Business Profile — a shop, a tradesperson, a clinic, a law
-firm. Adapt the evidence to the business, not the other way round.
+These rules apply to **any** Google Business Profile — a shop, tradesperson, clinic, law firm or
+online service. Adapt the evidence to the business, not the other way round.
 
 ## LocalBusiness markup
 
-Author the node so the visible page and the markup agree:
+Author the node so the visible page and markup agree:
 
 | Property | Checker status | Note |
 |----------|----------------|------|
 | `name` | required → error | Exactly the name used on GBP |
 | `address` (`PostalAddress`) | required → error | `streetAddress` (incl. suite/unit), `addressLocality`, `addressRegion`, `postalCode`, `addressCountry` |
-| `telephone` | recommended → warning | Match the NAP phone exactly |
+| `telephone` | recommended → warning | Match the canonical NAP phone exactly; not a campaign tracking number unless it is the canonical number |
 | `url` | not checked | The location/service page URL |
 | `geo` (`GeoCoordinates`) | recommended → warning | `latitude`, `longitude` |
-| `openingHoursSpecification` | recommended → warning | Days, opens, closes |
+| `openingHoursSpecification` | recommended → warning | Days, opens, closes; include holiday/special hours where applicable |
 | `priceRange` | recommended → warning | A tier symbol — not a market claim |
-| `sameAs` | recommended → warning | GBP, social, directory profiles |
+| `sameAs` | recommended → warning | GBP, social, review and directory profiles |
 | `areaServed` | recommended → warning | For service-area businesses |
 | `@type` | — | Use the most specific subtype that actually fits; else `LocalBusiness` |
 
 The six recommended properties are checked for **presence only** — an empty string or `null` counts
-as present as far as the checker is concerned. Values, and whether markup matches the rendered
-page, must be confirmed by hand and tagged `advisory`. Subtypes (`Dentist`, `Restaurant`,
-`ProfessionalService`, …) inherit both the required and the recommended checks without the
-inferred base type being reported as markup.
+as present as far as the checker is concerned. Values, and whether markup matches the rendered page,
+must be confirmed by hand and tagged `advisory`.
 
-## GBP operating standard (every business)
+## Operating checklist
 
-| # | Rule | "Done" looks like | How to verify | Class |
-|---|------|-------------------|---------------|-------|
-| 1 | **Categories** | Primary category = the core offering; secondary categories only for services genuinely provided; no keyword stuffing | Read the live profile's category list | advisory |
-| 2 | **Individual practitioner profiles** | A person publicly booked under their own name has their own listing named with that name only; one business location has exactly one listing | Compare public booking identities and existing listings; merge duplicates, keep legitimate individuals | advisory |
-| 3 | **Services and booking** | Every genuinely offered service listed; "from" prices only where the business publishes them; booking/appointment link enabled when supported; urgent or after-hours availability stated in hours and description | Read the services tab, hours, description and the live booking link | advisory |
-| 4 | **Service pages** | One page per major service: unique content, price ranges where published, payment/financing options, proof (before/after, portfolio, case studies), named person who performs it; internal links from a hub | Open each page; compare for doorway duplication | advisory (`dseo schema` for markup only) |
-| 5 | **Payment and coverage page** | Dedicated page listing every accepted payment method, financing option and third-party coverage scheme, with what each covers | Read the page; compare against the business's own payment terms | advisory |
-| 6 | **Photos** | Real photos of the actual premises — exterior/street view, parking/access, reception/entry, working or service areas, team | View the GBP photo set; check against a site visit or the business's own confirmation | advisory |
-| 7 | **Citations and NAP** | Bing Places, Apple Business Connect and all relevant industry/association/provider directories claimed and optimised; name, address and phone — **including suite/unit** — byte-identical everywhere | Check each listing; mark `consistent` / `mismatch` / `not checked`; include site footer and contact page | advisory |
-| 8 | **Reviews** | Repeatable ask at the point of service; a few new genuine reviews each week; every review answered in generic, privacy-safe language — never confirming the person is a customer, what they bought or any personal detail; none bought, incentivised or written | Review sample and response log | advisory |
-| 9 | **Local links and mentions** | Community sponsorship, local events and useful stories pitched to local press; mentions earned, not swapped | List the placements and how each was earned | advisory |
-| 10 | **Posts** | Regular useful updates — offers, events, news, Q&A — at a sustainable cadence | Read the posts tab and dates | advisory (`createPost` is a planned tool) |
-| 11 | **Metrics** | Calls, booking clicks and direction requests tracked; geo-grid rank by area; periodic check of AI answers for "best [category] in [area]" | Profile insights (planned tool), tracker export, recorded prompt set via `geo-visibility` / `geo-monitor` | `NOT AVAILABLE` for insights/local-rank; advisory for recorded AI visibility |
+| # | Rule | “Done” looks like | How to verify |
+|---|------|-------------------|---------------|
+| 1 | **Baseline first** | SERP, grid/export, GBP, review, citation, mobile and attribution baseline recorded with source/date/window | `local-baseline-scorecard.md` |
+| 2 | **Keyword/page map** | Services, case types, treatments and towns mapped to buying/comparison/question intent and a page owner | `local-keyword-map.md` |
+| 3 | **Categories** | Primary category is the most specific accurate category; secondary categories only for real services; competitor categories checked without copying unsupported categories | Live GBP category list and map-pack competitors |
+| 4 | **Practitioner profiles** | Eligible people have correctly named individual listings; one business location has one business listing | Compare booking identities and existing listings; merge duplicates |
+| 5 | **Services, booking and areas** | Every genuine service has a description; real prices only where published; booking link works; service areas are real and realistic; after-hours availability is truthful | GBP services, hours, areas, booking link and website |
+| 6 | **Service and town pages** | One useful page per major service and priority town; unique local proof, CTAs, internal links and matching schema; no city-name-only swaps | Open pages; compare for doorway duplication; `local-pages` |
+| 7 | **Payment/coverage** | Accepted payments, financing and insurance/coverage are stated only when confirmed | Website and business confirmation |
+| 8 | **Photos and consent** | Real exterior, access, reception, service area, signage and team photos; before/after/client images have required consent | GBP photo set, consent records or business confirmation |
+| 9 | **Citations and NAP** | Canonical NAP locked; old name/phone/address searched; core and industry directories claimed/corrected; suite/unit included; no tracking-number drift | Citation log; `citation-sources.md` |
+| 10 | **Reviews** | Neutral ask to every real customer; steady cadence; 90-day competitor velocity recorded; no incentives, gating, scripts, quotas or suppression; every review answered with privacy-safe language | Review export/sample, ask flow and response log |
+| 11 | **Local authority** | Relevant Chamber, association, press, sponsorship, partner, alumni and community links earned; no link marketplace | Placement list and outreach record |
+| 12 | **Posts and profile content** | Sustainable post cadence; current profile-content policy followed; no prohibited contact details/links; Q&A/AI-Ask fields kept complete | GBP posts, profile fields and current policy |
+| 13 | **Trust/YMYL** | Author/reviewer/provider bios, sources, About, NAP, consent and regulated-claim review are present where relevant | `local-ymyl-content.md` |
+| 14 | **AI visibility** | Fixed local prompt set recorded monthly; Ask Maps checked; AI crawlers accessible; GA4/GSC/Bing/intake sources reviewed | `local-ai-visibility.md`, `geo-monitor`, `geo-crawlers` |
+| 15 | **Attribution** | GBP website URL tagged under the agreed UTM taxonomy; calls, forms, bookings and intake source recorded | Analytics, call log and CRM/intake form |
+| 16 | **90-day loop** | Baseline → GBP/reviews/citations → website/pages → links/AI → re-audit, with one major change tested at a time | `local-90-day-plan.md` |
 
 ## Local rank and live GBP data
 
 No configured tool provides local-pack/map-grid positions or live profile data. The Google
 Business Profile integration is a **stub**: `getBusinessProfile`, `listReviews`, `getInsights` and
-`createPost` are planned, not live. Report local-pack and map-grid positions as
-`⚠️ NOT AVAILABLE — no local-rank tool configured`; never estimate one. Before recommending any
-edit to a live profile, say that the change is manual and needs the owner's approval.
+`createPost` are planned, not live.
+
+- Report local-pack and map-grid positions as `⚠️ NOT AVAILABLE — no local-rank tool configured`
+  unless the user supplies a dated grid/rank export.
+- Treat manual SERP and AI-prompt observations as `advisory`.
+- Before recommending or making any live profile edit, state that the change is manual and needs
+  the owner's approval.
+- Do not treat quoted search-result counts, case-study rankings or generic industry targets as
+  measured client metrics.

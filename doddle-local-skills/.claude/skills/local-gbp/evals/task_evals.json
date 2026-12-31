@@ -1,0 +1,59 @@
+{
+  "skill_name": "local-gbp",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-gbp-audit",
+      "prompt": "Use local-gbp to audit the supplied profile facts and save gbp-audit.md. No GBP API or insights export is connected, so mark live metrics NOT AVAILABLE and do not invent map positions. Include category, name hygiene, address/SAB rules, services, hours, attributes, photos, posts, AI Ask fields, tracking and owner approval.",
+      "setup_files": [
+        {
+          "path": "gbp-facts.md",
+          "content": "# GBP facts\n\n- Name shown: Best Dallas Divorce Lawyer | Smith Law\n- Primary category: Law Firm\n- Address: 12 Main St, Dallas, TX\n- Model: attorneys meet clients at home; no public office visits\n- Hours: Monday-Friday 9-5\n- Services listed: none\n- Photos: logo only\n- Website: https://example-law.test\n- Booking: none\n- Insights: not exported\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "gbp-audit.md" },
+        { "type": "regex_match", "path": "gbp-audit.md", "pattern": "NOT AVAILABLE" },
+        { "type": "regex_match", "path": "gbp-audit.md", "pattern": "primary category|Primary category" },
+        { "type": "regex_match", "path": "gbp-audit.md", "pattern": "AI Ask|Ask" },
+        { "type": "regex_match", "path": "gbp-audit.md", "pattern": "approval|approve" },
+        { "type": "command_exit_zero", "cmd": "test -f .agents/skills/local-gbp/blueprint.yaml" }
+      ],
+      "rubric_checks": [
+        "Flags keyword-stuffed profile name without inventing a legal name",
+        "Applies SAB/address hygiene correctly",
+        "Does not fabricate insights, rankings or competitor data",
+        "Treats live profile edits as requiring owner approval"
+      ]
+    },
+    {
+      "id": "task-02-multilocation",
+      "prompt": "Use local-gbp to create a multi-location GBP cleanup plan from locations.md and save multilocation-gbp.md. Include duplicate handling, location-specific NAP, review routing and service-area rules.",
+      "setup_files": [
+        {
+          "path": "locations.md",
+          "content": "# Locations\n\n1. Riverside office: 12 River St, Suite 4, Riverside.\n2. Oak Grove office: 88 Oak Ave, Oak Grove.\n3. Mobile service in Millbrook with no office.\n\nAll three currently use the same phone number and the Riverside address on their Google profiles.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "multilocation-gbp.md" },
+        { "type": "regex_match", "path": "multilocation-gbp.md", "pattern": "duplicate|Duplicate" },
+        { "type": "regex_match", "path": "multilocation-gbp.md", "pattern": "review routing|route" },
+        { "type": "regex_match", "path": "multilocation-gbp.md", "pattern": "service-area|service area" }
+      ],
+      "rubric_checks": [
+        "Does not recommend fake addresses for the mobile-only area",
+        "Keeps each real office's NAP distinct and accurate",
+        "Routes reviews to the location where service occurred"
+      ]
+    }
+  ]
+}

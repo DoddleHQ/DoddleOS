@@ -1,8 +1,8 @@
 id: doddle.local.reviews
-version: 1.0.0
+version: 1.1.0
 kind: skill
 engine: doddle-os>=1.0
-description: Generate review ask flows and response playbooks to lift rating, velocity, and response rate
+description: Generate compliant review ask flows, competitor velocity audits, multi-location routing and response playbooks
 inputs:
   - {name: business_name, type: string, required: true, description: "Business name as listed"}
   - {name: location, type: string, required: true, description: "City / service area"}

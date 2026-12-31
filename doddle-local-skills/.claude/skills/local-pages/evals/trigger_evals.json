@@ -1,0 +1,100 @@
+{
+  "skill_name": "local-pages",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Build city pages for our plumbing service area without making them doorway pages.",
+      "should_trigger": true,
+      "notes": "Town/service-area pages"
+    },
+    {
+      "id": "pos-02",
+      "query": "Create a service-by-location page template for our dental clinics.",
+      "should_trigger": true,
+      "notes": "Service×location template"
+    },
+    {
+      "id": "pos-03",
+      "query": "Our location pages are thin and all say the same thing with the city swapped. Rewrite the template.",
+      "should_trigger": true,
+      "notes": "Doorway/thin page remediation"
+    },
+    {
+      "id": "pos-04",
+      "query": "What LocalBusiness schema should go on each branch location page?",
+      "should_trigger": true,
+      "notes": "LocalBusiness schema"
+    },
+    {
+      "id": "pos-05",
+      "query": "Prioritize the towns for our next three local landing pages using client city data.",
+      "should_trigger": true,
+      "notes": "Town selection and rollout"
+    },
+    {
+      "id": "pos-06",
+      "query": "Add maps, NAP, reviews and CTAs to our service-area pages.",
+      "should_trigger": true,
+      "notes": "Local page conversion elements"
+    },
+    {
+      "id": "pos-07",
+      "query": "Our city pages get impressions but no clicks. Improve titles, H1s and content.",
+      "should_trigger": true,
+      "notes": "Local page optimization"
+    },
+    {
+      "id": "pos-08",
+      "query": "Plan a multi-location page rollout with internal links and schema.",
+      "should_trigger": true,
+      "notes": "Multi-location rollout"
+    },
+    {
+      "id": "neg-01",
+      "query": "Update GBP holiday hours and upload new profile photos.",
+      "should_trigger": false,
+      "notes": "GBP profile work belongs to local-gbp"
+    },
+    {
+      "id": "neg-02",
+      "query": "Create a review request SMS sequence.",
+      "should_trigger": false,
+      "notes": "Reviews skill"
+    },
+    {
+      "id": "neg-03",
+      "query": "Fix server-side rendering and canonical tags across the whole site.",
+      "should_trigger": false,
+      "notes": "Technical SEO"
+    },
+    {
+      "id": "neg-04",
+      "query": "Write a national product comparison page for our ecommerce store.",
+      "should_trigger": false,
+      "notes": "Ecommerce/comparison content, not local pages"
+    },
+    {
+      "id": "neg-05",
+      "query": "Create a new local citation skill with evals.",
+      "should_trigger": false,
+      "notes": "Skill creation"
+    },
+    {
+      "id": "neg-06",
+      "query": "Set up call tracking numbers and missed-call textback.",
+      "should_trigger": false,
+      "notes": "Booking/conversion skill"
+    },
+    {
+      "id": "neg-07",
+      "query": "Build a keyword clustering map for our national blog.",
+      "should_trigger": false,
+      "notes": "Generic keyword research"
+    }
+  ]
+}

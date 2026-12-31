@@ -1,8 +1,8 @@
 id: doddle.local.gbp
-version: 1.0.0
+version: 1.1.0
 kind: skill
 engine: doddle-os>=1.0
-description: Optimize Google Business Profile and local pack ranking for service businesses
+description: Optimize Google Business Profile, local pack relevance, profile completeness, actions and multi-location hygiene
 inputs:
   - {name: business_name, type: string, required: true, description: "Business name as listed"}
   - {name: location, type: string, required: true, description: "City / service area"}
