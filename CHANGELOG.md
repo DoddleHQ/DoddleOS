@@ -1,3 +1,10 @@
+## [1.31.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.30.0...v1.31.0) (2027-01-01)
+
+
+### 🚀 Features
+
+* **ux:** add UX design and review skill pack ([4f43026](https://github.com/DoddleHQ/DoddleOS/commit/4f43026d2ef48e36b7eeed7afb68c222000e83e8))
+
 ## [1.30.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.29.0...v1.30.0) (2026-12-31)
 
 
