@@ -1,8 +1,8 @@
 {
-  "version": "1.31.0",
+  "version": "1.32.0",
   "name": "DoddleOS",
   "description": "DoddleOS skills distribution — validated graph blueprints (SKILL.md + blueprint.yaml) + specs for Claude Code, Cursor, and GitHub Copilot. 127 agents, 259 commands, 277 skills across 22 peer packs. Harness spec is draft in doddle-core/spec/; no runner ships in this repo.",
-  "buildDate": "2027-01-01T09:41:55.114Z",
+  "buildDate": "2027-01-01T11:12:21.442Z",
   "repository": {
     "type": "git",
     "url": "https://github.com/DoddleHQ/DoddleOS.git"

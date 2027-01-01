@@ -1,3 +1,10 @@
+## [1.32.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.31.0...v1.32.0) (2027-01-01)
+
+
+### 🚀 Features
+
+* **ux:** add AI-slop treatment workflow and detector adapter ([b0ed0eb](https://github.com/DoddleHQ/DoddleOS/commit/b0ed0eb13ee0dac5d49d54a9bd0795670d2f6ee2))
+
 ## [1.31.0](https://github.com/DoddleHQ/DoddleOS/compare/v1.30.0...v1.31.0) (2027-01-01)
 
 
