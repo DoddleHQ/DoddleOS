@@ -67,6 +67,36 @@
       "notes": "Visual craft and tokens"
     },
     {
+      "id": "pos-11",
+      "query": "This dashboard looks like every AI-generated app. Find the generic UI slop tells and tell me what to remove.",
+      "should_trigger": true,
+      "notes": "AI-slop review"
+    },
+    {
+      "id": "pos-12",
+      "query": "Treat the checkout screen: diagnose the generated-looking parts, propose a direction, then fix the shared components.",
+      "should_trigger": true,
+      "notes": "Treatment workflow"
+    },
+    {
+      "id": "pos-13",
+      "query": "Create a UX chart for this project with top tasks, brand constraints, accepted exceptions, and off-limits flows.",
+      "should_trigger": true,
+      "notes": "Project memory chart"
+    },
+    {
+      "id": "pos-14",
+      "query": "Follow up on last month's UX review for the booking flow and compare the old score with the current screen.",
+      "should_trigger": true,
+      "notes": "Visit follow-up"
+    },
+    {
+      "id": "pos-15",
+      "query": "Run a static scan of src for clickable divs, disabled zoom, emoji icons, nested cards, and other AI-slop code patterns.",
+      "should_trigger": true,
+      "notes": "Detector scan mode"
+    },
+    {
       "id": "neg-01",
       "query": "Rewrite this landing page headline and CTA copy to improve conversion rate.",
       "should_trigger": false,

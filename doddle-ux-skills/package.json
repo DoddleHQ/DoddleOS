@@ -1,7 +1,7 @@
 {
   "name": "doddle-ux-skills",
-  "version": "1.0.0",
-  "description": "UX/UI audit, interaction design, accessibility, usability testing, design QA and handoff skills for DoddleOS",
+  "version": "1.1.0",
+  "description": "UX/UI audit, AI-slop treatment, interaction design, accessibility, usability testing, design QA and handoff skills for DoddleOS",
   "main": "README.md",
   "scripts": {
     "test": "python3 ../../doddle-core/scripts/validate.py",

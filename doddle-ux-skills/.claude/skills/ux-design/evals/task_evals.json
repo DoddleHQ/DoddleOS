@@ -79,6 +79,30 @@
         "Does not claim screen-reader testing without evidence",
         "Provides concrete fixes and verification steps"
       ]
+    },
+    {
+      "id": "task-04-ai-slop-review",
+      "prompt": "Use ux-design to review slop.html for generic AI-generated/template UI tells. Save slop-report.md and slop-findings.json. Do not run a browser or claim runtime verification; use code-inspection evidence. Include truthfulness, platform/web semantics, generated visual tells, copy tells, severity, fixes, and verification. The findings JSON must pass the bundled validator.",
+      "setup_files": [
+        {
+          "path": "slop.html",
+          "content": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\"><title>Acme Inc</title><style>.hero{background:linear-gradient(135deg,#7c3aed,#2563eb);color:white;text-align:center;padding:64px}.card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}.icon{width:40px;height:40px;border-radius:12px;background:#eef2ff;color:#4f46e5;display:grid;place-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}.caps{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7280}.num{font-size:32px;font-weight:900}</style></head><body><section class=\"hero\"><h1>Unlock your potential</h1><p>Seamless, effortless, all in one place.</p><button>Get Started →</button></section><section><div class=\"card\"><div class=\"icon\">⚡</div><div class=\"caps\">Quick actions</div><h2>Welcome back!</h2><span class=\"dot\"></span><span>Active</span><div class=\"num\">10,000+</div><p>Trusted by teams worldwide</p><div onclick=\"go()\">Learn more →</div></div><div class=\"card\"><div class=\"icon\">🚀</div><div class=\"caps\">Overview</div><h3>Supercharge your workflow</h3><button>Submit</button></div></section><div class=\"card\"><h2>Oops! Something went wrong</h2><button>OK</button></div></body></html>"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "slop-report.md" },
+        { "type": "file_exists", "path": "slop-findings.json" },
+        { "type": "regex_match", "path": "slop-report.md", "pattern": "gradient|emoji|template|generic|slop" },
+        { "type": "regex_match", "path": "slop-report.md", "pattern": "zoom|clickable|div|button|label" },
+        { "type": "regex_match", "path": "slop-report.md", "pattern": "invented|placeholder|Truth|truth" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/ux-design/scripts/validate_findings.py slop-findings.json" }
+      ],
+      "rubric_checks": [
+        "Distinguishes code-inspection tells from verified runtime defects",
+        "Does not recommend swapping the generic look for another generic template",
+        "Identifies fake social proof/placeholder content and vague UI copy",
+        "Provides delete-first or native-element fixes where appropriate"
+      ]
     }
   ]
 }

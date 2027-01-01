@@ -1,5 +1,5 @@
 id: doddle.ux.ux-design
-version: 1.0.0
+version: 1.1.0
 kind: skill
 engine: doddle-os>=1.0
 description: "UX/UI audit, task flows, IA, wireframes, accessibility, responsive/touch, usability testing, design QA and handoff specs"

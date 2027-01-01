@@ -272,7 +272,7 @@ cp -r doddleOS-marketing/.claude/workflows/* ~/.claude/workflows/
 | Pack | Skills | IDs | Commands |
 |------|--------|-----|----------|
 | Doddle Marketing OS (`doddle-marketing-skills/`) | CRO, copy, SEO, growth, content, analytics, campaign pipeline (70) | `doddle.marketing.*` v1.6.0 | `/campaign:*`, `/content:*`, `/seo:*`, `/cro:*`, `/growth:*`, `/marketing:*` |
-| Doddle UX OS (`doddle-ux-skills/`) | UX/UI audits, task flows, IA, wireframes, accessibility, responsive/touch, usability testing, design QA, handoff specs (1) | `doddle.ux.*` v1.0.0 | skills-first pack (`ux-design`) |
+| Doddle UX OS (`doddle-ux-skills/`) | UX/UI audits, AI-slop treatment, optional static detector, task flows, IA, wireframes, accessibility, responsive/touch, usability testing, design QA, handoff specs (1) | `doddle.ux.*` v1.1.0 | skills-first pack (`ux-design`) |
 | Doddle Agency OS (`doddle-agency-skills/`) | agency website marketing, proposals, pricing, client onboarding, reporting (5) | `doddle.agency.*` v1.0.0 | skills-first pack (client lifecycle: Market → Propose → Price → Onboard → Report) |
 | Doddle GTM OS (`doddle-gtm-skills/`) | strategy, ABM, win-loss, playbook, channel, advocacy + icp, messaging, pricing, launch, enablement, plg, intl, compete (32) | `doddle.gtm.*` v2.0.0 | `/gtm:icp`, `/gtm:messaging`, `/gtm:pricing`, `/gtm:launch`, `/gtm:enablement` |
 | Doddle Travel OS (`doddle-travel-skills/`) | search, itinerary, booking, support, reviews + growth (6) | `doddle.travel.*` v1.1.0 | `/travel:growth` (+ `/travel:search`, `/travel:itinerary`, `/travel:booking`, `/travel:support`, `/travel:reviews` planned) |

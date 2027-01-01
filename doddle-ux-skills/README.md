@@ -8,11 +8,14 @@ Independent OS pack for [DoddleOS](https://github.com/DoddleHQ/DoddleOS). Instal
 
 | Skill | Purpose | Command style |
 |-------|---------|---------------|
-| `ux-design` | UX/UI audits, task flows, IA, wireframes, states, accessibility, responsive/touch, usability tests, design QA and handoff specs | `/ux:design` or natural language |
+| `ux-design` | UX/UI audits, AI-slop treatment, optional static detector, task flows, IA, wireframes, states, accessibility, responsive/touch, usability tests, design QA and handoff specs | `/ux:design` or natural language |
 
 ## What `ux-design` Covers
 
 - Evidence-based UX/heuristic review
+- AI-generated/template-looking UI tells and treatment workflow
+- Optional pinned `unslop-anything` detector adapter with normalized findings
+- Project UX chart, waivers, visit history and follow-up comparison
 - User flows and information architecture
 - Wireframes and interaction/state specifications
 - Forms, validation, errors, loading, empty and success states

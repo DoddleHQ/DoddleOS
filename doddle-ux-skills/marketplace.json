@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Doddle UX OS — UX/UI audit, flows, wireframes, accessibility, usability testing, design QA and handoff",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updatedAt": "2027-01-01"
   },
   "plugins": [
     {
       "name": "doddle-ux-skills",
       "source": "./",
-      "description": "Doddle UX OS: one broad ux-design skill with references for audits, IA, flows, wireframes, accessibility, responsive/touch, usability testing and design QA.",
+      "description": "Doddle UX OS: one broad ux-design skill with references for audits, AI-slop treatment, detector adaptation, IA, flows, wireframes, accessibility, responsive/touch, usability testing and design QA.",
       "author": {
         "name": "Doddle Team"
       },
