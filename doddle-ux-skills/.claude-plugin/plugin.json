@@ -1,0 +1,53 @@
+{
+  "name": "doddle-ux-skills",
+  "version": "1.0.0",
+  "description": "Doddle UX OS — UX/UI audit, flows, wireframes, accessibility, usability testing, design QA and handoff (DoddleOS v2 blueprints) - 1 skill",
+  "author": {
+    "name": "Doddle Team",
+    "url": "https://doddlehq.com"
+  },
+  "homepage": "https://doddlehq.com",
+  "repository": "https://github.com/DoddleHQ/DoddleOS",
+  "documentation": "https://docs.doddlehq.com",
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "ui",
+    "usability",
+    "accessibility",
+    "design-qa",
+    "wireframes",
+    "interaction-design",
+    "design-system"
+  ],
+  "category": "design",
+  "tags": [
+    "ux",
+    "ui",
+    "accessibility",
+    "usability",
+    "design-system"
+  ],
+  "skills": "./.claude/skills",
+  "agents": "./.claude/agents",
+  "main": "README.md",
+  "components": {
+    "skills": {
+      "path": "./.claude/skills",
+      "count": 1,
+      "list": [
+        "ux-design"
+      ]
+    },
+    "agents": {
+      "path": "./.claude/agents",
+      "count": 1,
+      "list": [
+        "ux-reviewer"
+      ]
+    }
+  },
+  "requirements": {
+    "doddleOS": ">=2.0"
+  }
+}

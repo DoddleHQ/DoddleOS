@@ -1,0 +1,118 @@
+{
+  "skill_name": "ux-design",
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" },
+    { "harness": "dsh", "provider": "deepseek", "model": "deepseek-chat" }
+  ],
+  "cases": [
+    {
+      "id": "pos-01",
+      "query": "Audit this checkout page's UX and tell me where users are likely to get stuck.",
+      "should_trigger": true,
+      "notes": "Core UX audit"
+    },
+    {
+      "id": "pos-02",
+      "query": "Review this mobile app screenshot for touch targets, navigation, spacing, and interaction states.",
+      "should_trigger": true,
+      "notes": "Mobile UI review"
+    },
+    {
+      "id": "pos-03",
+      "query": "Our settings modal is confusing. Map the user flow and create a wireframe with empty, loading, error, and success states.",
+      "should_trigger": true,
+      "notes": "Flow and wireframe design"
+    },
+    {
+      "id": "pos-04",
+      "query": "Check this form for accessibility: labels, keyboard navigation, focus management, ARIA, and error announcements.",
+      "should_trigger": true,
+      "notes": "Accessibility review"
+    },
+    {
+      "id": "pos-05",
+      "query": "Design a usability test plan for our new onboarding flow, including tasks, observation notes, and severity synthesis.",
+      "should_trigger": true,
+      "notes": "Usability testing"
+    },
+    {
+      "id": "pos-06",
+      "query": "The dashboard navigation and information architecture are a mess. Propose a better sitemap and task flow.",
+      "should_trigger": true,
+      "notes": "IA and navigation"
+    },
+    {
+      "id": "pos-07",
+      "query": "Do a design QA pass on this PR preview across mobile, tablet, and desktop viewports.",
+      "should_trigger": true,
+      "notes": "Design QA"
+    },
+    {
+      "id": "pos-08",
+      "query": "Review our empty states, error messages, loading skeletons, and destructive-action confirmation.",
+      "should_trigger": true,
+      "notes": "Interaction states"
+    },
+    {
+      "id": "pos-09",
+      "query": "Create an interaction spec for a date-picker component with keyboard behavior and screen-reader semantics.",
+      "should_trigger": true,
+      "notes": "Component interaction spec"
+    },
+    {
+      "id": "pos-10",
+      "query": "Our SaaS dashboard looks inconsistent. Review typography, spacing, color tokens, and design-system drift.",
+      "should_trigger": true,
+      "notes": "Visual craft and tokens"
+    },
+    {
+      "id": "neg-01",
+      "query": "Rewrite this landing page headline and CTA copy to improve conversion rate.",
+      "should_trigger": false,
+      "notes": "Conversion copy belongs to page-cro/conversion-copywriting"
+    },
+    {
+      "id": "neg-02",
+      "query": "Set up Google Ads conversion tracking and optimize the campaign budget.",
+      "should_trigger": false,
+      "notes": "Paid media"
+    },
+    {
+      "id": "neg-03",
+      "query": "Fix the backend API timeout in the checkout service.",
+      "should_trigger": false,
+      "notes": "Backend engineering, not UX"
+    },
+    {
+      "id": "neg-04",
+      "query": "Create a brand moodboard and campaign art direction for our launch.",
+      "should_trigger": false,
+      "notes": "Creative direction"
+    },
+    {
+      "id": "neg-05",
+      "query": "Research the best keywords for our blog and cluster them by search intent.",
+      "should_trigger": false,
+      "notes": "SEO keyword research"
+    },
+    {
+      "id": "neg-06",
+      "query": "Build a WordPress Gutenberg block with custom inspector controls.",
+      "should_trigger": false,
+      "notes": "WordPress implementation"
+    },
+    {
+      "id": "neg-07",
+      "query": "Write a six-email onboarding sequence for new trial users.",
+      "should_trigger": false,
+      "notes": "Email lifecycle"
+    },
+    {
+      "id": "neg-08",
+      "query": "Forecast ecommerce revenue from last quarter's sales data.",
+      "should_trigger": false,
+      "notes": "Analytics/finance, not interface UX"
+    }
+  ]
+}

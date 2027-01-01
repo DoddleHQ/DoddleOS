@@ -1,0 +1,46 @@
+{
+  "name": "doddle-ux-skills",
+  "owner": {
+    "name": "Doddle Team",
+    "email": "contact@doddlehq.com",
+    "url": "https://doddlehq.com"
+  },
+  "metadata": {
+    "description": "Doddle UX OS — UX/UI audit, flows, wireframes, accessibility, usability testing, design QA and handoff",
+    "version": "1.0.0",
+    "updatedAt": "2027-01-01"
+  },
+  "plugins": [
+    {
+      "name": "doddle-ux-skills",
+      "source": "./",
+      "description": "Doddle UX OS: one broad ux-design skill with references for audits, IA, flows, wireframes, accessibility, responsive/touch, usability testing and design QA.",
+      "author": {
+        "name": "Doddle Team"
+      },
+      "homepage": "https://doddlehq.com",
+      "repository": "https://github.com/DoddleHQ/DoddleOS",
+      "documentation": "https://docs.doddlehq.com",
+      "license": "MIT",
+      "keywords": [
+        "ux",
+        "ui",
+        "usability",
+        "accessibility",
+        "design-qa",
+        "wireframes",
+        "interaction-design"
+      ],
+      "category": "design",
+      "tags": [
+        "ux",
+        "ui",
+        "accessibility",
+        "design-system",
+        "usability"
+      ],
+      "featured": false,
+      "verified": true
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     "email": "contact@doddlehq.com"
   },
   "metadata": {
-    "description": "DoddleOS skills distribution for Claude Code - validated graph blueprints + specs across 22 peer packs (harness draft; runner separate)"
+    "description": "DoddleOS skills distribution for Claude Code - validated graph blueprints + specs across 23 peer packs (harness draft; runner separate)"
   },
   "plugins": [
     {
@@ -98,6 +98,28 @@
       ],
       "category": "revops",
       "tags": ["revops", "data", "attribution", "pql", "revenue"]
+    },
+    {
+      "name": "doddle-ux-skills",
+      "source": "./doddle-ux-skills",
+      "description": "Doddle UX OS — UX/UI audit, task flows, IA, wireframes, accessibility, responsive/touch, usability testing, design QA and handoff specs.",
+      "author": {
+        "name": "Doddle Team"
+      },
+      "homepage": "https://doddlehq.com",
+      "repository": "https://github.com/DoddleHQ/DoddleOS",
+      "license": "MIT",
+      "keywords": [
+        "ux",
+        "ui",
+        "usability",
+        "accessibility",
+        "design-qa",
+        "wireframes",
+        "interaction-design"
+      ],
+      "category": "design",
+      "tags": ["ux", "ui", "accessibility", "usability", "design-system"]
     }
   ]
 }

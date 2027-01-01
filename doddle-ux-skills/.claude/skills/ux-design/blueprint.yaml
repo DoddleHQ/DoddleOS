@@ -1,0 +1,26 @@
+id: doddle.ux.ux-design
+version: 1.0.0
+kind: skill
+engine: doddle-os>=1.0
+description: "UX/UI audit, task flows, IA, wireframes, accessibility, responsive/touch, usability testing, design QA and handoff specs"
+inputs:
+  - {name: artifact, type: string, required: true, description: "URL, screenshot, code path, Figma export, prototype, or interface description"}
+  - {name: surface, type: string, required: false, description: "marketing-web, saas-product, ecommerce, mobile, desktop, or cross-platform"}
+  - {name: platform, type: string, required: false, description: "Web, iOS, Android, Flutter, React Native, Electron/Tauri, or unknown"}
+  - {name: top_tasks, type: list, required: false, description: "Priority user jobs and success criteria"}
+  - {name: user_evidence, type: object, required: false, description: "Analytics, recordings, research, accessibility or performance exports"}
+  - {name: constraints, type: string, required: false, description: "Brand, framework, compliance, timeline, or implementation constraints"}
+outputs:
+  - {name: report, type: markdown, description: "Evidence-based UX review, design plan, or QA report"}
+  - {name: findings, type: json, description: "Severity-ranked findings with evidence, fix and verification"}
+  - {name: flow_spec, type: markdown, description: "User flow, IA, wireframes, screen states and interaction requirements"}
+  - {name: test_plan, type: markdown, description: "Usability-test tasks, observation sheet, synthesis and retest criteria"}
+tools: []
+integrations: []
+nodes:
+  - {id: assess, type: agent, ref: ux-reviewer, needs: [inputs], produces: [evidence_plan]}
+  - {id: audit, type: agent, ref: ux-reviewer, needs: [assess], produces: [report, findings]}
+  - {id: design, type: agent, ref: ux-reviewer, needs: [audit], produces: [flow_spec]}
+  - {id: research, type: agent, ref: ux-reviewer, needs: [audit], produces: [test_plan]}
+on_fail: {retry: 1, fallback: manual_review}
+domains: [ux, ui, design, accessibility, usability, product-design]

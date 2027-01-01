@@ -1,0 +1,84 @@
+{
+  "skill_name": "ux-design",
+  "grader": {
+    "base_url_env": "OPENAI_BASE_URL",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "deepseek-chat"
+  },
+  "models": [
+    { "harness": "pi", "provider": "deepseek", "model": "deepseek-chat" },
+    { "harness": "opencode", "provider": "openrouter", "model": "qwen/qwen3-coder" }
+  ],
+  "cases": [
+    {
+      "id": "task-01-audit-html",
+      "prompt": "Use ux-design to audit screen.html. Save the human report to ux-report.md and a machine-readable findings document to findings.json. Do not claim browser tests you did not run; use code-inspection evidence. Include severity, keyboard/focus/label issues, fixes, and verification steps. The findings.json must pass the bundled validator.",
+      "setup_files": [
+        {
+          "path": "screen.html",
+          "content": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\"><title>Checkout</title><style>body{font:14px Arial;color:#999;background:#fff}.btn{background:#111;color:#fff;border:0;padding:6px 10px}.tiny{width:18px;height:18px}</style></head><body><main><h1>Checkout</h1><img src=\"product.png\"><form><div><input type=\"email\" placeholder=\"Email\"></div><div><input type=\"text\" placeholder=\"Card number\"></div><button class=\"btn\">Pay</button><button class=\"tiny\">?</button></form><div onclick=\"openHelp()\"><svg></svg></div></main></body></html>"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "ux-report.md" },
+        { "type": "file_exists", "path": "findings.json" },
+        { "type": "regex_match", "path": "ux-report.md", "pattern": "Blocker|Critical|High" },
+        { "type": "regex_match", "path": "ux-report.md", "pattern": "keyboard|focus|label|accessible" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/ux-design/scripts/validate_findings.py findings.json" }
+      ],
+      "rubric_checks": [
+        "Does not invent browser, screen-reader, contrast-tool, or usability-test results",
+        "Every finding has evidence, user impact, fix, and verification",
+        "Distinguishes code-inspection from observed behavior",
+        "Covers labels, zoom, touch target, and keyboard/accessibility risks"
+      ]
+    },
+    {
+      "id": "task-02-flow-wireframe",
+      "prompt": "Use ux-design to turn flow-brief.md into flow-spec.md. Include a Mermaid or text flow, a low-fidelity wireframe for the key screen, and a state table for loading, empty, error, success, and disabled states. Do not invent business rules not present in the brief.",
+      "setup_files": [
+        {
+          "path": "flow-brief.md",
+          "content": "# Appointment booking\n\nA returning patient starts from an SMS link, chooses a clinic and time, confirms contact details, and receives a booking confirmation. The clinic may have no available times. Payment is not collected in this flow.\n"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "flow-spec.md" },
+        { "type": "regex_match", "path": "flow-spec.md", "pattern": "flowchart|┌|\\+---" },
+        { "type": "regex_match", "path": "flow-spec.md", "pattern": "Loading|loading" },
+        { "type": "regex_match", "path": "flow-spec.md", "pattern": "Empty|empty" },
+        { "type": "regex_match", "path": "flow-spec.md", "pattern": "Error|error" },
+        { "type": "regex_match", "path": "flow-spec.md", "pattern": "Success|success" }
+      ],
+      "rubric_checks": [
+        "Flow follows the brief without adding payment or unrelated steps",
+        "Wireframe shows hierarchy and primary action",
+        "State table includes recovery paths",
+        "Mentions mobile and accessibility requirements"
+      ]
+    },
+    {
+      "id": "task-03-accessibility-report",
+      "prompt": "Use ux-design to review a11y.html for accessibility and save a11y-report.md plus a11y-findings.json. Focus on labels, keyboard operation, focus management, ARIA, contrast, and form errors. Mark runtime screen-reader behavior as NOT AVAILABLE unless actually tested. The findings JSON must pass the bundled validator.",
+      "setup_files": [
+        {
+          "path": "a11y.html",
+          "content": "<!doctype html><html><body><div id=\"modal\" style=\"position:fixed;inset:0;background:white\"><div class=\"modal\"><h2>Edit profile</h2><input placeholder=\"Name\"><input placeholder=\"Email\"><div class=\"error\">Bad email</div><span onclick=\"save()\">Save</span><span onclick=\"close()\">Cancel</span></div></div><style>.error{color:#ccc}.modal{color:#aaa}</style></body></html>"
+        }
+      ],
+      "deterministic_checks": [
+        { "type": "file_exists", "path": "a11y-report.md" },
+        { "type": "file_exists", "path": "a11y-findings.json" },
+        { "type": "regex_match", "path": "a11y-report.md", "pattern": "keyboard|focus|ARIA|label" },
+        { "type": "regex_match", "path": "a11y-report.md", "pattern": "contrast|screen reader|NOT AVAILABLE" },
+        { "type": "command_exit_zero", "cmd": "python3 .agents/skills/ux-design/scripts/validate_findings.py a11y-findings.json" }
+      ],
+      "rubric_checks": [
+        "Identifies non-semantic clickable spans and missing labels",
+        "Explains modal focus management requirements",
+        "Does not claim screen-reader testing without evidence",
+        "Provides concrete fixes and verification steps"
+      ]
+    }
+  ]
+}

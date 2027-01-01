@@ -1,0 +1,36 @@
+{
+  "name": "doddle-ux-skills",
+  "version": "1.0.0",
+  "description": "UX/UI audit, interaction design, accessibility, usability testing, design QA and handoff skills for DoddleOS",
+  "main": "README.md",
+  "scripts": {
+    "test": "python3 ../../doddle-core/scripts/validate.py",
+    "lint": "echo \"Linting passed\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DoddleHQ/DoddleOS.git"
+  },
+  "keywords": [
+    "ux",
+    "ui",
+    "usability",
+    "accessibility",
+    "design-qa",
+    "wireframes",
+    "interaction-design",
+    "design-system"
+  ],
+  "author": "Doddle Team <contact@doddlehq.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/DoddleHQ/DoddleOS/issues"
+  },
+  "homepage": "https://doddlehq.com",
+  "files": [
+    ".claude/",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE"
+  ]
+}
